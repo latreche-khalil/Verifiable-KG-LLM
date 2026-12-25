@@ -49,24 +49,24 @@
 
 \definecolor{inkcharcoal}{RGB}{28, 31, 36}
 \definecolor{oxburgundy}{RGB}{122, 28, 42}
-\definecolor{oxslate}{RGB}{74, 82, 92}
-\definecolor{oxsage}{RGB}{48, 92, 76}
-\definecolor{oxamber}{RGB}{154, 94, 26}
-\definecolor{oxcrimson}{RGB}{148, 38, 46}
-\definecolor{paperwarm}{RGB}{253, 253, 252}
-\definecolor{tblheadbg}{RGB}{247, 246, 243}
-\definecolor{rulelight}{RGB}{228, 225, 220}
-\definecolor{burgundytint}{RGB}{254, 251, 251}
-\definecolor{sagetint}{RGB}{250, 253, 251}
-\definecolor{ambertint}{RGB}{254, 252, 248}
-\definecolor{crimsonwash}{RGB}{254, 251, 251}
+\definecolor{oxslate}{RGB}{78, 86, 96}
+\definecolor{oxsage}{RGB}{46, 90, 74}
+\definecolor{oxamber}{RGB}{152, 92, 26}
+\definecolor{oxcrimson}{RGB}{146, 38, 46}
+\definecolor{paperwarm}{RGB}{255, 255, 255}
+\definecolor{tblheadbg}{RGB}{255, 255, 255}
+\definecolor{rulelight}{RGB}{220, 218, 214}
+\definecolor{burgundytint}{RGB}{253, 249, 249}
+\definecolor{sagetint}{RGB}{255, 255, 255}
+\definecolor{ambertint}{RGB}{253, 250, 244}
+\definecolor{crimsonwash}{RGB}{255, 255, 255}
 
-\setlength{\heavyrulewidth}{1.0pt}
-\setlength{\lightrulewidth}{0.55pt}
-\setlength{\cmidrulewidth}{0.45pt}
-\setlength{\aboverulesep}{4pt}
-\setlength{\belowrulesep}{4pt}
-\arrayrulecolor{inkcharcoal}
+\setlength{\heavyrulewidth}{0.9pt}
+\setlength{\lightrulewidth}{0.45pt}
+\setlength{\cmidrulewidth}{0.4pt}
+\setlength{\aboverulesep}{4.5pt}
+\setlength{\belowrulesep}{4.5pt}
+\arrayrulecolor{oxslate!60}
 \newcommand{\tblhead}[1]{{\sffamily\bfseries\color{inkcharcoal}#1}}
 
 \captionsetup{
@@ -78,129 +78,131 @@
 }
 
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta, positioning, shapes.geometric, shapes.misc, fit, backgrounds, calc, shadows.blur}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, shapes.misc, fit, backgrounds, calc}
 \tikzset{
-    edShadow/.style={blur shadow={shadow blur steps=5, shadow xshift=0.5pt, shadow yshift=-0.8pt, shadow opacity=9}},
+    edShadow/.style={},
     edCard/.style={
-        rectangle, draw=oxslate!55, fill=white, line width=0.75pt,
-        rounded corners=2.5pt, align=center, font=\sffamily\footnotesize,
-        text=inkcharcoal, inner sep=6.5pt, edShadow
+        rectangle, draw=oxslate!45, fill=white, line width=0.65pt,
+        rounded corners=2pt, align=center, font=\sffamily\footnotesize,
+        text=inkcharcoal, inner sep=6.5pt
     },
     edCardWarm/.style={
-        rectangle, draw=oxslate!45, fill=paperwarm, line width=0.75pt,
-        rounded corners=2.5pt, align=center, font=\sffamily\footnotesize,
-        text=inkcharcoal, inner sep=6.5pt, edShadow
+        rectangle, draw=oxslate!40, fill=white, line width=0.65pt,
+        rounded corners=2pt, align=center, font=\sffamily\footnotesize,
+        text=inkcharcoal, inner sep=6.5pt
     },
     edCardAccent/.style={
-        rectangle, draw=oxburgundy!80, fill=burgundytint, line width=0.9pt,
-        rounded corners=2.5pt, align=center, font=\sffamily\footnotesize,
-        text=inkcharcoal, inner sep=6.5pt, edShadow
+        rectangle, draw=oxburgundy!75, fill=white, line width=0.8pt,
+        rounded corners=2pt, align=center, font=\sffamily\footnotesize,
+        text=inkcharcoal, inner sep=6.5pt
     },
     edBanner/.style={
-        rectangle, draw=oxburgundy!85, fill=paperwarm, line width=0.9pt,
-        rounded corners=2.5pt, align=center, font=\sffamily\small\bfseries,
-        text=inkcharcoal, inner sep=6.5pt, edShadow,
-        path picture={\fill[oxburgundy] (path picture bounding box.north west) rectangle ([xshift=2.8pt]path picture bounding box.south west);}
+        rectangle, draw=oxburgundy!75, fill=white, line width=0.85pt,
+        rounded corners=2pt, align=center, font=\sffamily\small\bfseries,
+        text=inkcharcoal, inner sep=6.5pt
     },
     edCardSage/.style={
-        rectangle, draw=oxsage!80, fill=sagetint, line width=0.85pt,
-        rounded corners=2.5pt, align=center, font=\sffamily\footnotesize,
-        text=inkcharcoal, inner sep=6.5pt, edShadow
+        rectangle, draw=oxsage!75, fill=white, line width=0.75pt,
+        rounded corners=2pt, align=center, font=\sffamily\footnotesize,
+        text=inkcharcoal, inner sep=6.5pt
     },
     edCardSageBar/.style={
-        rectangle, draw=oxsage!85, fill=sagetint, line width=0.9pt,
-        rounded corners=2.5pt, align=center, font=\sffamily\footnotesize,
-        text=inkcharcoal, inner sep=6.5pt, edShadow,
-        path picture={\fill[oxsage] (path picture bounding box.north west) rectangle ([xshift=2.8pt]path picture bounding box.south west);}
+        rectangle, draw=oxsage!85, fill=white, line width=0.9pt,
+        rounded corners=2pt, align=center, font=\sffamily\footnotesize,
+        text=inkcharcoal, inner sep=6.5pt
     },
     edCardAccentBar/.style={
-        rectangle, draw=oxburgundy!85, fill=burgundytint, line width=0.9pt,
-        rounded corners=2.5pt, align=center, font=\sffamily\footnotesize,
-        text=inkcharcoal, inner sep=6.5pt, edShadow,
-        path picture={\fill[oxburgundy] (path picture bounding box.north west) rectangle ([xshift=2.8pt]path picture bounding box.south west);}
+        rectangle, draw=oxburgundy!85, fill=white, line width=0.9pt,
+        rounded corners=2pt, align=center, font=\sffamily\footnotesize,
+        text=inkcharcoal, inner sep=6.5pt
     },
     edCardWarn/.style={
-        rectangle, draw=oxamber!85, fill=ambertint, line width=0.85pt,
-        rounded corners=2.5pt, align=center, font=\sffamily\footnotesize,
-        text=inkcharcoal, inner sep=6.5pt, edShadow
+        rectangle, draw=oxamber!75, fill=white, line width=0.75pt,
+        rounded corners=2pt, align=center, font=\sffamily\footnotesize,
+        text=inkcharcoal, inner sep=6.5pt
     },
     edCardErr/.style={
-        rectangle, draw=oxcrimson!85, fill=crimsonwash, line width=0.85pt,
-        rounded corners=2.5pt, align=center, font=\sffamily\footnotesize,
-        text=inkcharcoal, inner sep=6.5pt, edShadow
+        rectangle, draw=oxcrimson!75, fill=white, line width=0.75pt,
+        rounded corners=2pt, align=center, font=\sffamily\footnotesize,
+        text=inkcharcoal, inner sep=6.5pt
     },
     edCyl/.style={
-        cylinder, draw=oxburgundy!80, fill=paperwarm, shape border rotate=90,
-        aspect=0.20, line width=0.85pt, align=center,
-        font=\sffamily\footnotesize, text=inkcharcoal, inner sep=5pt, edShadow
+        cylinder, draw=oxburgundy!75, fill=white, shape border rotate=90,
+        aspect=0.20, line width=0.8pt, align=center,
+        font=\sffamily\footnotesize, text=inkcharcoal, inner sep=5pt
     },
     edGroup/.style={
-        rectangle, draw=rulelight, fill=paperwarm!55, densely dashed,
-        rounded corners=4pt, line width=0.7pt, inner sep=9pt
+        rectangle, draw=oxslate!35, fill=none, densely dashed,
+        rounded corners=3pt, line width=0.55pt, inner sep=9pt
     },
-    edArr/.style={-{Stealth[length=5.5pt, width=4.2pt]}, line width=0.85pt, inkcharcoal!85},
-    edArrAccent/.style={-{Stealth[length=5.5pt, width=4.2pt]}, line width=0.9pt, oxburgundy},
-    edArrSage/.style={-{Stealth[length=5.5pt, width=4.2pt]}, line width=0.85pt, oxsage, densely dashed},
-    edArrSageSolid/.style={-{Stealth[length=5.5pt, width=4.2pt]}, line width=0.85pt, oxsage},
-    edArrErr/.style={-{Stealth[length=5.5pt, width=4.2pt]}, line width=0.9pt, oxcrimson},
-    edArrBack/.style={-{Stealth[length=5.5pt, width=4.2pt]}, line width=0.9pt, oxcrimson, densely dashed},
+    edArr/.style={-{Stealth[length=5pt, width=3.8pt]}, line width=0.75pt, oxslate!85},
+    edArrAccent/.style={-{Stealth[length=5pt, width=3.8pt]}, line width=0.8pt, oxburgundy!90},
+    edArrSage/.style={-{Stealth[length=5pt, width=3.8pt]}, line width=0.75pt, oxsage, densely dashed},
+    edArrSageSolid/.style={-{Stealth[length=5pt, width=3.8pt]}, line width=0.8pt, oxsage},
+    edArrErr/.style={-{Stealth[length=5pt, width=3.8pt]}, line width=0.8pt, oxcrimson!90},
+    edArrBack/.style={-{Stealth[length=5pt, width=3.8pt]}, line width=0.8pt, oxcrimson!90, densely dashed},
     edLbl/.style={font=\sffamily\scriptsize, text=oxslate, fill=white, inner sep=2pt, rounded corners=1.5pt}
 }
 
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\footnotesize\textsc{\color{oxslate}\nouppercase{\leftmark}}}
-\fancyhead[R]{\footnotesize\bfseries\color{inkcharcoal}\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\footnotesize\sffamily\color{oxslate}\nouppercase{\leftmark}}
+\fancyhead[R]{\footnotesize\sffamily\bfseries\color{inkcharcoal}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{rulelight}\leaders\hrule height \headrulewidth\hfill}}
 
 \usepackage{titlesec}
 \titleformat{\chapter}[display]
   {\normalfont\raggedright}
-  {\small\sffamily\bfseries\color{oxburgundy}\MakeUppercase{\chaptertitlename}\ \thechapter\\[3pt]{\color{oxburgundy}\rule{2.4cm}{1.3pt}}}
-  {10pt}
-  {\Huge\bfseries\color{inkcharcoal}\raggedright}
-  [\vspace{5pt}{\color{rulelight}\titlerule[0.5pt]}]
-\titlespacing*{\chapter}{0pt}{-12pt}{20pt}
+  {\footnotesize\sffamily\bfseries\color{oxburgundy}\MakeUppercase{\chaptertitlename}\ \thechapter}
+  {6pt}
+  {\fontsize{22}{26}\selectfont\bfseries\color{inkcharcoal}\raggedright}
+  [\vspace{6pt}{\color{rulelight}\titlerule[0.5pt]}]
+\titlespacing*{\chapter}{0pt}{-14pt}{18pt}
 
 \titleformat{\section}
   {\normalfont\Large\bfseries\color{inkcharcoal}\raggedright}
-  {{\color{oxburgundy}\thesection}}{0.8em}{}
+  {{\color{oxburgundy}\thesection}}{0.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt plus 1pt}
+
 \titleformat{\subsection}
-  {\normalfont\large\bfseries\color{oxslate}\raggedright}
-  {{\color{oxburgundy}\thesubsection}}{0.8em}{}
+  {\normalfont\large\bfseries\color{inkcharcoal}\raggedright}
+  {{\color{oxburgundy}\thesubsection}}{0.75em}{}
+\titlespacing*{\subsection}{0pt}{11pt plus 2pt minus 1pt}{3.5pt plus 1pt}
+
 \titleformat{\subsubsection}
   {\normalfont\normalsize\bfseries\color{inkcharcoal}\raggedright}
-  {\thesubsubsection}{0.8em}{}
+  {\thesubsubsection}{0.75em}{}
 
 \usepackage{parskip}
+\setlength{\parskip}{5.5pt plus 1.5pt minus 0.5pt}
 \usepackage{enumitem}
-\setlist{itemsep=3pt, topsep=4pt}
-\linespread{1.11}
+\setlist{itemsep=2.5pt, topsep=3.5pt}
+\linespread{1.14}
 \emergencystretch=1.8em
 \clubpenalty=10000
 \widowpenalty=10000
 \displaywidowpenalty=10000
 
 % =========================================================================
-% Editorial Boxes (Compact Definitions, Rich Examples, Takeaways)
+% Minimalist Editorial Layout Blocks (Shading ONLY on storyhook & goldidea)
 % =========================================================================
 \usepackage[framemethod=TikZ]{mdframed}
 
 \newenvironment{defbox}{%
   \begin{mdframed}[
     hidealllines=true,
-    leftline=true,
-    linecolor=oxslate!55,
-    linewidth=1.2pt,
+    topline=true,
+    linecolor=rulelight,
+    linewidth=0.4pt,
     backgroundcolor=white,
-    innerleftmargin=9pt,
-    innerrightmargin=4pt,
-    innertopmargin=3pt,
+    innerleftmargin=0pt,
+    innerrightmargin=0pt,
+    innertopmargin=5pt,
     innerbottommargin=3pt,
-    skipabove=5.5pt,
-    skipbelow=5.5pt,
+    skipabove=5pt,
+    skipbelow=4pt,
     nobreak=true
   ]\sloppy\small%
 }{%
@@ -210,15 +212,15 @@
 \newenvironment{examplebox}[1][]{%
   \begin{mdframed}[
     hidealllines=true,
-    leftline=true,
-    linecolor=oxburgundy!65,
-    linewidth=1.3pt,
+    topline=true,
+    linecolor=rulelight,
+    linewidth=0.5pt,
     backgroundcolor=white,
-    innerleftmargin=9pt,
+    innerleftmargin=8pt,
     innerrightmargin=4pt,
-    innertopmargin=3.5pt,
-    innerbottommargin=3.5pt,
-    skipabove=6.5pt,
+    innertopmargin=6pt,
+    innerbottommargin=4pt,
+    skipabove=7.5pt,
     skipbelow=6.5pt,
     #1
   ]\sloppy\small%
@@ -229,16 +231,17 @@
 \newenvironment{calloutbox}[1][oxburgundy]{%
   \begin{mdframed}[
     hidealllines=true,
-    leftline=true,
-    linecolor=#1!65,
-    linewidth=1.3pt,
+    topline=true,
+    bottomline=true,
+    linecolor=#1!70,
+    linewidth=0.8pt,
     backgroundcolor=white,
-    innerleftmargin=9pt,
-    innerrightmargin=4pt,
-    innertopmargin=3.5pt,
-    innerbottommargin=3.5pt,
-    skipabove=6.5pt,
-    skipbelow=6.5pt,
+    innerleftmargin=6pt,
+    innerrightmargin=6pt,
+    innertopmargin=5.5pt,
+    innerbottommargin=5.5pt,
+    skipabove=8pt,
+    skipbelow=6pt,
     nobreak=true
   ]\sloppy\small%
 }{%
@@ -250,15 +253,15 @@
   \begin{mdframed}[
     hidealllines=true,
     leftline=true,
-    linecolor=oxburgundy!55,
-    linewidth=1.3pt,
+    linecolor=oxburgundy!45,
+    linewidth=1.1pt,
     backgroundcolor=burgundytint,
-    innerleftmargin=10pt,
-    innerrightmargin=9pt,
-    innertopmargin=5pt,
-    innerbottommargin=5pt,
+    innerleftmargin=11pt,
+    innerrightmargin=10pt,
+    innertopmargin=6pt,
+    innerbottommargin=6pt,
     skipabove=4pt,
-    skipbelow=7pt,
+    skipbelow=8pt,
     nobreak=true
   ]\sloppy\small\itshape\color{inkcharcoal}%
 }{%
@@ -268,16 +271,16 @@
 \newenvironment{mythbox}{%
   \begin{mdframed}[
     hidealllines=true,
-    leftline=true,
-    linecolor=oxcrimson!65,
-    linewidth=1.3pt,
+    topline=true,
+    linecolor=oxcrimson!35,
+    linewidth=0.55pt,
     backgroundcolor=white,
-    innerleftmargin=9pt,
+    innerleftmargin=8pt,
     innerrightmargin=4pt,
-    innertopmargin=3pt,
-    innerbottommargin=3pt,
-    skipabove=6pt,
-    skipbelow=6pt,
+    innertopmargin=5.5pt,
+    innerbottommargin=4pt,
+    skipabove=7.5pt,
+    skipbelow=6.5pt,
     nobreak=true
   ]\sloppy\small%
 }{%
@@ -287,16 +290,16 @@
 \newenvironment{analogybox}{%
   \begin{mdframed}[
     hidealllines=true,
-    leftline=true,
-    linecolor=oxsage!65,
-    linewidth=1.3pt,
+    topline=true,
+    linecolor=oxsage!35,
+    linewidth=0.55pt,
     backgroundcolor=white,
-    innerleftmargin=9pt,
+    innerleftmargin=8pt,
     innerrightmargin=4pt,
-    innertopmargin=3pt,
-    innerbottommargin=3pt,
-    skipabove=6pt,
-    skipbelow=6pt,
+    innertopmargin=5.5pt,
+    innerbottommargin=4pt,
+    skipabove=7.5pt,
+    skipbelow=6.5pt,
     nobreak=true
   ]\sloppy\small%
 }{%
@@ -307,15 +310,15 @@
   \begin{mdframed}[
     hidealllines=true,
     leftline=true,
-    linecolor=oxamber!60,
-    linewidth=1.4pt,
+    linecolor=oxamber!55,
+    linewidth=1.1pt,
     backgroundcolor=ambertint,
-    innerleftmargin=9pt,
-    innerrightmargin=9pt,
-    innertopmargin=4.5pt,
-    innerbottommargin=4.5pt,
-    skipabove=5.5pt,
-    skipbelow=5.5pt,
+    innerleftmargin=11pt,
+    innerrightmargin=10pt,
+    innertopmargin=5.5pt,
+    innerbottommargin=5.5pt,
+    skipabove=6pt,
+    skipbelow=9pt,
     nobreak=true
   ]\sloppy\small\textbf{\color{oxamber}The Golden Idea:} #1%
   \end{mdframed}%
@@ -325,9 +328,9 @@
 \newcommand{\editorialart}[2]{%
   \begin{center}
     \vspace{2pt}
-    {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.5pt}\color{rulelight}\fbox{\includegraphics[width=0.96\textwidth]{#1}}}\\[3pt]
+    {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.35pt}\color{rulelight}\fbox{\includegraphics[width=0.94\textwidth]{#1}}}\\[4pt]
     {\scriptsize\itshape\color{oxslate}#2}
-    \vspace{2pt}
+    \vspace{4pt}
   \end{center}
 }
 
@@ -335,9 +338,9 @@
   \vspace{4pt}\noindent
   \begin{mdframed}[
     hidealllines=true, topline=true, bottomline=true,
-    linecolor=rulelight, linewidth=0.7pt, backgroundcolor=white,
-    innerleftmargin=4pt, innerrightmargin=4pt, innertopmargin=5.5pt, innerbottommargin=5.5pt,
-    skipabove=6pt, skipbelow=8pt,
+    linecolor=rulelight, linewidth=0.5pt, backgroundcolor=white,
+    innerleftmargin=4pt, innerrightmargin=4pt, innertopmargin=6pt, innerbottommargin=6pt,
+    skipabove=7pt, skipbelow=8pt,
     nobreak=true
   ]\sloppy\footnotesize
   \textbf{\color{inkcharcoal}Live Simulation (User asks):} \emph{``#1''}\\[5pt]
@@ -520,69 +523,55 @@
 \thispagestyle{empty}
 \centering
 % --- Zone 1: Top Editorial Classification Band ---
-\vspace*{-1.25cm}
-{\color{oxburgundy}\rule{\textwidth}{1.6pt}}\\[0.45em]
-{\small\sffamily\bfseries\color{oxslate}\MakeUppercase{Independent Technical Monograph} \;\textcolor{oxburgundy}{$\cdot$}\; \MakeUppercase{Literature Survey}}\\[0.45em]
-{\color{rulelight}\rule{\textwidth}{0.5pt}}
+\vspace*{-1.15cm}
+{\color{oxburgundy}\rule{\textwidth}{1.2pt}}\\[0.55em]
+{\footnotesize\sffamily\bfseries\color{oxslate}\MakeUppercase{Independent Technical Monograph} \;\textcolor{oxburgundy}{$\cdot$}\; \MakeUppercase{Literature Survey}}
 
-\vspace{1.55cm}
+\vspace{1.85cm}
 
 % --- Zone 2: Hero Title & Balanced 2-Line Subtitle ---
 {\fontsize{24}{30}\selectfont\bfseries\color{inkcharcoal}Verifiable Neuro-Symbolic AI\\and Knowledge Graphs\\Across the Evolving Web\par}
-\vspace{0.65cm}
-{\color{oxburgundy}\rule{3.8cm}{1.5pt}}\\[0.65cm]
+\vspace{0.7cm}
+{\color{oxburgundy}\rule{3.2cm}{1.2pt}}\\[0.7cm]
 {\large\scshape\color{oxslate}Representation, Reasoning, and Verification\\[0.22em]from Web 1.0--4.0 to KG--LLM Systems\par}
 
-\vspace{1.2cm}
+\vspace{1.35cm}
 
 % --- Zone 3: Author Identity Block ---
 {\Large\bfseries\color{inkcharcoal}Khalil Latreche}\\[0.35em]
 {\normalsize\color{oxslate}University of 20 August 1955 -- Skikda, Algeria}\\[0.25em]
 {\small\sffamily\color{oxslate}ORCID: \href{https://orcid.org/0009-0001-1830-9482}{0009-0001-1830-9482}}
 
-\vspace{1.25cm}
+\vspace{1.35cm}
 
 % --- Zone 4: Concise Editorial Synopsis ---
-{\color{rulelight}\rule{0.86\textwidth}{0.45pt}}\\[0.65em]
-\begin{minipage}{0.86\textwidth}
+\begin{minipage}{0.84\textwidth}
 \centering
 \small\itshape\color{oxslate}
 An independent technical monograph and structured literature survey unifying Neuro-Symbolic AI, Knowledge Graphs, and Web 1.0--4.0 standards through compact definitions, step-by-step worked examples, a live-verified APA~7 bibliography, and a minimal reference implementation of a verifiable KG--LLM pipeline.
-\end{minipage}\\[0.65em]
-{\color{rulelight}\rule{0.86\textwidth}{0.45pt}}
+\end{minipage}
 
 \vfill
 
-% --- Zone 5: Structured Publication Metadata Card ---
-\begin{mdframed}[
-  hidealllines=true,
-  leftline=true,
-  linecolor=oxburgundy,
-  linewidth=2.2pt,
-  backgroundcolor=paperwarm,
-  innerleftmargin=14pt,
-  innerrightmargin=14pt,
-  innertopmargin=10pt,
-  innerbottommargin=10pt
-]
-\sffamily\footnotesize\color{inkcharcoal}
-\renewcommand{\arraystretch}{1.28}
-\begin{tabularx}{\linewidth}{@{}L{3.5cm} Y@{}}
+% --- Zone 5: Minimalist Pure-White Publication Metadata Block ---
+{\color{rulelight}\rule{\textwidth}{0.5pt}}\\[0.7em]
+{\sffamily\footnotesize\color{inkcharcoal}
+\renewcommand{\arraystretch}{1.32}
+\begin{tabularx}{\textwidth}{@{}L{3.5cm} Y@{}}
 \textbf{\color{oxburgundy}Version \& Date}       & Version 1.0 \;\textcolor{oxburgundy}{$\cdot$}\; {\today} \\
 \textbf{\color{oxburgundy}Classification}        & Independent Technical Monograph / Literature Survey \\
 \textbf{\color{oxburgundy}Review Status}         & Preprint / Independent Synthesis (Not a Peer-Reviewed Publication) \\
 \textbf{\color{oxburgundy}Companion Code}        & \href{https://github.com/latreche-khalil/Verifiable-KG-LLM}{\texttt{github.com/latreche-khalil/Verifiable-KG-LLM}} (Python 3, MIT License) \\
 \textbf{\color{oxburgundy}Citation Style}        & Hybrid APA 7th Edition + Clickable References (99 live-verified entries) \\
 \textbf{\color{oxburgundy}Manuscript License}    & \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)} \\
-\end{tabularx}
-\end{mdframed}
+\end{tabularx}}\\[0.7em]
+{\color{rulelight}\rule{\textwidth}{0.5pt}}
 
-\vspace{0.75cm}
+\vspace{0.85cm}
 
 % --- Zone 6: Clean Single-Line Editorial Footer ---
-{\color{rulelight}\rule{\textwidth}{0.5pt}}\\[0.4em]
-{\scriptsize\sffamily\color{oxslate}\copyright~2026 Khalil Latreche \;\textcolor{oxburgundy}{$\cdot$}\; Open Science Release (\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0} Text \;/\; MIT Code)}\\[0.35em]
-{\color{oxburgundy}\rule{\textwidth}{1.6pt}}
+{\scriptsize\sffamily\color{oxslate}\copyright~2026 Khalil Latreche \;\textcolor{oxburgundy}{$\cdot$}\; Open Science Release (\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0} Text \;/\; MIT Code)}\\[0.45em]
+{\color{oxburgundy}\rule{\textwidth}{1.2pt}}
 \end{titlepage}
 
 \clearpage
@@ -592,6 +581,7 @@ An independent technical monograph and structured literature survey unifying Neu
 \markboth{Abstract \& Reading Guide}{Abstract \& Reading Guide}
 
 \begin{defbox}
+\raggedright
 \textbf{Document Metadata \& Transparency Disclosure}\\
 \textbf{Classification:} Independent Technical Monograph / Literature Survey (v1.0; non-peer-reviewed) \;|\; \textbf{Author:} Khalil Latreche (\href{https://orcid.org/0009-0001-1830-9482}{ORCID: 0009-0001-1830-9482}), University of 20 August 1955 -- Skikda, Algeria \;|\; \textbf{Date:} \today.\\
 \textbf{Licensing:} Text/figures under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}; companion code (\companionrepo, \texttt{CITATION.cff}) under \textbf{MIT}.\\
@@ -627,11 +617,10 @@ This streamlined monograph presents an accessible, example-driven tour of Neuro-
 \textbf{Companion Code Artifact:} A \emph{Minimal Reference Implementation of a Verifiable KG--LLM Pipeline} (RDF/Turtle, OWL~2, W3C SHACL shapes, SPARQL/openCypher/ISO GQL queries, and a zero-dependency Python~3 prototype over $\mathcal{G}_{\text{curriculum}}$) is bundled in \companionrepo\ (GitHub-ready reference repository).
 \end{calloutbox}
 
-\begin{defbox}
-\textbf{How to Cite This Monograph (APA 7th Edition)}\\
+\vspace{4pt}\noindent
+{\small\textbf{How to Cite This Monograph (APA 7th Edition)}\\
 Latreche, K. (2026). \emph{Verifiable Neuro-Symbolic AI and Knowledge Graphs across the evolving Web: Representation, reasoning, and verification from Web 1.0--4.0 to KG--LLM systems} (Version 1.0) [Independent technical monograph / literature survey]. University of 20 August 1955 -- Skikda, Algeria. ORCID: \href{https://orcid.org/0009-0001-1830-9482}{0009-0001-1830-9482}. Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\\
-{\scriptsize\color{oxslate}\emph{Machine-readable citation metadata (CFF 1.2.0) and companion code are provided in \texttt{Verifiable-KG-LLM/CITATION.cff}; append the Zenodo DOI upon archival deposit.}}
-\end{defbox}
+{\scriptsize\color{oxslate}\emph{Machine-readable citation metadata (CFF 1.2.0) and companion code are provided in \texttt{Verifiable-KG-LLM/CITATION.cff}; append the Zenodo DOI upon archival deposit.}}}
 
 \clearpage
 \tableofcontents
@@ -663,7 +652,6 @@ Table~\ref{tab:acronyms} provides a compact lookup for the core acronyms used th
 \label{tab:acronyms}
 \begin{tabularx}{\textwidth}{@{}L{2.3cm} X L{2.3cm} X@{}}
 \toprule
-\rowcolor{tblheadbg}
 \tblhead{Acronym} & \tblhead{Meaning} & \tblhead{Acronym} & \tblhead{Meaning} \\
 \midrule
 \textbf{A2A} & Agent-to-Agent Protocol & \textbf{LLM} & Large Language Model \\
@@ -821,9 +809,8 @@ To keep every architecture easy to understand, we organize Neuro-Symbolic AI int
 \renewcommand{\arraystretch}{1.2}
 \caption{How an Open-World verification gate interprets database lookups.}
 \label{tab:lookup_states}
-\begin{tabularx}{\textwidth}{@{}l X X@{}}
+\begin{tabularx}{\textwidth}{@{}L{3.1cm} Y Y@{}}
 \toprule
-\rowcolor{tblheadbg}
 \tblhead{Lookup Outcome} & \tblhead{What It Means} & \tblhead{Recommended System Action} \\
 \midrule
 \textbf{\textsc{Match Found}} & Verified against an authoritative record & Accept and attach clickable evidence trail \\
@@ -1024,7 +1011,6 @@ Table~\ref{tab:web_generations_comparison} summarizes how data representation, s
 \label{tab:web_generations_comparison}
 \begin{tabularx}{\textwidth}{@{}L{2.0cm} L{2.7cm} L{2.8cm} X@{}}
 \toprule
-\rowcolor{tblheadbg}
 \tblhead{Generation} & \tblhead{Interaction Style} & \tblhead{How Data Looks} & \tblhead{Role of KGs \& Neuro-Symbolic AI} \\
 \midrule
 \textbf{Web 1.0}\newline\footnotesize(1990s) & Read-only browsing via hyperlinks & Raw HTML text, URLs, keyword indices & \textbf{None:} Search engines match words (strings), not real-world concepts. \\
@@ -1116,7 +1102,6 @@ Imagine a patient with a penicillin allergy searching online for an antibiotic t
 \label{tab:web_standards_guide}
 \begin{tabularx}{\textwidth}{@{}L{2.8cm} L{2.3cm} Y@{}}
 \toprule
-\rowcolor{tblheadbg}
 \tblhead{Standard / Tech} & \tblhead{Web Era} & \tblhead{What It Does in Plain English} \\
 \midrule
 \textbf{HTML / HTTP / URL} & Web 1.0 & Displays linked documents and web pages for human browsers. \\
@@ -1243,7 +1228,6 @@ Table~\ref{tab:neural_vs_symbolic} contrasts both paradigms side by side.
 \label{tab:neural_vs_symbolic}
 \begin{tabularx}{\textwidth}{@{}L{2.9cm} Y Y@{}}
 \toprule
-\rowcolor{tblheadbg}
 \tblhead{Dimension} & \tblhead{Neural AI (System 1)} & \tblhead{Symbolic AI (System 2)} \\
 \midrule
 \textbf{How Knowledge Is Stored} & Implicitly across millions/billions of continuous weights & Explicitly as readable entities, triples, ontologies, and rules \\
@@ -1388,7 +1372,6 @@ Suppose an LLM extracts the factually false claim $(\text{Python}, \texttt{manda
 \label{tab:five_layer_verification}
 \begin{tabularx}{\textwidth}{@{}L{3.6cm} Y@{}}
 \toprule
-\rowcolor{tblheadbg}
 \tblhead{Technology / Layer} & \tblhead{Exact Function (and What It Does \emph{Not} Do)} \\
 \midrule
 \textbf{OWL 2} & Defines formal meanings, class hierarchies, and logical inference (Open-World)~\cite{baader2003description}. \\
@@ -1413,7 +1396,6 @@ Think of \textbf{OWL} as an optimistic detective: if a passport is missing a bir
 \label{tab:owl_vs_shacl}
 \begin{tabularx}{\textwidth}{@{}L{2.9cm} Y Y@{}}
 \toprule
-\rowcolor{tblheadbg}
 \tblhead{Feature} & \tblhead{OWL 2 (Inference)} & \tblhead{W3C SHACL (Validation)} \\
 \midrule
 \textbf{World Assumption} & Open-World (missing data = unknown) & Closed-World (missing required field = violation) \\
@@ -1558,7 +1540,6 @@ Table~\ref{tab:kge_intuition} compares what relational patterns each model can e
 \label{tab:kge_intuition}
 \begin{tabularx}{\textwidth}{@{}L{2.15cm} X c c c c C{1.35cm} C{1.45cm}@{}}
 \toprule
-\rowcolor{tblheadbg}
 \tblhead{Model} & \tblhead{Core Geometric Idea} & \tblhead{Sym.} & \tblhead{Asym.} & \tblhead{Inv.} & \tblhead{Comp.} & \tblhead{FB15k-237} & \tblhead{WN18RR} \\
 \midrule
 \textbf{\textsf{TransE}}~\citenum{bordes2013transe} & Straight-line arrow shift & \xmark & \cmark & \cmark & \cmark & 0.313 & 0.228 \\
@@ -1637,7 +1618,6 @@ Today, two graph database families dominate production systems (Table~\ref{tab:l
 \label{tab:lpg_vs_rdf}
 \begin{tabularx}{\textwidth}{@{}L{2.8cm} Y Y@{}}
 \toprule
-\rowcolor{tblheadbg}
 \tblhead{Aspect} & \tblhead{Labeled Property Graphs (LPG)} & \tblhead{RDF Triple Stores} \\
 \midrule
 \textbf{Data Model} & Nodes \& edges with key-value properties & Global $\langle s, p, o \rangle$ triples with Web IRIs \\
@@ -1762,7 +1742,7 @@ Why isn't standard text RAG enough? Text RAG splits documents into fixed chunks 
 \begin{scope}[on background layer]
     \node[edGroup, fit=(p1_in)(p1_core)(p1_out), inner sep=7pt] {};
     \node[edGroup, fit=(p2_in)(p2_core)(p2_out), inner sep=7pt] {};
-    \node[edGroup, fit=(p3_in)(p3_core)(p3_out), inner sep=7pt, draw=oxsage!35, fill=sagetint!35] {};
+    \node[edGroup, fit=(p3_in)(p3_core)(p3_out), inner sep=7pt, draw=oxsage!45, fill=none] {};
 \end{scope}
 \end{tikzpicture}
 \caption{Visual comparison of Pure LLM, Text RAG, and Neuro-Symbolic KG--LLM architectures.}
@@ -1777,7 +1757,6 @@ Why isn't standard text RAG enough? Text RAG splits documents into fixed chunks 
 \label{tab:arch_patterns}
 \begin{tabularx}{\textwidth}{@{}L{3.0cm} L{3.3cm} Y Y@{}}
 \toprule
-\rowcolor{tblheadbg}
 \tblhead{Pattern} & \tblhead{How It Works} & \tblhead{Key Strength} & \tblhead{Main Failure Point} \\
 \midrule
 \textbf{LLM-Only}~\citenum{brown2020language}\citenum{dahl2024large} & Prompt $\to$ LLM $\to$ Answer & Zero extra infrastructure & Stale memory and confident hallucinations \\
@@ -1887,12 +1866,11 @@ Table~\ref{tab:case_studies} gives a quick guide comparing seven peer-reviewed f
 \begin{table}[htbp]
 \centering
 \scriptsize
-\renewcommand{\arraystretch}{1.18}
+\renewcommand{\arraystretch}{1.08}
 \caption{Side-by-side guide to seven peer-reviewed flagship KG--LLM research systems.}
 \label{tab:case_studies}
 \begin{tabularx}{\textwidth}{@{}L{2.7cm} L{2.4cm} Y L{3.0cm}@{}}
 \toprule
-\rowcolor{tblheadbg}
 \tblhead{System (Venue)} & \tblhead{Best-Fit Task} & \tblhead{Core Mechanism} & \tblhead{Main Trade-Off} \\
 \midrule
 \textbf{\textsc{KG-GPT}} (EMNLP 23)~\citenum{kim2023kggpt} & Fact checking \& KGQA & Sentence split $\to$ graph lookup $\to$ LLM inference & Limited by graph completeness \\
@@ -1918,12 +1896,11 @@ Many practitioners confuse \textbf{Corpus Thematic Graphs} (extracted heuristica
 \begin{table}[htbp]
 \centering
 \small
-\renewcommand{\arraystretch}{1.18}
+\renewcommand{\arraystretch}{1.08}
 \caption{Corpus thematic graphs vs. formal knowledge ontologies.}
 \label{tab:thematic_vs_formal}
 \begin{tabularx}{\textwidth}{@{}L{2.7cm} Y Y@{}}
 \toprule
-\rowcolor{tblheadbg}
 \tblhead{Dimension} & \tblhead{Thematic Graphs (e.g., Leiden / OpenIE)} & \tblhead{Formal Ontologies (RDF/OWL/SHACL)} \\
 \midrule
 \textbf{Source} & Unstructured reports, news, transcripts & Curated databases, W3C standards, axioms \\
@@ -1934,6 +1911,7 @@ Many practitioners confuse \textbf{Corpus Thematic Graphs} (extracted heuristica
 \end{tabularx}
 \end{table}
 
+\enlargethispage{1.5\baselineskip}
 \begin{calloutbox}[oxburgundy]
 \textbf{Chapter 5 Key Takeaways}
 \begin{itemize}[leftmargin=*, nosep]
@@ -1994,7 +1972,7 @@ Instead of trusting an entire paragraph blindly, the pipeline audits one atomic 
 \label{fig:evidence_carrying_pipeline}
 \end{figure}
 
-\begin{examplebox}
+\begin{examplebox}[nobreak=true]
 \textbf{Worked Example: Explainable Evidence Certificate in Resume Screening}\\[3pt]
 Instead of outputting a vague verdict like \emph{``Candidate fits the ML role,''} an Evidence-Carrying system emits an inspectable record:
 \begin{itemize}[leftmargin=*, nosep]
@@ -2043,7 +2021,6 @@ In Web 3.0 \textbf{Decentralized Knowledge Graphs (DKGs)}, W3C PROV-O metadata~\
 \label{tab:crypto_vs_truth}
 \begin{tabularx}{\textwidth}{@{}L{2.7cm} L{2.8cm} Y Y@{}}
 \toprule
-\rowcolor{tblheadbg}
 \tblhead{Layer} & \tblhead{Tool} & \tblhead{What It Guarantees} & \tblhead{What It Cannot Guarantee} \\
 \midrule
 \textbf{Integrity} & SHA-256 / Merkle hash & Detects if text was altered & Does not prove original text is true \\
@@ -2070,12 +2047,12 @@ To bridge architectural theory and runnable engineering practice, Figure~\ref{fi
 \centering
 \begin{tikzpicture}[
     scale=0.80, transform shape,
-    snode/.style={rectangle, draw=oxslate!60, fill=white, rounded corners=3pt, line width=0.8pt, align=center, font=\sffamily\scriptsize, text=inkcharcoal, inner sep=4.5pt, minimum width=5.1cm, edShadow},
-    gnode/.style={rectangle, draw=oxburgundy!85, fill=burgundytint, rounded corners=3pt, line width=0.85pt, align=center, font=\sffamily\scriptsize, text=inkcharcoal, inner sep=4.5pt, minimum width=5.1cm, edShadow},
-    vnode/.style={rectangle, draw=oxsage!85, fill=sagetint, rounded corners=3pt, line width=0.85pt, align=center, font=\sffamily\scriptsize, text=inkcharcoal, inner sep=4.5pt, minimum width=3.6cm, edShadow},
-    unode/.style={rectangle, draw=oxamber!85, fill=ambertint, rounded corners=3pt, line width=0.85pt, align=center, font=\sffamily\scriptsize, text=inkcharcoal, inner sep=4.5pt, minimum width=3.6cm, edShadow}
+    snode/.style={rectangle, draw=oxslate!50, fill=white, rounded corners=2pt, line width=0.65pt, align=center, font=\sffamily\scriptsize, text=inkcharcoal, inner sep=4.5pt, minimum width=5.1cm},
+    gnode/.style={rectangle, draw=oxburgundy!80, fill=white, rounded corners=2pt, line width=0.8pt, align=center, font=\sffamily\scriptsize, text=inkcharcoal, inner sep=4.5pt, minimum width=5.1cm},
+    vnode/.style={rectangle, draw=oxsage!80, fill=white, rounded corners=2pt, line width=0.8pt, align=center, font=\sffamily\scriptsize, text=inkcharcoal, inner sep=4.5pt, minimum width=3.6cm},
+    unode/.style={rectangle, draw=oxamber!80, fill=white, rounded corners=2pt, line width=0.8pt, align=center, font=\sffamily\scriptsize, text=inkcharcoal, inner sep=4.5pt, minimum width=3.6cm}
 ]
-    \node[snode, fill=paperwarm] (u)  at (0, 0)     {\textbf{1. User Question} (\texttt{pipeline.py})};
+    \node[snode]                 (u)  at (0, 0)     {\textbf{1. User Question} (\texttt{pipeline.py})};
     \node[snode]                 (c)  at (0, -1.02) {\textbf{2. LLM / Parser:} Structured Claim Extraction};
     \node[snode]                 (kg) at (0, -2.04) {\textbf{3. Knowledge Graph:} \texttt{curriculum.ttl} + \texttt{ontology.owl}};
     \node[gnode]                 (sh) at (0, -3.06) {\textbf{\color{oxburgundy}4. Structural SHACL Gate:} \texttt{shapes.ttl} (Schema \& PROV-O only)};
@@ -2083,7 +2060,7 @@ To bridge architectural theory and runnable engineering practice, Figure~\ref{fi
     \node[snode]                 (pr) at (0, -5.10) {\textbf{6. PROV-O Provenance:} \texttt{provenance.py} (JSON-LD + SHA-256/HMAC)};
     \node[gnode]                 (ev) at (0, -6.12) {\textbf{\color{oxburgundy}7. Evidence Verification Gate} (Domain Check + OWA)};
 
-    \node[vnode] (ok)  at (-2.6, -7.45) {\textbf{\color{oxsage}Valid (\textsc{Supported})}\\[1pt]Grounded Answer + Source};
+    \node[vnode] (ok)  at (-2.6, -7.45) {\textbf{\color{oxsage}Valid ({\rmfamily\textsc{Supported}})}\\[1pt]Grounded Answer + Source};
     \node[unode] (abs) at ( 2.6, -7.45) {\textbf{\color{oxamber}Unknown / Stale / Refuted}\\[1pt]Abstention or Veto + Explanation};
 
     \draw[edArr] (u) -- (c);
@@ -2161,7 +2138,6 @@ Just as human experts say ``I need to check the chart'' instead of guessing, a c
 \label{tab:epistemic_tristate}
 \begin{tabularx}{\textwidth}{@{}L{2.3cm} Y Y Y@{}}
 \toprule
-\rowcolor{tblheadbg}
 \tblhead{Epistemic State} & \tblhead{Evidence Status} & \tblhead{System Action} & \tblhead{Risk If Misclassified} \\
 \midrule
 \textbf{\textsc{True}} & Verified path in KG + valid PROV-O lineage & Emit answer with source citation & Rejecting genuine verified knowledge \\
@@ -2257,11 +2233,30 @@ In \textsc{Hybrid-Driving}, a Scenario Evolution Knowledge Graph tracks every ve
 
 \subsection{HR Recruitment, Fairness Auditing, Legal QA, and Education}
 \begin{itemize}[leftmargin=*, nosep]
-    \item \textbf{Explainable Resume Intelligence \& Standardized Skill Graphs:} Linking extracted CV skills to the European \textbf{ESCO} taxonomy~\cite{kavas2025multilingual} and graph-aware job recommendation models (AAAI; \citeinline{wu2024exploring}) enables recruitment systems to check mandatory qualifications symbolically while citing exact resume evidence instead of relying on opaque similarity scores.
+    \item \textbf{Explainable Resume Intelligence \& Standardized Skill Graphs:} Linking extracted CV skills to the European \textbf{ESCO} taxonomy~\cite{kavas2025multilingual} and graph-aware job recommendation models (AAAI; \citeinline{wu2024exploring}) enables recruitment systems to check mandatory qualifications symbolically while citing exact resume evidence instead of relying on opaque similarity scores. This directly motivates the Neuro-Symbolic extension of the author's graduation project presented below.
     \item \textbf{Fairness Auditing (\textsc{PopResume}; \citeinline{yu2026popresume}):} Auditing 60,884 population-representative resumes via causal fairness theory~\cite{pearl2009causality, kusner2017counterfactual}, \textsc{PopResume} uncovered five subtle demographic bias patterns hidden behind polite LLM explanations. Pruning proxy attributes and enforcing W3C SHACL qualification gates helps suppress observable demographic leakage~\cite{knublauch2017shacl}.
     \item \textbf{Legal QA (\textsc{JurisGraph}; \citeinline{zhang2025jurisgraph}):} Connects a fine-tuned legal LLM to a Criminal Law Knowledge Graph covering 483 statutory offenses (achieving 95\% accuracy in its evaluated PRC benchmark), showing how grounding citations in an authoritative legal graph prevents \emph{Mata v. Avianca} fabrications.
     \item \textbf{Intelligent Tutoring (Closing the $\mathcal{G}_{\text{curriculum}}$ Loop)~\cite{abowd1999classroom, pan2024unifying}:} Extending classic instrumented educational spaces (\emph{Classroom 2000}; \citeinline{abowd1999classroom}), KG-grounded tutoring checks prerequisite chains over $\mathcal{G}_{\text{curriculum}}$: when a student with only \emph{Python} (\texttt{recommended\_prereq}) asks to jump straight into Deep Learning, the tutor flags missing \emph{LinearAlgebra} and \emph{MachineLearning} (\texttt{mandatory\_prereq}) and builds an evidence-backed study plan!
 \end{itemize}
+
+\begin{examplebox}
+\textbf{Case Study: Explainable AI-Driven Resume Intelligence (Graduation Project Baseline $\to$ Proposed Neuro-Symbolic Extension)}\\[3pt]
+To demonstrate how a working RAG application evolves into a verifiable Neuro-Symbolic system, we explicitly separate what the author already implemented in his Bachelor's graduation project (\emph{Explainable AI-Driven Resume Intelligence}, University of 20 August 1955 -- Skikda, 2026) from the Neuro-Symbolic extension proposed in this monograph:\\[3pt]
+\textbf{Part A: Implemented Graduation Project Baseline (Current Operational System)}
+\begin{enumerate}[leftmargin=*, nosep]
+    \item \textbf{Document Ingestion \& OCR Extraction:} Extracts raw text sections (education, experience, projects, skills) from unstructured candidate resumes (PDF/DOCX).
+    \item \textbf{Privacy-Preserving PII Masking:} Sanitizes direct personal identifiers (name, contact details, residential address, gender markers) before any downstream modeling.
+    \item \textbf{Lightweight Local Contextual Model \& RAG Retrieval:} Runs a lightweight, locally deployed contextual model for semantic understanding and vector retrieval (RAG) over sanitized resume chunks to select relevant candidate passages.
+    \item \textbf{LLM Deep Analysis \& Evidence-Grounded RAG Output:} Passes the masked, retrieved resume text to an LLM for deeper analysis, returning structured skill-gap feedback and career guidance accompanied by supporting resume evidence excerpts.
+\end{enumerate}
+\emph{Boundary of the Implemented Baseline:} Pairing PII masking and a lightweight local contextual model with evidence-grounded RAG+LLM analysis protects direct identity and surfaces textual excerpts, but still relies on passage similarity rather than formal graphs, so it cannot deterministically verify mandatory prerequisites, cleanly align non-canonical or bilingual university diplomas (such as Algerian and North African curricula) to global taxonomies, or guarantee zero qualification hallucinations.\par\medskip
+\noindent\textbf{Part B: Proposed Neuro-Symbolic Extension (Research Roadmap)}\nopagebreak[4]
+\begin{enumerate}[leftmargin=*, nosep]
+    \item \textbf{ESCO Knowledge Graph Grounding:} Map extracted skills, qualifications, and job roles into a typed Knowledge Graph anchored to the multilingual European \textbf{ESCO} taxonomy~\cite{kavas2025multilingual, wu2024exploring} (e.g., mapping ``PyTorch'' $\to$ \emph{Deep Learning Frameworks}), combining KGE semantic similarity with human review so regional and non-traditional degrees are aligned fairly.
+    \item \textbf{Symbolic Eligibility \& SHACL Fairness Gate:} Enforce mandatory credentials through deterministic logic rules and apply W3C SHACL proxy-pruning checks informed by \textsc{PopResume}~\cite{yu2026popresume, knublauch2017shacl}, separating a PII-blind operational scoring layer from an isolated fairness-audit layer.
+    \item \textbf{PROV-O Evidence Provenance \& Human-in-the-Loop Report:} Anchor every claimed skill to exact resume lines via W3C PROV-O~\cite{w3c2013provo} and flag unmentioned competencies as \textsc{Unknown} under the Open-World Assumption, delivering auditable decision support aligned with consolidated EU AI Act Articles~10--14~\cite{euaiact2024, euaiact2026amend} and GDPR Article~22~\cite{gdpr2016}.
+\end{enumerate}
+\end{examplebox}
 
 \subsection{Scientific Discovery, Finance (AML), and Supply Chains}
 \begin{itemize}[leftmargin=*, nosep]
@@ -2283,17 +2278,6 @@ Next, a Temporal GNN scores suspicious velocity while a symbolic SHACL/SPARQL ru
 \end{examplebox}
 
 \begin{examplebox}
-\textbf{Worked Example: Explainable Resume Intelligence \& EU AI Act Alignment}\\[3pt]
-Tracing how a Neuro-Symbolic recruitment pipeline grounded in standardized labor ontologies works end to end:
-\begin{enumerate}[leftmargin=*, nosep]
-    \item \textbf{OCR + PII Masking:} Reads the candidate's PDF CV and hides name, age, gender, and address before scoring.
-    \item \textbf{ESCO Knowledge Graph Mapping:} Links extracted skills to standardized European ESCO concepts~\cite{kavas2025multilingual, wu2024exploring} (e.g., mapping ``PyTorch'' $\to$ \emph{Deep Learning Frameworks}).
-    \item \textbf{Symbolic Qualification \& Fairness Gate:} Verifies mandatory statutory licenses via logic rules and runs SHACL proxy-pruning checks grounded in \textsc{PopResume}~\cite{yu2026popresume, knublauch2017shacl} so demographic proxies never influence rankings.
-    \item \textbf{Human-in-the-Loop Report:} Delivers a transparent skill-gap report citing exact resume lines, supporting transparency and human-oversight workflows under consolidated EU AI Act Articles~10--14~\cite{euaiact2024, euaiact2026amend} and GDPR Article~22~\cite{gdpr2016}.
-\end{enumerate}
-\end{examplebox}
-
-\begin{examplebox}
 \textbf{Worked Example: Supply Chain Single-Point-of-Failure \& ESG Provenance}\\[3pt]
 An automaker tracks 50,000 parts across four tiers of global suppliers in a Bill-of-Materials Knowledge Graph. A graph cut-vertex scan reveals that \emph{two competing Tier-1 brake suppliers both secretly depend on the exact same Tier-3 microcontroller plant}! By traversing upstream dependency paths and checking W3C PROV-O origin certificates, procurement teams qualify a backup supplier months before a regional outage strikes, while supporting audit documentation for European supply-chain due-diligence obligations.
 \end{examplebox}
@@ -2308,7 +2292,6 @@ Table~\ref{tab:comparative_applications} synthesizes how knowledge flows and pri
 \label{tab:comparative_applications}
 \begin{tabularx}{\textwidth}{@{}L{2.65cm} L{1.95cm} Y Y@{}}
 \toprule
-\rowcolor{tblheadbg}
 \tblhead{Domain / System} & \tblhead{Flow Direction} & \tblhead{Role of KG + Symbolic Rules} & \tblhead{Key Real-World Boundary} \\
 \midrule
 \textbf{Medicine (\textsc{DALK}~\citenum{li2024dalk}, \textsc{MedGraphRAG}~\citenum{wu2025medgraphrag})} & $\text{LLM} \leftrightarrow \text{KG}$ & Organizes genes, proteins, clinical hierarchies & Co-occurrence $\neq$ clinical causality; needs trials \\
@@ -2343,12 +2326,11 @@ Evaluating a medical or legal AI solely by how eloquent its answers sound is lik
 \begin{table}[htbp]
 \centering
 \small
-\renewcommand{\arraystretch}{1.18}
+\renewcommand{\arraystretch}{1.08}
 \caption[Quick comparison of AI system families]{Quick comparison of AI system families~\cite{delong2023neurosymbolic, pan2024unifying, cheng2024neuralsymbolic, lewis2020retrieval}.}
 \label{tab:system_families}
 \begin{tabularx}{\textwidth}{@{}L{2.6cm} Y Y L{2.5cm}@{}}
 \toprule
-\rowcolor{tblheadbg}
 \tblhead{System Family} & \tblhead{Best Use Case} & \tblhead{Traceability} & \tblhead{Primary Risk} \\
 \midrule
 \textbf{Pure LLM} & Creative drafting \& summarization & Low (opaque weights) & Hallucinations \\
@@ -2441,8 +2423,8 @@ Before building a real AI application, use the decision map in Figure~\ref{fig:d
 \centering
 \begin{tikzpicture}[
     scale=0.82, transform shape,
-    qbox/.style={rectangle, draw=oxburgundy!80, fill=paperwarm, rounded corners=4pt, line width=0.85pt, align=center, font=\sffamily\scriptsize\bfseries, text=inkcharcoal, inner sep=5.5pt, edShadow},
-    abox/.style={rectangle, draw=oxsage!85, fill=sagetint, rounded corners=3pt, line width=0.85pt, align=center, font=\sffamily\scriptsize, text=inkcharcoal, inner sep=5.5pt, edShadow}
+    qbox/.style={rectangle, draw=oxburgundy!75, fill=white, rounded corners=2.5pt, line width=0.75pt, align=center, font=\sffamily\scriptsize\bfseries, text=inkcharcoal, inner sep=5.5pt},
+    abox/.style={rectangle, draw=oxslate!50, fill=white, rounded corners=2pt, line width=0.7pt, align=center, font=\sffamily\scriptsize, text=inkcharcoal, inner sep=5.5pt}
 ]
     \node[qbox, text width=4.6cm] (q1) at (0, 0) {Q1: Do you need external, up-to-date facts beyond LLM memory?};
     \node[abox, text width=3.2cm, right=1.35cm of q1] (a1) {\textbf{\color{oxslate}Pure LLM}\\Creative writing, drafting, brainstorming};
@@ -2497,6 +2479,7 @@ To help readers review the entire monograph quickly, or prepare for an academic 
 \end{enumerate}
 
 \begin{calloutbox}[oxsage]
+\raggedright
 \textbf{Minimal Reference Implementation (\companionrepo)}
 To demonstrate the monograph's \emph{Representation $\to$ Reasoning $\to$ Verification} pipeline in runnable form, the companion repository \texttt{Verifiable-KG-LLM/} provides a \emph{Minimal Reference Implementation of a Verifiable KG--LLM Pipeline} (Figure~\ref{fig:end2end_verifiable_system}):
 \begin{itemize}[leftmargin=*, nosep]
@@ -2515,6 +2498,9 @@ To demonstrate the monograph's \emph{Representation $\to$ Reasoning $\to$ Verifi
 \renewcommand{\bibname}{References}
 \addcontentsline{toc}{chapter}{References}
 \begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{4.5pt}
+\setlength{\parskip}{0pt}
 \emergencystretch=2em
 
 \bibitem{mata2023avianca}
