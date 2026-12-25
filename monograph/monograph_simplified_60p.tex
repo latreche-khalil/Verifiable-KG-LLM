@@ -194,11 +194,11 @@
     leftline=true,
     linecolor=oxslate!55,
     linewidth=1.2pt,
-    backgroundcolor=paperwarm,
+    backgroundcolor=white,
     innerleftmargin=9pt,
-    innerrightmargin=8pt,
-    innertopmargin=4.5pt,
-    innerbottommargin=4.5pt,
+    innerrightmargin=4pt,
+    innertopmargin=3pt,
+    innerbottommargin=3pt,
     skipabove=5.5pt,
     skipbelow=5.5pt,
     nobreak=true
@@ -211,13 +211,13 @@
   \begin{mdframed}[
     hidealllines=true,
     leftline=true,
-    linecolor=oxburgundy!60,
-    linewidth=1.35pt,
-    backgroundcolor=paperwarm,
+    linecolor=oxburgundy!65,
+    linewidth=1.3pt,
+    backgroundcolor=white,
     innerleftmargin=9pt,
-    innerrightmargin=8pt,
-    innertopmargin=5pt,
-    innerbottommargin=5pt,
+    innerrightmargin=4pt,
+    innertopmargin=3.5pt,
+    innerbottommargin=3.5pt,
     skipabove=6.5pt,
     skipbelow=6.5pt,
     #1
@@ -230,13 +230,13 @@
   \begin{mdframed}[
     hidealllines=true,
     leftline=true,
-    linecolor=#1!60,
-    linewidth=1.35pt,
-    backgroundcolor=paperwarm,
+    linecolor=#1!65,
+    linewidth=1.3pt,
+    backgroundcolor=white,
     innerleftmargin=9pt,
-    innerrightmargin=8pt,
-    innertopmargin=5pt,
-    innerbottommargin=5pt,
+    innerrightmargin=4pt,
+    innertopmargin=3.5pt,
+    innerbottommargin=3.5pt,
     skipabove=6.5pt,
     skipbelow=6.5pt,
     nobreak=true
@@ -245,7 +245,7 @@
   \end{mdframed}%
 }
 
-% --- Storytelling & Reader-Engagement Boxes (Whisper-Light Editorial Style) ---
+% --- Storytelling & Reader-Engagement Boxes (Shading kept ONLY on storyhook & goldidea) ---
 \newenvironment{storyhook}{%
   \begin{mdframed}[
     hidealllines=true,
@@ -269,15 +269,15 @@
   \begin{mdframed}[
     hidealllines=true,
     leftline=true,
-    linecolor=oxcrimson!60,
-    linewidth=1.4pt,
-    backgroundcolor=crimsonwash,
+    linecolor=oxcrimson!65,
+    linewidth=1.3pt,
+    backgroundcolor=white,
     innerleftmargin=9pt,
-    innerrightmargin=8pt,
-    innertopmargin=4.5pt,
-    innerbottommargin=4.5pt,
-    skipabove=6.5pt,
-    skipbelow=6.5pt,
+    innerrightmargin=4pt,
+    innertopmargin=3pt,
+    innerbottommargin=3pt,
+    skipabove=6pt,
+    skipbelow=6pt,
     nobreak=true
   ]\sloppy\small%
 }{%
@@ -288,15 +288,15 @@
   \begin{mdframed}[
     hidealllines=true,
     leftline=true,
-    linecolor=oxsage!60,
-    linewidth=1.4pt,
-    backgroundcolor=sagetint,
+    linecolor=oxsage!65,
+    linewidth=1.3pt,
+    backgroundcolor=white,
     innerleftmargin=9pt,
-    innerrightmargin=8pt,
-    innertopmargin=4.5pt,
-    innerbottommargin=4.5pt,
-    skipabove=6.5pt,
-    skipbelow=6.5pt,
+    innerrightmargin=4pt,
+    innertopmargin=3pt,
+    innerbottommargin=3pt,
+    skipabove=6pt,
+    skipbelow=6pt,
     nobreak=true
   ]\sloppy\small%
 }{%
@@ -335,8 +335,8 @@
   \vspace{4pt}\noindent
   \begin{mdframed}[
     hidealllines=true, topline=true, bottomline=true,
-    linecolor=rulelight, linewidth=0.8pt, backgroundcolor=paperwarm,
-    innerleftmargin=6pt, innerrightmargin=6pt, innertopmargin=6pt, innerbottommargin=6pt,
+    linecolor=rulelight, linewidth=0.7pt, backgroundcolor=white,
+    innerleftmargin=4pt, innerrightmargin=4pt, innertopmargin=5.5pt, innerbottommargin=5.5pt,
     skipabove=6pt, skipbelow=8pt,
     nobreak=true
   ]\sloppy\footnotesize
@@ -895,7 +895,7 @@ To keep every chapter logically consistent, $\mathcal{G}_{\text{curriculum}}$ ex
     scale=0.84, transform shape,
     ent/.style={rectangle, draw=oxburgundy!80, fill=white, rounded corners=8pt, line width=0.8pt, inner sep=4.5pt, font=\sffamily\footnotesize\bfseries, text=inkcharcoal, edShadow},
     paper/.style={rectangle, draw=oxsage!80, fill=sagetint, rounded corners=3pt, line width=0.8pt, inner sep=4.5pt, font=\sffamily\footnotesize, text=oxsage, edShadow},
-    edgelabel/.style={font=\sffamily\tiny, text=oxslate, fill=paperwarm, inner sep=1.2pt}
+    edgelabel/.style={font=\sffamily\tiny, text=oxslate, fill=white, inner sep=1.2pt}
 ]
     \node[ent]   (ai) at (0.2,  1.85) {ArtificialIntelligence};
     \node[paper] (s1) at (0.2, -1.55) {Study$_1$};
