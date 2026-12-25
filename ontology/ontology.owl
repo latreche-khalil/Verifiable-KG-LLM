@@ -1,0 +1,81 @@
+@prefix ex:   <https://univ-skikda.dz/curriculum#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# =========================================================================
+# OWL 2 Ontology for G_curriculum
+# Defines semantics, class hierarchy, transitivity, and prerequisite types.
+# =========================================================================
+
+<https://univ-skikda.dz/curriculum> a owl:Ontology ;
+    rdfs:label "Curriculum Neuro-Symbolic Ontology (G_curriculum)" ;
+    owl:versionInfo "1.0" .
+
+# --- Classes ---
+ex:AcademicConcept a owl:Class .
+ex:Course          a owl:Class ; rdfs:subClassOf ex:AcademicConcept .
+ex:Domain          a owl:Class ; rdfs:subClassOf ex:AcademicConcept .
+ex:Study           a owl:Class .
+ex:PrerequisiteClaim a owl:Class .
+
+# Disjointness constraint: a Study cannot simultaneously be a Course
+ex:Course owl:disjointWith ex:Study .
+
+# --- Object Properties ---
+# 1. Strict deductive transitivity: DeepLearning -> ML -> AI
+ex:subfieldOf a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:domain ex:AcademicConcept ;
+    rdfs:range  ex:AcademicConcept .
+
+# 2. Explicit prerequisite hierarchy distinguishing mandatory vs. recommended
+ex:prerequisiteFor a owl:ObjectProperty ;
+    rdfs:domain ex:Course ;
+    rdfs:range  ex:Course .
+
+ex:mandatoryPrerequisiteFor a owl:ObjectProperty ;
+    rdfs:subPropertyOf ex:prerequisiteFor ;
+    rdfs:domain ex:Course ;
+    rdfs:range  ex:Course ;
+    rdfs:comment "Required foundation enforced by accreditation/syllabus." .
+
+ex:recommendedPrerequisiteFor a owl:ObjectProperty ;
+    rdfs:subPropertyOf ex:prerequisiteFor ;
+    rdfs:domain ex:Course ;
+    rdfs:range  ex:Course ;
+    rdfs:comment "Helpful tooling or background; not unconditionally mandatory." .
+
+ex:investigatedIn a owl:ObjectProperty ;
+    rdfs:domain ex:AcademicConcept ;
+    rdfs:range  ex:Study .
+
+ex:discussedIn a owl:ObjectProperty ;
+    rdfs:domain ex:AcademicConcept ;
+    rdfs:range  ex:Study .
+
+ex:prerequisiteCourse a owl:ObjectProperty ;
+    rdfs:domain ex:PrerequisiteClaim ;
+    rdfs:range  ex:Course .
+
+ex:targetCourse a owl:ObjectProperty ;
+    rdfs:domain ex:PrerequisiteClaim ;
+    rdfs:range  ex:Course .
+
+# --- Datatype Properties ---
+# Functional property: each course has at most one official registrar code
+ex:courseCode a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ex:Course ;
+    rdfs:range  xsd:string .
+
+ex:title a owl:DatatypeProperty ;
+    rdfs:domain ex:Study ;
+    rdfs:range  xsd:string .
+
+ex:publicationYear a owl:DatatypeProperty ;
+    rdfs:domain ex:Study ;
+    rdfs:range  xsd:gYear .
+
+ex:requirementLevel a owl:DatatypeProperty ;
+    rdfs:domain ex:PrerequisiteClaim ;
+    rdfs:range  xsd:string .

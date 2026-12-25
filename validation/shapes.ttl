@@ -1,0 +1,60 @@
+@prefix ex:   <https://univ-skikda.dz/curriculum#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# =========================================================================
+# W3C SHACL Validation Shapes for Verifiable-KG-LLM
+#
+# IMPORTANT ARCHITECTURAL BOUNDARY:
+# SHACL validates structural conformance against declared constraints
+# (types, cardinality, mandatory provenance fields). SHACL does NOT prove
+# real-world factual truth: a false triple like (Python, mandatory, Biology)
+# can still pass SHACL if both endpoints are typed ex:Course and carry a
+# provenance link. Domain verification is therefore a separate stage.
+# =========================================================================
+
+ex:CourseShape a sh:NodeShape ;
+    sh:targetClass ex:Course ;
+    sh:property [
+        sh:path ex:courseCode ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Every Course must declare exactly one courseCode string." ;
+    ] .
+
+ex:PrerequisiteClaimShape a sh:NodeShape ;
+    sh:targetClass ex:PrerequisiteClaim ;
+    sh:property [
+        sh:path ex:prerequisiteCourse ;
+        sh:class ex:Course ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "prerequisiteCourse must reference a valid ex:Course." ;
+    ] ;
+    sh:property [
+        sh:path ex:targetCourse ;
+        sh:class ex:Course ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "targetCourse must reference a valid ex:Course." ;
+    ] ;
+    sh:property [
+        sh:path ex:requirementLevel ;
+        sh:in ( "mandatory" "recommended" ) ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "requirementLevel must be either 'mandatory' or 'recommended'." ;
+    ] ;
+    sh:property [
+        sh:path prov:wasDerivedFrom ;
+        sh:minCount 1 ;
+        sh:message "Rejected by SHACL: missing mandatory prov:wasDerivedFrom source." ;
+    ] ;
+    sh:property [
+        sh:path prov:wasGeneratedBy ;
+        sh:class prov:Activity ;
+        sh:minCount 1 ;
+        sh:message "Rejected by SHACL: missing mandatory prov:wasGeneratedBy activity." ;
+    ] .

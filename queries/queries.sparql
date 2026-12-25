@@ -1,0 +1,28 @@
+# =============================================================================
+# Verifiable-KG-LLM: W3C SPARQL 1.1 Queries over G_curriculum
+# Synchronized with Chapter 4 of monograph_simplified_60p.tex
+# =============================================================================
+PREFIX ex:   <https://univ-skikda.dz/curriculum#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# Query 1: 1- or 2-hop MANDATORY prerequisites for DeepLearning + supporting studies
+SELECT DISTINCT ?prereq ?studyTitle WHERE {
+    ?prereq (ex:mandatoryPrerequisiteFor |
+             ex:mandatoryPrerequisiteFor/ex:mandatoryPrerequisiteFor) ex:DeepLearning .
+    OPTIONAL {
+        ?prereq (ex:investigatedIn | ex:discussedIn) ?study .
+        ?study ex:title ?studyTitle .
+    }
+}
+
+# Query 2: Recommended tooling prerequisites for DeepLearning (kept strictly separate)
+# SELECT DISTINCT ?tool ?label WHERE {
+#     ?tool ex:recommendedPrerequisiteFor ex:DeepLearning .
+#     OPTIONAL { ?tool rdfs:label ?label . }
+# }
+
+# Query 3: Deductive transitive subfield chain (DeepLearning -> AI)
+# SELECT DISTINCT ?ancestor WHERE {
+#     ex:DeepLearning ex:subfieldOf+ ?ancestor .
+# }

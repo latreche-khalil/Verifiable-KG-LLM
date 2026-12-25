@@ -1,0 +1,91 @@
+@prefix ex:   <https://univ-skikda.dz/curriculum#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# =========================================================================
+# G_curriculum Knowledge Graph (RDF / Turtle + W3C PROV-O)
+# Explicitly distinguishes mandatory vs. recommended prerequisites.
+# =========================================================================
+
+# --- Courses & Domains ---
+ex:Python a ex:Course ;
+    rdfs:label "Python Programming" ;
+    ex:courseCode "CS101" .
+
+ex:LinearAlgebra a ex:Course ;
+    rdfs:label "Linear Algebra" ;
+    ex:courseCode "MATH102" .
+
+ex:MachineLearning a ex:Course ;
+    rdfs:label "Machine Learning" ;
+    ex:courseCode "CS301" ;
+    ex:subfieldOf ex:ArtificialIntelligence ;
+    ex:investigatedIn ex:Study1 .
+
+ex:DeepLearning a ex:Course ;
+    rdfs:label "Deep Learning" ;
+    ex:courseCode "CS401" ;
+    ex:subfieldOf ex:MachineLearning ;
+    ex:discussedIn ex:Study2 .
+
+ex:Biology a ex:Course ;
+    rdfs:label "Introductory Biology" ;
+    ex:courseCode "BIO101" .
+
+ex:ArtificialIntelligence a ex:Domain ;
+    rdfs:label "Artificial Intelligence" .
+
+# --- Explicit Prerequisite Relations (Mandatory vs. Recommended) ---
+# Direct & 2-hop chains ending at DeepLearning:
+#   LinearAlgebra -> MachineLearning -> DeepLearning (mandatory)
+#   LinearAlgebra -> DeepLearning (direct mandatory math foundation)
+#   Python -> MachineLearning & DeepLearning (recommended implementation tooling)
+ex:LinearAlgebra    ex:mandatoryPrerequisiteFor   ex:MachineLearning .
+ex:MachineLearning  ex:mandatoryPrerequisiteFor   ex:DeepLearning .
+ex:LinearAlgebra    ex:mandatoryPrerequisiteFor   ex:DeepLearning .
+ex:Python           ex:recommendedPrerequisiteFor ex:MachineLearning .
+ex:Python           ex:recommendedPrerequisiteFor ex:DeepLearning .
+
+# --- Empirical Studies ---
+ex:Study1 a ex:Study ;
+    ex:title "Empirical Evaluation of Feature Engineering in Machine Learning" ;
+    ex:publicationYear "2024"^^xsd:gYear .
+
+ex:Study2 a ex:Study ;
+    ex:title "Representational Scaling Laws in Deep Neural Architectures" ;
+    ex:publicationYear "2025"^^xsd:gYear .
+
+# --- Reified Verified Claims with W3C PROV-O Provenance ---
+ex:Claim_LA_DL a ex:PrerequisiteClaim ;
+    ex:prerequisiteCourse ex:LinearAlgebra ;
+    ex:targetCourse       ex:DeepLearning ;
+    ex:requirementLevel   "mandatory" ;
+    prov:wasDerivedFrom   ex:Syllabus2026 ;
+    prov:wasGeneratedBy   ex:RegistrarApprovalActivity .
+
+ex:Claim_ML_DL a ex:PrerequisiteClaim ;
+    ex:prerequisiteCourse ex:MachineLearning ;
+    ex:targetCourse       ex:DeepLearning ;
+    ex:requirementLevel   "mandatory" ;
+    prov:wasDerivedFrom   ex:Syllabus2026 ;
+    prov:wasGeneratedBy   ex:RegistrarApprovalActivity .
+
+ex:Claim_Py_DL a ex:PrerequisiteClaim ;
+    ex:prerequisiteCourse ex:Python ;
+    ex:targetCourse       ex:DeepLearning ;
+    ex:requirementLevel   "recommended" ;
+    prov:wasDerivedFrom   ex:Syllabus2026 ;
+    prov:wasGeneratedBy   ex:RegistrarApprovalActivity .
+
+# --- W3C PROV-O Provenance Entities, Activities, Agents ---
+ex:Syllabus2026 a prov:Entity ;
+    rdfs:label "Official CS Curriculum Syllabus 2026 (Section 4.2, p. 11)" ;
+    prov:wasAttributedTo ex:CS_Department_Registrar ;
+    prov:generatedAtTime "2026-09-01T08:00:00Z"^^xsd:dateTime .
+
+ex:RegistrarApprovalActivity a prov:Activity ;
+    prov:wasAssociatedWith ex:CS_Department_Registrar .
+
+ex:CS_Department_Registrar a prov:Agent ;
+    rdfs:label "Department of Computer Science Registrar" .

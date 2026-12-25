@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: "If you use this software or reference implementation, please cite it using the metadata below."
+type: software
+title: "Verifiable-KG-LLM: Minimal Reference Implementation of a Verifiable KG-LLM Pipeline"
+version: "1.0.0"
+date-released: "2026-12-25"
+license: MIT
+repository-code: "https://github.com/latreche-khalil/Verifiable-KG-LLM"
+url: "https://github.com/latreche-khalil/Verifiable-KG-LLM"
+authors:
+  - family-names: "Latreche"
+    given-names: "Khalil"
+    orcid: "https://orcid.org/0009-0001-1830-9482"
+    affiliation: "University of 20 August 1955 -- Skikda, Algeria"
+keywords:
+  - "Neuro-Symbolic AI"
+  - "Knowledge Graphs"
+  - "Verifiable AI"
+  - "W3C SHACL"
+  - "W3C PROV-O"
+  - "OWL 2"
+  - "SPARQL"
+  - "ISO GQL"
+  - "Open-World Assumption"
+abstract: >-
+  A zero-dependency Python 3 minimal reference implementation accompanying the
+  independent technical monograph "Verifiable Neuro-Symbolic AI and Knowledge
+  Graphs Across the Evolving Web" (Version 1.0). Demonstrates Representation -> Reasoning ->
+  Verification over a curriculum knowledge graph (G_curriculum), including
+  structural SHACL gating, cryptographic integrity and temporal freshness checks,
+  explicit mandatory vs. recommended prerequisite separation, W3C PROV-O JSON-LD
+  provenance certificates, and Open-World calibrated abstention.
+# Once deposited on Zenodo, add your minted concept/version DOI below:
+# identifiers:
+#   - type: doi
+#     value: "10.5281/zenodo.XXXXXXX"
+preferred-citation:
+  type: report
+  title: "Verifiable Neuro-Symbolic AI and Knowledge Graphs Across the Evolving Web: Representation, Reasoning, and Verification from Web 1.0-4.0 to KG-LLM Systems"
+  version: "1.0"
+  year: 2026
+  authors:
+    - family-names: "Latreche"
+      given-names: "Khalil"
+      orcid: "https://orcid.org/0009-0001-1830-9482"
+      affiliation: "University of 20 August 1955 -- Skikda, Algeria"
+  notes: "Independent Technical Monograph / Literature Survey (non-peer-reviewed; licensed under CC BY 4.0)."
