@@ -53,13 +53,13 @@
 \definecolor{oxsage}{RGB}{48, 92, 76}
 \definecolor{oxamber}{RGB}{154, 94, 26}
 \definecolor{oxcrimson}{RGB}{148, 38, 46}
-\definecolor{paperwarm}{RGB}{252, 251, 249}
-\definecolor{tblheadbg}{RGB}{246, 244, 240}
-\definecolor{rulelight}{RGB}{224, 220, 214}
-\definecolor{burgundytint}{RGB}{252, 248, 248}
-\definecolor{sagetint}{RGB}{247, 251, 249}
-\definecolor{ambertint}{RGB}{253, 250, 244}
-\definecolor{crimsonwash}{RGB}{253, 248, 248}
+\definecolor{paperwarm}{RGB}{253, 253, 252}
+\definecolor{tblheadbg}{RGB}{247, 246, 243}
+\definecolor{rulelight}{RGB}{228, 225, 220}
+\definecolor{burgundytint}{RGB}{254, 251, 251}
+\definecolor{sagetint}{RGB}{250, 253, 251}
+\definecolor{ambertint}{RGB}{254, 252, 248}
+\definecolor{crimsonwash}{RGB}{254, 251, 251}
 
 \setlength{\heavyrulewidth}{1.0pt}
 \setlength{\lightrulewidth}{0.55pt}
@@ -192,8 +192,8 @@
   \begin{mdframed}[
     hidealllines=true,
     leftline=true,
-    linecolor=oxslate!85,
-    linewidth=1.6pt,
+    linecolor=oxslate!55,
+    linewidth=1.2pt,
     backgroundcolor=paperwarm,
     innerleftmargin=9pt,
     innerrightmargin=8pt,
@@ -211,15 +211,15 @@
   \begin{mdframed}[
     hidealllines=true,
     leftline=true,
-    linecolor=oxburgundy!85,
-    linewidth=1.8pt,
+    linecolor=oxburgundy!60,
+    linewidth=1.35pt,
     backgroundcolor=paperwarm,
     innerleftmargin=9pt,
     innerrightmargin=8pt,
-    innertopmargin=5.5pt,
-    innerbottommargin=5.5pt,
-    skipabove=7pt,
-    skipbelow=7pt,
+    innertopmargin=5pt,
+    innerbottommargin=5pt,
+    skipabove=6.5pt,
+    skipbelow=6.5pt,
     #1
   ]\sloppy\small%
 }{%
@@ -230,36 +230,35 @@
   \begin{mdframed}[
     hidealllines=true,
     leftline=true,
-    linecolor=#1!85,
-    linewidth=1.8pt,
+    linecolor=#1!60,
+    linewidth=1.35pt,
     backgroundcolor=paperwarm,
     innerleftmargin=9pt,
     innerrightmargin=8pt,
     innertopmargin=5pt,
     innerbottommargin=5pt,
-    skipabove=7pt,
-    skipbelow=7pt,
+    skipabove=6.5pt,
+    skipbelow=6.5pt,
     nobreak=true
   ]\sloppy\small%
 }{%
   \end{mdframed}%
 }
 
-% --- Storytelling & Reader-Engagement Boxes ---
+% --- Storytelling & Reader-Engagement Boxes (Whisper-Light Editorial Style) ---
 \newenvironment{storyhook}{%
   \begin{mdframed}[
     hidealllines=true,
     leftline=true,
-    topline=true,
-    linecolor=oxburgundy!75,
-    linewidth=1.2pt,
+    linecolor=oxburgundy!55,
+    linewidth=1.3pt,
     backgroundcolor=burgundytint,
     innerleftmargin=10pt,
-    innerrightmargin=10pt,
-    innertopmargin=5.5pt,
-    innerbottommargin=5.5pt,
+    innerrightmargin=9pt,
+    innertopmargin=5pt,
+    innerbottommargin=5pt,
     skipabove=4pt,
-    skipbelow=8pt,
+    skipbelow=7pt,
     nobreak=true
   ]\sloppy\small\itshape\color{inkcharcoal}%
 }{%
@@ -270,15 +269,15 @@
   \begin{mdframed}[
     hidealllines=true,
     leftline=true,
-    linecolor=oxcrimson!85,
-    linewidth=1.9pt,
+    linecolor=oxcrimson!60,
+    linewidth=1.4pt,
     backgroundcolor=crimsonwash,
     innerleftmargin=9pt,
     innerrightmargin=8pt,
-    innertopmargin=5pt,
-    innerbottommargin=5pt,
-    skipabove=7pt,
-    skipbelow=7pt,
+    innertopmargin=4.5pt,
+    innerbottommargin=4.5pt,
+    skipabove=6.5pt,
+    skipbelow=6.5pt,
     nobreak=true
   ]\sloppy\small%
 }{%
@@ -289,15 +288,15 @@
   \begin{mdframed}[
     hidealllines=true,
     leftline=true,
-    linecolor=oxsage!85,
-    linewidth=1.9pt,
+    linecolor=oxsage!60,
+    linewidth=1.4pt,
     backgroundcolor=sagetint,
     innerleftmargin=9pt,
     innerrightmargin=8pt,
-    innertopmargin=5pt,
-    innerbottommargin=5pt,
-    skipabove=7pt,
-    skipbelow=7pt,
+    innertopmargin=4.5pt,
+    innerbottommargin=4.5pt,
+    skipabove=6.5pt,
+    skipbelow=6.5pt,
     nobreak=true
   ]\sloppy\small%
 }{%
@@ -308,16 +307,15 @@
   \begin{mdframed}[
     hidealllines=true,
     leftline=true,
-    rightline=true,
-    linecolor=oxamber!80,
-    linewidth=1.7pt,
+    linecolor=oxamber!60,
+    linewidth=1.4pt,
     backgroundcolor=ambertint,
     innerleftmargin=9pt,
     innerrightmargin=9pt,
     innertopmargin=4.5pt,
     innerbottommargin=4.5pt,
-    skipabove=6pt,
-    skipbelow=6pt,
+    skipabove=5.5pt,
+    skipbelow=5.5pt,
     nobreak=true
   ]\sloppy\small\textbf{\color{oxamber}The Golden Idea:} #1%
   \end{mdframed}%
