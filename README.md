@@ -7,7 +7,7 @@
 **Minimal Reference Implementation of a Verifiable KG–LLM Pipeline** (v1.0.0) accompanying the independent technical monograph / literature survey:
 *Verifiable Neuro-Symbolic AI and Knowledge Graphs Across the Evolving Web* (Version 1.0, CC BY 4.0) — **Khalil Latreche** ([ORCID: 0009-0001-1830-9482](https://orcid.org/0009-0001-1830-9482), University of 20 August 1955 – Skikda, Algeria).
 
-- **Read the Monograph (60-page PDF, Version 1.0):** [`monograph/Latreche_2026_Verifiable_NeuroSymbolic_AI_v1.0.pdf`](monograph/Latreche_2026_Verifiable_NeuroSymbolic_AI_v1.0.pdf)
+- **Read the Monograph (65-page PDF, Version 1.0):** [`monograph/Latreche_2026_Verifiable_NeuroSymbolic_AI_v1.0.pdf`](monograph/Latreche_2026_Verifiable_NeuroSymbolic_AI_v1.0.pdf)
 - **LaTeX Source & Figures:** [`monograph/monograph_simplified_60p.tex`](monograph/monograph_simplified_60p.tex) and [`monograph/figures/`](monograph/figures/)
 
 > **Core Engineering Principle Demonstrated:**
@@ -65,7 +65,7 @@ Verifiable-KG-LLM/
 ├── .github/workflows/
 │   └── ci.yml                  # GitHub Actions CI (Python 3.10 & 3.12 verification)
 ├── monograph/
-│   ├── Latreche_2026_Verifiable_NeuroSymbolic_AI_v1.0.pdf  # Final 60-page Monograph (CC BY 4.0)
+│   ├── Latreche_2026_Verifiable_NeuroSymbolic_AI_v1.0.pdf  # Final 65-page Monograph (CC BY 4.0)
 │   ├── monograph_simplified_60p.tex                        # Full reproducible LaTeX source
 │   └── figures/                                            # Minimalist editorial illustrations
 ├── knowledge_graph/

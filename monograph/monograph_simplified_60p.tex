@@ -153,6 +153,10 @@
 \renewcommand{\headrule}{\hbox to\headwidth{\color{rulelight}\leaders\hrule height \headrulewidth\hfill}}
 
 \usepackage{titlesec}
+\usepackage{needspace}
+\raggedbottom
+\newcommand{\sectionbreak}{\needspace{6.5\baselineskip}}
+\newcommand{\subsectionbreak}{\needspace{5.5\baselineskip}}
 \titleformat{\chapter}[display]
   {\normalfont\raggedright}
   {\footnotesize\sffamily\bfseries\color{oxburgundy}\MakeUppercase{\chaptertitlename}\ \thechapter}
@@ -222,6 +226,7 @@
     innerbottommargin=4pt,
     skipabove=7.5pt,
     skipbelow=6.5pt,
+    nobreak=true,
     #1
   ]\sloppy\small%
 }{%
@@ -874,7 +879,7 @@ To keep every architecture easy to understand, we organize Neuro-Symbolic AI int
 \label{sec:running_example}
 Rather than switching to unrelated toy examples in every chapter, we will reuse one simple, familiar Knowledge Graph throughout this monograph: a university computer science curriculum graph called $\mathcal{G}_{\text{curriculum}}$.
 
-\begin{examplebox}
+\begin{examplebox}[nobreak=false]
 \textbf{Running Example: The $\mathcal{G}_{\text{curriculum}}$ Knowledge Graph (Mandatory vs. Recommended)}\\[3pt]
 To keep every chapter logically consistent, $\mathcal{G}_{\text{curriculum}}$ explicitly separates \textbf{mandatory} mathematical/core prerequisites (\texttt{mandatory\_prereq}) from \textbf{recommended} tooling (\texttt{recommended\_prereq}):
 \begin{itemize}[leftmargin=*, nosep]\raggedright
@@ -1427,6 +1432,7 @@ Suppose a university researcher asks: \emph{``Which prerequisite courses for Dee
 
 \section{How LLMs and Symbolic Knowledge Couple Together}
 \label{sec:coupling_taxonomy}
+\enlargethispage{2.5\baselineskip}
 Recent surveys by Pan et al. (2024)~\citenum{pan2024unifying}, Rani et al. (2026)~\citenum{rani2026neurosymbolic}, and Wang, Bai, et al. (2026)~\citenum{wang2026synergizing} classify Neuro-Symbolic LLM integration into three clean coupling styles:
 
 \begin{enumerate}[leftmargin=*, nosep]
@@ -1447,7 +1453,7 @@ In Amini et al.'s (2025)~\citenum{amini2025complex} study on mapping two oceanog
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[scale=0.84, transform shape]
+\begin{tikzpicture}[scale=0.76, transform shape]
     \node[edCardWarm, text width=4.15cm, minimum height=2.6cm, align=left] (c1) at (0,0) {
         \centering\textbf{\color{oxslate}1. Loose Coupling}\\[4pt]
         \raggedright\scriptsize
@@ -1508,21 +1514,23 @@ How do we turn a Knowledge Graph into numbers that a neural network can score, s
 
 \section{Geometric Intuition for Knowledge Graph Embeddings}
 \label{sec:kge_intuition}
+Think of a map where every concept has coordinates, and relations act as geometric transformations across that map.
+
 \begin{defbox}
 \textbf{Knowledge Graph Embedding (KGE):} A technique that assigns a compact list of numbers (a vector) to every entity and every relation in a graph so that true facts score high and false facts score low, allowing the system to guess plausible \emph{missing links} (Link Prediction)~\cite{ji2020survey, hogan2021knowledge}.
 \end{defbox}
 
-Think of a map where every concept has coordinates. Four classic KGE models represent relations using increasingly expressive geometric ideas:
+Four classic KGE models represent relations using increasingly expressive geometric ideas:
 \begin{itemize}[leftmargin=*, nosep]
     \item \textbf{\textsf{TransE} (Vector Arrows; \citeinline{bordes2013transe}):} Treats a relation as a straight-line shift: $\text{Head} + \text{Relation} \approx \text{Tail}$. Very fast and intuitive, like vector analogies in word2vec~\cite{mikolov2013distributed}.
-    \item \textbf{\textsf{DistMult} (Element-Wise Matching; \citeinline{yang2015embedding}):} Multiplies matching coordinates of Head, Relation, and Tail. Great for \emph{symmetric} links (like \texttt{collaborates\_with}), but cannot tell direction apart (it gives $(\text{LinearAlgebra}, \texttt{mandatory\_prereq}, \text{ML})$ the exact same score as $(\text{ML}, \texttt{mandatory\_prereq}, \text{LinearAlgebra})$.).
+    \item \textbf{\textsf{DistMult} (Element-Wise Matching; \citeinline{yang2015embedding}):} Multiplies matching coordinates of Head, Relation, and Tail. Great for \emph{symmetric} links (like \texttt{collaborates\_with}), but cannot tell direction apart (it gives $(\text{LinearAlgebra}, \texttt{mandatory\_prereq}, \text{ML})$ the exact same score as $(\text{ML}, \texttt{mandatory\_prereq}, \text{LinearAlgebra})$).
     \item \textbf{\textsf{ComplEx} (Complex-Number Matching; \citeinline{trouillon2016complex}):} Upgrades \textsf{DistMult} to complex numbers (real + imaginary parts) so swapping Head and Tail flips a sign, cleanly handling both symmetric and directed asymmetric links.
     \item \textbf{\textsf{RotatE} (Compass Rotations; \citeinline{sun2019rotate}):} Models each relation as a rotation angle in complex space. Rotating forward gives a relation; rotating backward gives its inverse; adding two rotations gives multi-hop composition.
 \end{itemize}
 
 \begin{examplebox}
 \textbf{Visual Example: TransE on $\mathcal{G}_{\text{curriculum}}$ and Why Simple Arrows Break}\\[3pt]
-Suppose \textsf{TransE} places $\text{LinearAlgebra}$ at coordinates $(1, 0.5)$ and represents the relation arrow $\texttt{mandatory\_prereq}$ as $(+2, +1)$. Adding them lands at $(3, 1.5)$, right where $\text{DeepLearning}$ sits!\\
+Suppose \textsf{TransE} places $\text{LinearAlgebra}$ at coordinates $(1, 0.5)$ and represents the relation arrow $\texttt{mandatory\_prereq}$ as $(+2, +1)$. Adding them lands at $(3, 1.5)$, right where $\text{DeepLearning}$ sits.\\
 \textbf{The Catch (Many-to-One Collapse):} Now add the second mandatory prerequisite triple, $\text{MachineLearning} \xrightarrow{\texttt{mandatory\_prereq}} \text{DeepLearning}$. Since both $\text{LinearAlgebra} + \text{arrow}$ and $\text{MachineLearning} + \text{arrow}$ must land on $\text{DeepLearning}$, \textsf{TransE} is forced to push $\text{LinearAlgebra}$ and $\text{MachineLearning}$ onto nearly the same point. Because unit complex rotation in \textsf{RotatE} ($\mathbf{t} = \mathbf{h} \circ \mathbf{r}$, $|r_i| = 1$) is also invertible, exact many-to-one links still push heads together as in \textsf{TransE}; overcoming exact many-to-one collapse requires bilinear or tensor formulations (such as \textsf{ComplEx}~\cite{trouillon2016complex} and \textsc{RESCAL}~\cite{nickel2011three}) or relation-specific hyperplane projections, whereas \textsf{RotatE}~\cite{sun2019rotate} excels at jointly capturing symmetry, antisymmetry, inversion, and composition.
 \end{examplebox}
 
@@ -1898,6 +1906,7 @@ Flat text RAG broke apart LinkedIn's historical customer-support tickets, separa
 
 \section{A Crucial Distinction: Thematic Graphs vs. Formal Ontologies}
 \label{sec:thematic_vs_formal}
+\enlargethispage{2.5\baselineskip}
 Many practitioners confuse \textbf{Corpus Thematic Graphs} (extracted heuristically from raw text with Leiden clustering, \citeinline{traag2019leiden}, or OpenIE, \citeinline{gutierrez2024hipporag}) with \textbf{Formal Ontologies} (RDF/OWL/SHACL; \citeinline{baader2003description, knublauch2017shacl}). They solve different jobs (Table~\ref{tab:thematic_vs_formal}): thematic graphs excel at exploratory summarizing over messy documents, whereas formal ontologies excel at strict fact verification and compliance auditing. The strongest Neuro-Symbolic platforms use \emph{both}: thematic graphs to explore large archives, and formal ontologies to verify high-stakes claims.
 
 \begin{table}[htbp]
@@ -1918,7 +1927,6 @@ Many practitioners confuse \textbf{Corpus Thematic Graphs} (extracted heuristica
 \end{tabularx}
 \end{table}
 
-\enlargethispage{1.5\baselineskip}
 \begin{calloutbox}[oxburgundy]
 \textbf{Chapter 5 Key Takeaways}
 \begin{itemize}[leftmargin=*, nosep]
@@ -1947,11 +1955,13 @@ Retrieving a graph path is still not enough if the language model ignores the pa
 
 \section{Evidence-Carrying Neuro-Symbolic AI: Checking Every Claim}
 \label{sec:evidence_carrying}
+Instead of trusting an entire paragraph blindly, an Evidence-Carrying pipeline audits one atomic statement at a time (Figure~\ref{fig:evidence_carrying_pipeline}).
+
 \begin{defbox}
 \textbf{Evidence-Carrying Neuro-Symbolic AI:} An architecture that splits an LLM's output into individual atomic claims, maps each claim to a graph triple, verifies its W3C PROV-O source lineage and SHACL rules, and labels every single claim as \textsc{Supported}, \textsc{Refuted}, or \textsc{Unknown} before showing it to the user~\cite{dammu2024claimver, w3c2013provo, knublauch2017shacl}.
 \end{defbox}
 
-Instead of trusting an entire paragraph blindly, the pipeline audits one atomic statement at a time (Figure~\ref{fig:evidence_carrying_pipeline}):
+Every generated answer passes through three explicit audit steps:
 \begin{enumerate}[leftmargin=*, nosep]
     \item \textbf{Decompose:} Break a long paragraph into simple standalone sentences (claims).
     \item \textbf{Align to Graph:} Convert each claim into a candidate triple $(h, r, t)$.
@@ -2246,7 +2256,7 @@ In \textsc{Hybrid-Driving}, a Scenario Evolution Knowledge Graph tracks every ve
     \item \textbf{Intelligent Tutoring (Closing the $\mathcal{G}_{\text{curriculum}}$ Loop)~\cite{abowd1999classroom, pan2024unifying}:} Extending classic instrumented educational spaces (\emph{Classroom 2000}; \citeinline{abowd1999classroom}), KG-grounded tutoring checks prerequisite chains over $\mathcal{G}_{\text{curriculum}}$: when a student with only \emph{Python} (\texttt{recommended\_prereq}) asks to jump straight into Deep Learning, the tutor flags missing \emph{LinearAlgebra} and \emph{MachineLearning} (\texttt{mandatory\_prereq}) and builds an evidence-backed study plan.
 \end{itemize}
 
-\begin{examplebox}
+\begin{examplebox}[nobreak=false]
 \textbf{Case Study: Explainable AI-Driven Resume Intelligence (Graduation Project Baseline $\to$ Proposed Neuro-Symbolic Extension)}\\[3pt]
 To demonstrate how a working RAG application evolves into a verifiable Neuro-Symbolic system, we explicitly separate what the author already implemented in his Bachelor's graduation project (\emph{Explainable AI-Driven Resume Intelligence}, University of 20 August 1955 -- Skikda, 2026) from the Neuro-Symbolic extension proposed in this monograph:\\[3pt]
 \textbf{Part A: Implemented Graduation Project Baseline (Current Operational System)}
@@ -2369,7 +2379,6 @@ In healthcare, autonomous mobility, and recruitment, trustworthy AI operates und
     \item \textbf{GDPR (Reg.\ 2016/679) \& EDPB Guidance (\citeinline{gdpr2016, edpb2026blockchain}):} \textbf{Article~22} restricts solely automated high-impact decisions and protects human intervention and contestability, which explainable graph traces help facilitate. For \textbf{Article~17} (Right to Erasure), mutable off-chain Knowledge Graphs simplify atomic triple deletion compared with retraining neural weights; however, when immutable ledgers or hashes are involved, the European Data Protection Board's July 2026 Blockchain Guidelines~\cite{edpb2026blockchain} warn that cryptographic hashes may remain personal data depending on re-identification context, so crypto-erasure should be treated as a \emph{risk-mitigation measure} requiring legal review rather than a guaranteed compliance shortcut.
 \end{itemize}
 
-\enlargethispage{1.8\baselineskip}
 \begin{calloutbox}[oxburgundy]
 \textbf{Chapter 7 Key Takeaways}
 \begin{itemize}[leftmargin=*, nosep]
@@ -2490,7 +2499,7 @@ To help readers review the entire monograph quickly, or prepare for an academic 
 
 \begin{calloutbox}[oxsage]
 \raggedright
-\textbf{Minimal Reference Implementation (\companionrepo)}
+\textbf{Minimal Reference Implementation (\companionrepo)}\\[3pt]
 To demonstrate the monograph's \emph{Representation $\to$ Reasoning $\to$ Verification} pipeline in runnable form, the companion repository \texttt{Verifiable-KG-LLM/} provides a \emph{Minimal Reference Implementation of a Verifiable KG--LLM Pipeline} (Figure~\ref{fig:end2end_verifiable_system}):
 \begin{itemize}[leftmargin=*, nosep]
     \item \texttt{knowledge\_graph/curriculum.ttl} \& \texttt{ontology/ontology.owl} (W3C RDF/Turtle + OWL~2 distinguishing \texttt{mandatory} vs.\ \texttt{recommended} prerequisites);
