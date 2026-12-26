@@ -362,6 +362,7 @@
 \usepackage{hyperref}
 \hypersetup{
     colorlinks=true,
+    linktoc=page,
     linkcolor=oxburgundy,
     citecolor=oxburgundy,
     urlcolor=oxburgundy,
@@ -401,10 +402,13 @@
 \NewDocumentCommand{\apacite}{m}{(\citeinline{#1})}
 \ExplSyntaxOff
 
+\makeatletter
 \AtBeginDocument{%
   \NewCommandCopy{\origcite}{\cite}%
   \RenewDocumentCommand{\cite}{m}{\apacite{#1}}%
+  \patchcmd{\l@chapter}{1.0em}{0.38em}{}{}%
 }
+\makeatother
 
 % Register all 99 verified APA 7 Author-Year labels
 \defapa{mata2023avianca}{\emph{Mata v. Avianca}, 2023}
@@ -507,7 +511,9 @@
 \defapa{euaiact2026amend}{European Parliament \& Council, 2026}
 \defapa{edpb2026blockchain}{EDPB, 2026}
 
+\usepackage{etoolbox}
 \makeatletter
+\patchcmd{\l@chapter}{1.0em}{0.48em}{}{}
 \renewcommand{\@pnumwidth}{2.2em}
 \renewcommand{\@tocrmarg}{3.2em}
 \makeatother
@@ -611,7 +617,7 @@ This streamlined monograph presents an accessible, example-driven tour of Neuro-
     \item \textbf{Chapter 5 (KG--LLM Integration):} Text RAG vs. Graph-Augmented RAG, \textsc{HippoRAG}, \textsc{G-Retriever}, \textsc{RoG}, \textsc{KG-GPT}, \textsc{Think-on-Graph 2.0}, \textsc{MedGraphRAG}, and LinkedIn production impact.
     \item \textbf{Chapter 6 (Verifiable \& Agentic Neuro-Symbolic AI):} Evidence-Carrying AI, W3C PROV-O, GDPR crypto-erasure, closed-loop self-correcting agents, and Open-World abstention.
     \item \textbf{Chapter 7 (Applications, Evaluation \& Governance):} Worked case studies in Medicine, Autonomous Driving, HR/Legal, Science, Finance, Education, plus Evaluation and EU AI Act/GDPR.
-    \item \textbf{Chapter 8 (Future Horizon \& Conclusion):} Meta-cognitive agents, grand challenges, 10-second decision map, and Q\&A companion.
+    \item \textbf{Chapter 8 (Future Horizon \& Conclusion):} Meta-cognitive agents, grand challenges, architectural selection guide, and review Q\&A companion.
 \end{itemize}
 \vspace{3pt}
 \textbf{Companion Code Artifact:} A \emph{Minimal Reference Implementation of a Verifiable KG--LLM Pipeline} (RDF/Turtle, OWL~2, W3C SHACL shapes, SPARQL/openCypher/ISO GQL queries, and a zero-dependency Python~3 prototype over $\mathcal{G}_{\text{curriculum}}$) is bundled in \companionrepo\ (GitHub-ready reference repository).
@@ -623,17 +629,17 @@ Latreche, K. (2026). \emph{Verifiable Neuro-Symbolic AI and Knowledge Graphs acr
 {\scriptsize\color{oxslate}\emph{Machine-readable citation metadata (CFF 1.2.0) and companion code are provided in \texttt{Verifiable-KG-LLM/CITATION.cff}; append the Zenodo DOI upon archival deposit.}}}
 
 \clearpage
-\tableofcontents
+{\small\setlength{\parskip}{0.4pt}\linespread{1.02}\selectfont\tableofcontents}
 
 \clearpage
 \phantomsection
 \addcontentsline{toc}{chapter}{List of Figures}
-\listoffigures
+{\setlength{\parskip}{2pt}\listoffigures}
 
 \clearpage
 \phantomsection
 \addcontentsline{toc}{chapter}{List of Tables}
-\listoftables
+{\setlength{\parskip}{2pt}\listoftables}
 
 \clearpage
 \phantomsection
@@ -642,15 +648,15 @@ Latreche, K. (2026). \emph{Verifiable Neuro-Symbolic AI and Knowledge Graphs acr
 \markboth{Quick Reference: Core Acronyms}{Quick Reference: Core Acronyms}
 
 \noindent
-Table~\ref{tab:acronyms} provides a compact lookup for the core acronyms used throughout this monograph.
+The reference table below provides a compact lookup for the core acronyms used throughout this monograph.
 
 \begin{table}[htbp]
 \centering
-\small
-\renewcommand{\arraystretch}{1.15}
-\caption{Core acronyms spanning Neuro-Symbolic AI, Knowledge Graphs, and Web standards.}
-\label{tab:acronyms}
-\begin{tabularx}{\textwidth}{@{}L{2.3cm} X L{2.3cm} X@{}}
+\footnotesize
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\textwidth}{@{}L{1.9cm} Y L{1.9cm} Y@{}}
 \toprule
 \tblhead{Acronym} & \tblhead{Meaning} & \tblhead{Acronym} & \tblhead{Meaning} \\
 \midrule
@@ -745,23 +751,23 @@ Suppose an attorney's drafting assistant asks an AI system to cite precedents on
     \draw[edArr] (h2) -- (p2); \draw[edArr] (p2) -- (o2);
     \draw[edArrSageSolid] (h3) -- (p3); \draw[edArrSageSolid] (p3) -- (o3);
 \end{tikzpicture}
-\caption{How Pure LLM, Text RAG, and Neuro-Symbolic KG--LLM behave differently on the \emph{Mata v. Avianca} verification task.}
+\caption[How Pure LLM, Text RAG, and Neuro-Symbolic KG--LLM behave differently on the \emph{Mata v. Avianca} verification task]{How Pure LLM, Text RAG, and Neuro-Symbolic KG--LLM behave differently on the \emph{Mata v. Avianca} verification task.}
 \label{fig:fluent_to_evidence}
 \end{figure}
 
 Why do pure language models fail this way? Because their training objective maximizes the probability of the next word given prior words~\cite{vaswani2017attention, brown2020language}, not empirical truth. As a result, ungrounded AI suffers from a five-step failure chain: \emph{probabilistic generation} $\to$ \emph{entity fabrication} $\to$ \emph{overconfident phrasing} $\to$ \emph{absence of an independent verifier} $\to$ \emph{human automation bias}.
 
 \begin{mythbox}
-\textbf{\color{oxcrimson}Myth vs. Reality:} \emph{``Just add standard Text RAG and hallucinations disappear!''}\\
-\textbf{\color{oxsage}Reality:} Even specialized commercial legal RAG platforms hallucinated in \textbf{17\% to 33\%} of benchmark inquiries~\cite{magesh2024hallucination}. Similarity search finds text that \emph{sounds relevant}, not structured proof that an entity or citation actually exists!
+\textbf{\color{oxcrimson}Myth vs. Reality:} \emph{``Just add standard Text RAG and hallucinations disappear.''}\\
+\textbf{\color{oxsage}Reality:} Even specialized commercial legal RAG platforms hallucinated in \textbf{17\% to 33\%} of benchmark inquiries~\cite{magesh2024hallucination}. Similarity search finds text that \emph{sounds relevant}, not structured proof that an entity or citation actually exists.
 \end{mythbox}
 
 \chatcompare{Cite a federal precedent interpreting the Montreal Convention on airline passenger injury.}{%
 ``In \emph{Varghese v. China Southern Airlines Co.} (11th Cir. 2022), the court held that the Montreal Convention tolls the statute of limitations...''\\
-{\scriptsize\color{oxcrimson}\textit{(Fabricated docket; 100\% confident tone; zero verification!)}}%
+{\scriptsize\color{oxcrimson}\textit{(Fabricated docket; 100\% confident tone; zero verification.)}}%
 }{%
 ``Verified query against Court KG: \emph{Varghese} returns \textbf{No Match}. Checked coverage scope $\to$ flagged \textsc{Unverified / Probable Fabrication}. Verified authentic treaty reference: Montreal Convention Art.~17.''\\
-{\scriptsize\color{oxsage}\textit{(Hallucination caught before filing!)}}%
+{\scriptsize\color{oxsage}\textit{(Hallucination caught before filing.)}}%
 }
 
 \section{Core Concepts in Brief}
@@ -807,7 +813,7 @@ To keep every architecture easy to understand, we organize Neuro-Symbolic AI int
 \centering
 \small
 \renewcommand{\arraystretch}{1.2}
-\caption{How an Open-World verification gate interprets database lookups.}
+\caption[How an Open-World verification gate interprets database lookups]{How an Open-World verification gate interprets database lookups.}
 \label{tab:lookup_states}
 \begin{tabularx}{\textwidth}{@{}L{3.1cm} Y Y@{}}
 \toprule
@@ -859,7 +865,7 @@ To keep every architecture easy to understand, we organize Neuro-Symbolic AI int
 \draw[edArrSageSolid] (t1_details.south) -- (t1_details.south |- integ_box.north);
 \draw[edArrSageSolid] (t2_details.south) -- (t2_details.south |- integ_box.north);
 \end{tikzpicture}
-\caption{Overview of the three core layers uniting Knowledge Graphs, Neural Models, and Verifiable Neuro-Symbolic systems.}
+\caption[Overview of the three core layers uniting Knowledge Graphs, Neural Models, and Verifiable Neuro-Symbolic systems]{Overview of the three core layers uniting Knowledge Graphs, Neural Models, and Verifiable Neuro-Symbolic systems.}
 \label{fig:neurosymbolic_taxonomy}
 \end{figure}
 
@@ -903,7 +909,7 @@ To keep every chapter logically consistent, $\mathcal{G}_{\text{curriculum}}$ ex
     \draw[edArrSageSolid] (dl) -- node[edgelabel, right=2pt, pos=0.52] {\texttt{discussed\_in}} (s2);
 \end{tikzpicture}
 \end{center}
-\textbf{Why this distinction matters:} Because \texttt{subfield\_of} is transitive in OWL, we safely deduce that \emph{DeepLearning is a subfield of ArtificialIntelligence}. Crucially, \texttt{subfield\_of} does \textbf{not} automatically transfer prerequisites! Instead, explicit \texttt{mandatory\_prereq} edges (solid burgundy) define verifiable 1- and 2-hop requirements into \emph{DeepLearning}, while \texttt{recommended\_prereq} edges (dashed sage) distinguish helpful tooling like \emph{Python} from strict mathematical requirements.
+\textbf{Why this distinction matters:} Because \texttt{subfield\_of} is transitive in OWL, we safely deduce that \emph{DeepLearning is a subfield of ArtificialIntelligence}. Crucially, \texttt{subfield\_of} does \textbf{not} automatically transfer prerequisites. Instead, explicit \texttt{mandatory\_prereq} edges (solid burgundy) define verifiable 1- and 2-hop requirements into \emph{DeepLearning}, while \texttt{recommended\_prereq} edges (dashed sage) distinguish helpful tooling like \emph{Python} from strict mathematical requirements.
 \end{examplebox}
 
 \begin{calloutbox}[oxburgundy]
@@ -919,7 +925,7 @@ To keep every chapter logically consistent, $\mathcal{G}_{\text{curriculum}}$ ex
 % =========================================================================
 % CHAPTER 2: THE EVOLVING WEB (WEB 1.0 -> 2.0 -> 3.0 -> 4.0)
 % =========================================================================
-\chapter{The Evolution of the Web: From Web 1.0 to Semantic Web 3.0 and Cognitive Web 4.0}
+\chapter[The Evolving Web: From Web 1.0 to Web 3.0 and Web 4.0]{The Evolution of the Web: From Web 1.0 to Semantic Web 3.0 and Cognitive Web 4.0}
 \chaptermark{The Evolution of the Web}
 \label{chap:web_evolution}
 
@@ -1007,7 +1013,7 @@ Table~\ref{tab:web_generations_comparison} summarizes how data representation, s
 \centering
 \small
 \renewcommand{\arraystretch}{1.22}
-\caption{Comparing the four Web generations and the growing role of Knowledge Graphs and Neuro-Symbolic AI.}
+\caption[Comparing the four Web generations and the growing role of Knowledge Graphs and Neuro-Symbolic AI]{Comparing the four Web generations and the growing role of Knowledge Graphs and Neuro-Symbolic AI.}
 \label{tab:web_generations_comparison}
 \begin{tabularx}{\textwidth}{@{}L{2.0cm} L{2.7cm} L{2.8cm} X@{}}
 \toprule
@@ -1081,7 +1087,7 @@ uni:Syllabus2026 a prov:Entity ;
     prov:wasAttributedTo  uni:CS_Department_Registrar ;
     prov:generatedAtTime  "2026-09-01T08:00:00Z"^^xsd:dateTime .
 \end{verbatim}}
-Because every entity has a global web address (\texttt{https://...}), another university, a web-scale Knowledge Graph~\cite{hogan2021knowledge}, or an AI tutoring agent can link directly to \texttt{uni:MachineLearning} without guessing what an abbreviation like ``ML-201'' means!
+Because every entity has a global web address (\texttt{https://...}), another university, a web-scale Knowledge Graph~\cite{hogan2021knowledge}, or an AI tutoring agent can link directly to \texttt{uni:MachineLearning} without guessing what an abbreviation like ``ML-201'' means.
 \end{examplebox}
 
 \begin{examplebox}
@@ -1098,7 +1104,7 @@ Imagine a patient with a penicillin allergy searching online for an antibiotic t
 \centering
 \small
 \renewcommand{\arraystretch}{1.18}
-\caption{Plain-English guide to key Web standards powering Semantic Web 3.0 and Cognitive Web 4.0.}
+\caption[Core Web standards powering Semantic Web 3.0 and Cognitive Web 4.0]{Core Web standards powering Semantic Web 3.0 and Cognitive Web 4.0.}
 \label{tab:web_standards_guide}
 \begin{tabularx}{\textwidth}{@{}L{2.8cm} L{2.3cm} Y@{}}
 \toprule
@@ -1143,7 +1149,7 @@ In Web 2.0, knowledge graphs sit privately inside one corporation's servers. In 
     \draw[edArrAccent] (llm) -- (shacl);
     \draw[edArrSageSolid] (shacl) -- (dkg);
 \end{tikzpicture}
-\caption{Web 3.0 Neuro-Symbolic publishing flow: turning unstructured web documents into schema-checked, cryptographically traceable Decentralized Knowledge Graph facts.}
+\caption[Web 3.0 Neuro-Symbolic publishing flow: turning unstructured web documents into schema-checked, cryptographically traceable Decentralized Knowledge Graph facts]{Web 3.0 Neuro-Symbolic publishing flow: turning unstructured web documents into schema-checked, cryptographically traceable Decentralized Knowledge Graph facts.}
 \label{fig:web3_dkg_trust}
 \end{figure}
 
@@ -1203,7 +1209,7 @@ Consider an ambulance racing through a dense urban intersection in a Web 4.0 sma
 \label{chap:nesy_foundations}
 
 \begin{storyhook}
-\textbf{\upshape\color{oxburgundy}Opening Scene:} Imagine hiring a brilliant, wildly creative chef who invents mouthwatering recipes on the spot, but occasionally confuses salt with baking soda. Would you fire the chef? No! You pair the creative chef with a strict quality inspector who checks every ingredient label before a dish leaves the kitchen. That partnership is the essence of Neuro-Symbolic AI.
+\textbf{\upshape\color{oxburgundy}Opening Scene:} Imagine hiring a brilliant, wildly creative chef who invents mouthwatering recipes on the spot, but occasionally confuses salt with baking soda. Would you fire the chef? No. You pair the creative chef with a strict quality inspector who checks every ingredient label before a dish leaves the kitchen. That partnership is the essence of Neuro-Symbolic AI.
 \end{storyhook}
 
 \goldidea{Let neural networks propose creatively from messy real-world inputs, and let symbolic graphs and rules hold absolute veto power over safety and logic.}
@@ -1224,7 +1230,7 @@ Table~\ref{tab:neural_vs_symbolic} contrasts both paradigms side by side.
 \centering
 \small
 \renewcommand{\arraystretch}{1.2}
-\caption{Side-by-side comparison of Neural AI and Symbolic AI.}
+\caption[Side-by-side comparison of Neural AI and Symbolic AI]{Side-by-side comparison of Neural AI and Symbolic AI.}
 \label{tab:neural_vs_symbolic}
 \begin{tabularx}{\textwidth}{@{}L{2.9cm} Y Y@{}}
 \toprule
@@ -1255,14 +1261,14 @@ Peer-reviewed breakthroughs published in \emph{Nature} and top AI conferences il
 \textbf{The Symbol Grounding Problem (Harnad, 1990~\citenum{harnad1990symbol}):} How do abstract symbols like \texttt{StopSign} or \texttt{Fever} connect to real physical pixels, temperatures, and meanings instead of circularly pointing only to other symbols in a dictionary?
 \end{defbox}
 
-In Neuro-Symbolic systems, neural perception models (vision, speech, or text extractors) perform symbol grounding by converting raw data into discrete graph triples~\cite{harnad1990symbol, delong2023neurosymbolic}. However, this interface creates a subtle danger: \textbf{logical validity does not guarantee factual truth}. If a neural model feeds a wrong fact into a symbolic reasoner, the reasoner will derive a 100\% logically valid, yet factually wrong, conclusion!
+In Neuro-Symbolic systems, neural perception models (vision, speech, or text extractors) perform symbol grounding by converting raw data into discrete graph triples~\cite{harnad1990symbol, delong2023neurosymbolic}. However, this interface creates a subtle danger: \textbf{logical validity does not guarantee factual truth}. If a neural model feeds a wrong fact into a symbolic reasoner, the reasoner will derive a 100\% logically valid, yet factually wrong, conclusion.
 
 \begin{examplebox}
 \textbf{Worked Example: How One Neural Mistake Poisons a Symbolic Deduction}
 \begin{enumerate}[leftmargin=*, nosep]
     \item \textbf{Source Paper:} \emph{``Molecule $M_1$ was hypothesized to inhibit Protein $P_2$, but lab tests showed zero affinity for $P_2$.''}
     \item \textbf{Neural Extraction Error:} Ignoring the negation, an LLM extractor outputs the wrong triple $(\text{Molecule}_{M_1}, \texttt{inhibits}, \text{Protein}_{P_2})$ with overconfident score $0.91$ (neural softmax scores are often poorly calibrated; \citeinline{guo2017calibration}).
-    \item \textbf{Symbolic Deduction:} Knowing that $\text{Protein}_{P_2}$ is required for cardiac regulation, the symbolic rule engine faithfully concludes: \emph{``$M_1$ is contraindicated for cardiac patients''}, blocking a potentially safe drug!
+    \item \textbf{Symbolic Deduction:} Knowing that $\text{Protein}_{P_2}$ is required for cardiac regulation, the symbolic rule engine faithfully concludes: \emph{``$M_1$ is contraindicated for cardiac patients''}, blocking a potentially safe drug.
     \item \textbf{Neuro-Symbolic Fix:} Require every extracted triple to carry calibrated confidence, source sentence provenance, and pass a \textbf{SHACL validation check} before entering the graph (Figure~\ref{fig:error_propagation})~\cite{cheng2024neuralsymbolic, knublauch2017shacl, dammu2024claimver}.
 \end{enumerate}
 \end{examplebox}
@@ -1298,7 +1304,7 @@ In Neuro-Symbolic systems, neural perception models (vision, speech, or text ext
 
 \begin{mythbox}
 \textbf{\color{oxcrimson}Myth vs. Reality:} \emph{``If a system uses symbolic logic, its conclusions are always factually true.''}\\
-\textbf{\color{oxsage}Reality:} Symbolic logic is \textbf{truth-preserving}, not magic! If a neural extractor misreads a negation and writes one wrong triple into the graph, the symbolic engine will deduce a 100\% logically valid, yet factually dangerous, conclusion~\cite{cheng2024neuralsymbolic}.
+\textbf{\color{oxsage}Reality:} Symbolic logic is \textbf{truth-preserving}, not magic. If a neural extractor misreads a negation and writes one wrong triple into the graph, the symbolic engine will deduce a 100\% logically valid, yet factually dangerous, conclusion~\cite{cheng2024neuralsymbolic}.
 \end{mythbox}
 
 \section{Facts, Rules, Ontologies, and Validation: OWL vs. SHACL}
@@ -1315,18 +1321,18 @@ Symbolic knowledge rests on four simple building blocks:
 \textbf{Concrete Example: OWL Reasoning vs. SHACL Validation on a Hospital Record}\\[3pt]
 Suppose a hospital schema says ``\emph{Every Patient must have a Date of Birth}.'' Now an LLM imports a record for \texttt{Patient\_42} with \emph{no} birth date:
 \begin{itemize}[leftmargin=*, nosep]
-    \item \textbf{What OWL Does (Open-World Inference):} OWL does \emph{not} raise an error! Under the Open-World Assumption, OWL assumes \texttt{Patient\_42} simply has a birth date somewhere that hasn't been typed in yet.
-    \item \textbf{What SHACL Does (Closed-World Validation):} SHACL checks the actual data graph, sees \texttt{minCount 1} is violated, immediately returns \texttt{sh:conformance false}, and blocks the incomplete record from entering production!
+    \item \textbf{What OWL Does (Open-World Inference):} OWL does \emph{not} raise an error. Under the Open-World Assumption, OWL assumes \texttt{Patient\_42} simply has a birth date somewhere that hasn't been typed in yet.
+    \item \textbf{What SHACL Does (Closed-World Validation):} SHACL checks the actual data graph, sees \texttt{minCount 1} is violated, immediately returns \texttt{sh:conformance false}, and blocks the incomplete record from entering production.
 \end{itemize}
 In practice, Neuro-Symbolic systems use \textbf{OWL} to infer implicit relationships and \textbf{SHACL} as a strict gatekeeper to validate LLM-extracted facts (Table~\ref{tab:owl_vs_shacl})~\cite{knublauch2017shacl, baader2003description}.
 \end{examplebox}
 
 \begin{examplebox}
 \textbf{Worked Example: Deductive Transitivity vs. Qualified Recommendations on $\mathcal{G}_{\text{curriculum}}$}\\[3pt]
-Not every rule in a Knowledge Graph works the same way! Look at two rules over $\mathcal{G}_{\text{curriculum}}$:
+Not every rule in a Knowledge Graph works the same way. Look at two rules over $\mathcal{G}_{\text{curriculum}}$:
 \begin{itemize}[leftmargin=*, nosep]
     \item \textbf{Strict Deductive Rule (Always True):} Because \texttt{subfield\_of} is transitive, knowing $(\text{DeepLearning}, \texttt{subfield\_of}, \text{MachineLearning})$ and $(\text{MachineLearning}, \texttt{subfield\_of}, \text{ArtificialIntelligence})$ guarantees with 100\% certainty that \emph{DeepLearning is a subfield of ArtificialIntelligence}.
-    \item \textbf{Heuristic Candidate Rule (Needs Verification):} Seeing that \emph{Python} is a \texttt{recommended\_prereq} for \emph{MachineLearning} does \emph{not} automatically make it a \texttt{mandatory\_prereq} for \emph{DeepLearning}; for example, a theoretical Deep Learning seminar requires \emph{LinearAlgebra} (\texttt{mandatory\_prereq}) while treating \emph{Python} as optional tooling! DL-Safe rules~\cite{motik2005query}, SHACL checks~\cite{knublauch2017shacl}, and domain review keep strict proofs separate from heuristic hints.
+    \item \textbf{Heuristic Candidate Rule (Needs Verification):} Seeing that \emph{Python} is a \texttt{recommended\_prereq} for \emph{MachineLearning} does \emph{not} automatically make it a \texttt{mandatory\_prereq} for \emph{DeepLearning}; for example, a theoretical Deep Learning seminar requires \emph{LinearAlgebra} (\texttt{mandatory\_prereq}) while treating \emph{Python} as optional tooling. DL-Safe rules~\cite{motik2005query}, SHACL checks~\cite{knublauch2017shacl}, and domain review keep strict proofs separate from heuristic hints.
 \end{itemize}
 \end{examplebox}
 
@@ -1360,15 +1366,15 @@ If the LLM forgets to attach the source paper (\texttt{prov:wasDerivedFrom}) or 
 \end{examplebox}
 
 \begin{mythbox}
-\textbf{\color{oxcrimson}Critical Boundary: Syntactic Validity $\neq$ Logical Validity $\neq$ Factual Truth!}\\
-Suppose an LLM extracts the factually false claim $(\text{Python}, \texttt{mandatory\_prereq}, \text{Biology})$ and attaches a source URI. Because both \texttt{Python} and \texttt{Biology} are validly typed \texttt{ex:Course} nodes and a provenance pointer exists, \textbf{W3C SHACL returns \texttt{Conforms = True}}! Per the W3C SHACL Recommendation~\cite{knublauch2017shacl}, SHACL verifies \emph{structural compliance against declared shapes}, never empirical truth in the real world, making $\text{Syntactic Validity} \neq \text{Logical Validity} \neq \text{Factual Truth}$ a foundational principle of trustworthy AI. Table~\ref{tab:five_layer_verification} keeps all five verification layers strictly separate.
+\textbf{\color{oxcrimson}Critical Boundary: Syntactic Validity $\neq$ Logical Validity $\neq$ Factual Truth}\\
+Suppose an LLM extracts the factually false claim $(\text{Python}, \texttt{mandatory\_prereq}, \text{Biology})$ and attaches a source URI. Because both \texttt{Python} and \texttt{Biology} are validly typed \texttt{ex:Course} nodes and a provenance pointer exists, \textbf{W3C SHACL returns \texttt{Conforms = True}}. Per the W3C SHACL Recommendation~\cite{knublauch2017shacl}, SHACL verifies \emph{structural compliance against declared shapes}, never empirical truth in the real world, making $\text{Syntactic Validity} \neq \text{Logical Validity} \neq \text{Factual Truth}$ a foundational principle of trustworthy AI. Table~\ref{tab:five_layer_verification} keeps all five verification layers strictly separate.
 \end{mythbox}
 
 \begin{table}[htbp]
 \centering
 \small
 \renewcommand{\arraystretch}{1.18}
-\caption{Strict separation of responsibilities across five Neuro-Symbolic verification layers.}
+\caption[Strict separation of responsibilities across five Neuro-Symbolic verification layers]{Strict separation of responsibilities across five Neuro-Symbolic verification layers.}
 \label{tab:five_layer_verification}
 \begin{tabularx}{\textwidth}{@{}L{3.6cm} Y@{}}
 \toprule
@@ -1385,14 +1391,14 @@ Suppose an LLM extracts the factually false claim $(\text{Python}, \texttt{manda
 
 \begin{analogybox}
 \textbf{\color{oxsage}Everyday Analogy: The Optimistic Detective (OWL) vs. The Strict Customs Officer (SHACL)}
-Think of \textbf{OWL} as an optimistic detective: if a passport is missing a birth date, OWL shrugs and says, \emph{``Everyone was born on some day; it just isn't written here yet.''} \textbf{SHACL} is a strict border customs officer: if the birth date field is blank, SHACL stamps \textbf{REJECTED} immediately and blocks entry until the record is fixed~\cite{knublauch2017shacl}!
+Think of \textbf{OWL} as an optimistic detective: if a passport is missing a birth date, OWL shrugs and says, \emph{``Everyone was born on some day; it just isn't written here yet.''} \textbf{SHACL} is a strict border customs officer: if the birth date field is blank, SHACL stamps \textbf{REJECTED} immediately and blocks entry until the record is fixed~\cite{knublauch2017shacl}.
 \end{analogybox}
 
 \begin{table}[htbp]
 \centering
 \small
 \renewcommand{\arraystretch}{1.18}
-\caption{OWL Ontology Reasoning vs. W3C SHACL Constraint Validation.}
+\caption[OWL Ontology Reasoning vs. W3C SHACL Constraint Validation]{OWL Ontology Reasoning vs. W3C SHACL Constraint Validation.}
 \label{tab:owl_vs_shacl}
 \begin{tabularx}{\textwidth}{@{}L{2.9cm} Y Y@{}}
 \toprule
@@ -1433,7 +1439,7 @@ Recent surveys by Pan et al. (2024)~\citenum{pan2024unifying}, Rani et al. (2026
 Suppose you ask an LLM to map terms between two large oceanography/geoscience ontologies (the \emph{GeoLink} benchmark):
 \begin{itemize}[leftmargin=*, nosep]
     \item \textbf{Monolithic Prompt (Whole Ontology):} Dumping hundreds of classes and axioms into one giant prompt overwhelms the LLM's attention, identifying correct alignment patterns for only \textbf{5 out of 109} target rules~\cite{amini2025complex}.
-    \item \textbf{Modular Prompt (Focused Sub-Ontology):} First slicing out a small, topic-coherent module (only the ~10--20 relevant classes and properties) boosted correct rule-body identification from 5/109 to \textbf{104 out of 109}~\cite{amini2025complex, shimizu2025accelerating}!
+    \item \textbf{Modular Prompt (Focused Sub-Ontology):} First slicing out a small, topic-coherent module (only the ~10--20 relevant classes and properties) boosted correct rule-body identification from 5/109 to \textbf{104 out of 109}~\cite{amini2025complex, shimizu2025accelerating}.
 \end{itemize}
 \emph{Practical Rule:} Never dump an entire enterprise schema into an LLM; pass focused ontology modules and validate every output triple before commit.
 \end{examplebox}
@@ -1499,7 +1505,7 @@ Suppose you ask an LLM to map terms between two large oceanography/geoscience on
 \noindent
 How do we turn a Knowledge Graph into numbers that a neural network can score, store it at scale, and ask it complex multi-hop questions? This chapter demystifies Knowledge Graph Embeddings (KGE), graph databases, and modern query languages using visual intuition and concrete examples instead of dense algebra.
 
-\section{How Knowledge Graph Embeddings Work (Without Heavy Math)}
+\section{Geometric Intuition for Knowledge Graph Embeddings}
 \label{sec:kge_intuition}
 \begin{defbox}
 \textbf{Knowledge Graph Embedding (KGE):} A technique that assigns a compact list of numbers (a vector) to every entity and every relation in a graph so that true facts score high and false facts score low, allowing the system to guess plausible \emph{missing links} (Link Prediction)~\cite{ji2020survey, hogan2021knowledge}.
@@ -1508,24 +1514,24 @@ How do we turn a Knowledge Graph into numbers that a neural network can score, s
 Think of a map where every concept has coordinates. Four classic KGE models represent relations using increasingly expressive geometric ideas:
 \begin{itemize}[leftmargin=*, nosep]
     \item \textbf{\textsf{TransE} (Vector Arrows; \citeinline{bordes2013transe}):} Treats a relation as a straight-line shift: $\text{Head} + \text{Relation} \approx \text{Tail}$. Very fast and intuitive, like vector analogies in word2vec~\cite{mikolov2013distributed}.
-    \item \textbf{\textsf{DistMult} (Element-Wise Matching; \citeinline{yang2015embedding}):} Multiplies matching coordinates of Head, Relation, and Tail. Great for \emph{symmetric} links (like \texttt{collaborates\_with}), but cannot tell direction apart (it gives $(\text{LinearAlgebra}, \texttt{mandatory\_prereq}, \text{ML})$ the exact same score as $(\text{ML}, \texttt{mandatory\_prereq}, \text{LinearAlgebra})$!).
-    \item \textbf{\textsf{ComplEx} (Complex-Number Matching; \citeinline{trouillon2016complex}):} Upgrades \textsf{DistMult} to complex numbers (real + imaginary parts) so swapping Head and Tail flips a sign, cleanly handling both symmetric and directed asymmetric links!
-    \item \textbf{\textsf{RotatE} (Compass Rotations; \citeinline{sun2019rotate}):} Models each relation as a rotation angle in complex space. Rotating forward gives a relation; rotating backward gives its inverse; adding two rotations gives multi-hop composition!
+    \item \textbf{\textsf{DistMult} (Element-Wise Matching; \citeinline{yang2015embedding}):} Multiplies matching coordinates of Head, Relation, and Tail. Great for \emph{symmetric} links (like \texttt{collaborates\_with}), but cannot tell direction apart (it gives $(\text{LinearAlgebra}, \texttt{mandatory\_prereq}, \text{ML})$ the exact same score as $(\text{ML}, \texttt{mandatory\_prereq}, \text{LinearAlgebra})$.).
+    \item \textbf{\textsf{ComplEx} (Complex-Number Matching; \citeinline{trouillon2016complex}):} Upgrades \textsf{DistMult} to complex numbers (real + imaginary parts) so swapping Head and Tail flips a sign, cleanly handling both symmetric and directed asymmetric links.
+    \item \textbf{\textsf{RotatE} (Compass Rotations; \citeinline{sun2019rotate}):} Models each relation as a rotation angle in complex space. Rotating forward gives a relation; rotating backward gives its inverse; adding two rotations gives multi-hop composition.
 \end{itemize}
 
 \begin{examplebox}
 \textbf{Visual Example: TransE on $\mathcal{G}_{\text{curriculum}}$ and Why Simple Arrows Break}\\[3pt]
 Suppose \textsf{TransE} places $\text{LinearAlgebra}$ at coordinates $(1, 0.5)$ and represents the relation arrow $\texttt{mandatory\_prereq}$ as $(+2, +1)$. Adding them lands at $(3, 1.5)$, right where $\text{DeepLearning}$ sits!\\
-\textbf{The Catch (Many-to-One Collapse):} Now add the second mandatory prerequisite triple, $\text{MachineLearning} \xrightarrow{\texttt{mandatory\_prereq}} \text{DeepLearning}$. Since both $\text{LinearAlgebra} + \text{arrow}$ and $\text{MachineLearning} + \text{arrow}$ must land on $\text{DeepLearning}$, \textsf{TransE} is forced to push $\text{LinearAlgebra}$ and $\text{MachineLearning}$ onto nearly the same point! Models like \textsf{ComplEx}~\cite{trouillon2016complex}, \textsf{RotatE}~\cite{sun2019rotate}, and tensor/projection extensions (such as \textsc{RESCAL}; \citeinline{nickel2011three}) overcome this geometric bottleneck.
+\textbf{The Catch (Many-to-One Collapse):} Now add the second mandatory prerequisite triple, $\text{MachineLearning} \xrightarrow{\texttt{mandatory\_prereq}} \text{DeepLearning}$. Since both $\text{LinearAlgebra} + \text{arrow}$ and $\text{MachineLearning} + \text{arrow}$ must land on $\text{DeepLearning}$, \textsf{TransE} is forced to push $\text{LinearAlgebra}$ and $\text{MachineLearning}$ onto nearly the same point. Models like \textsf{ComplEx}~\cite{trouillon2016complex}, \textsf{RotatE}~\cite{sun2019rotate}, and tensor/projection extensions (such as \textsc{RESCAL}; \citeinline{nickel2011three}) overcome this geometric bottleneck.
 \end{examplebox}
 
 \begin{analogybox}
-\textbf{\color{oxsage}Everyday Analogy: Remembering the Four KGE Models in 10 Seconds}
+\textbf{\color{oxsage}Everyday Analogy: Geometric Intuition for the Four Classic KGE Models}
 \begin{itemize}[leftmargin=*, nosep]
     \item \textbf{\textsf{TransE}~\cite{bordes2013transe}:} A straight arrow on a flat map ($\text{Head} + \text{Step} = \text{Tail}$).
     \item \textbf{\textsf{DistMult}~\cite{yang2015embedding}:} A two-way handshake: great for symmetric ties, blind to one-way streets.
     \item \textbf{\textsf{ComplEx}~\cite{trouillon2016complex}:} Adds one-way street signs using complex numbers so direction matters.
-    \item \textbf{\textsf{RotatE}~\cite{sun2019rotate}:} A compass dial: turn clockwise for a relation, counter-clockwise for its inverse, and add two turns for multi-hop chains!
+    \item \textbf{\textsf{RotatE}~\cite{sun2019rotate}:} A compass dial: turn clockwise for a relation, counter-clockwise for its inverse, and add two turns for multi-hop chains.
 \end{itemize}
 \end{analogybox}
 
@@ -1559,7 +1565,7 @@ Real-world graphs rarely stay small, binary, or static. Five practical extension
 \begin{itemize}[leftmargin=*, nosep]
     \item \textbf{Web-Scale Partitioning (\textsc{PyTorch-BigGraph})~\cite{lerer2019pbg}:} When a graph like Freebase has 121 million entities and 2.4 billion edges, it cannot fit in one GPU. \textsc{PyTorch-BigGraph} splits entities into partitions and loads only two partitions at a time, cutting memory use by 88\% and enabling distributed training on standard CPUs.
     \item \textbf{Facts with Qualifiers (Hyper-Relational KGs)~\cite{galkin2020message, vrandecic2014wikidata}:} Instead of a bare triple, Wikidata attaches key-value qualifiers like \texttt{\{degree: PhD, major: CS\}} to $(\text{Alice}, \texttt{studied\_at}, \text{MIT})$, modeled directly by architectures like \textsc{StarE}~\cite{galkin2020message}.
-    \item \textbf{Time-Aware Graphs (Temporal KGs)~\cite{liang2024survey, xhonneux2020cgnn}:} Facts expire! In $\mathcal{G}_{\text{curriculum}}$, a 2015--2022 requirement (\emph{LinearAlgebra} $\to$ \emph{MachineLearning}) may expand to include \emph{MultivariableCalculus} from 2023 onward. Temporal KGs and Continuous Graph Neural Networks track how relationships evolve over time.
+    \item \textbf{Time-Aware Graphs (Temporal KGs)~\cite{liang2024survey, xhonneux2020cgnn}:} Facts expire. In $\mathcal{G}_{\text{curriculum}}$, a 2015--2022 requirement (\emph{LinearAlgebra} $\to$ \emph{MachineLearning}) may expand to include \emph{MultivariableCalculus} from 2023 onward. Temporal KGs and Continuous Graph Neural Networks track how relationships evolve over time.
     \item \textbf{Multimodal KGs (MMKGs)~\cite{liang2026multimodal}:} Entities combine graph edges with text abstracts, medical CT scans, or road camera patches, letting models fuse visual and symbolic evidence.
     \item \textbf{Bridging Embeddings to LLMs:} Adapter architectures such as \textsc{KoPA} (ACM MM; \citeinline{zhang2024kopa}) inject learned KGE vectors directly as structural prefix tokens into an LLM, letting the decoder attend to graph topology directly.
 \end{itemize}
@@ -1662,7 +1668,7 @@ MATCH (p:Course)-[:MANDATORY_PREREQ]->{1,2}(:Course {name: "DeepLearning"})
 OPTIONAL MATCH (p)-[:INVESTIGATED_IN|DISCUSSED_IN]->(s:Study)
 RETURN DISTINCT p.name AS Prereq, s.title AS StudyTitle
 \end{verbatim}}
-Notice how every query matches actual explicit \texttt{mandatoryPrerequisiteFor} chains in $\mathcal{G}_{\text{curriculum}}$ (rather than assuming invalid transfer over \texttt{subfieldOf}), while \texttt{recommendedPrerequisiteFor} (\emph{Python}) can be queried separately when tooling recommendations are desired!
+Notice how every query matches actual explicit \texttt{mandatoryPrerequisiteFor} chains in $\mathcal{G}_{\text{curriculum}}$ (rather than assuming invalid transfer over \texttt{subfieldOf}), while \texttt{recommendedPrerequisiteFor} (\emph{Python}) can be queried separately when tooling recommendations are desired.
 \end{examplebox}
 
 \section{Building and Maintaining Real Knowledge Graphs}
@@ -1670,14 +1676,14 @@ Notice how every query matches actual explicit \texttt{mandatoryPrerequisiteFor}
 In real enterprises, Knowledge Graphs are populated from two pipelines:
 \begin{enumerate}[leftmargin=*, nosep]
     \item \textbf{From Existing Tables \& APIs (Declarative Mapping):} The W3C \textbf{R2RML} standard (SQL-to-RDF)~\cite{arenas2012r2rml}, accelerated by scalable partition-based engines like \textbf{Morph-KGC}~\cite{arenas2022morphkgc}, converts legacy relational and tabular databases into clean RDF graphs without fragile custom glue code.
-    \item \textbf{From Unstructured Text (LLM-Assisted Pipelines):} Modern frameworks like \textbf{EDC (Extract--Define--Canonicalize)}~\cite{edc2024} and \textbf{AdaKGC}~\cite{adakgc2023} extract open triples with LLMs, define new relation types dynamically, and merge synonyms without manual retraining. Crucially, merging duplicates uses \textbf{Entity Resolution} (with blocking for scale; \citeinline{christophides2020entity, papadakis2021blocking}) rather than naive row deletion, so \emph{``IBM''}, \emph{``IBM Corp.''}, and \emph{``International Business Machines''} unify into one node while preserving every source document's provenance!
+    \item \textbf{From Unstructured Text (LLM-Assisted Pipelines):} Modern frameworks like \textbf{EDC (Extract--Define--Canonicalize)}~\cite{edc2024} and \textbf{AdaKGC}~\cite{adakgc2023} extract open triples with LLMs, define new relation types dynamically, and merge synonyms without manual retraining. Crucially, merging duplicates uses \textbf{Entity Resolution} (with blocking for scale; \citeinline{christophides2020entity, papadakis2021blocking}) rather than naive row deletion, so \emph{``IBM''}, \emph{``IBM Corp.''}, and \emph{``International Business Machines''} unify into one node while preserving every source document's provenance.
 \end{enumerate}
 
 \begin{examplebox}
 \textbf{Worked Example: Entity Resolution vs. Naive Deduplication~\cite{christophides2020entity, papadakis2021blocking}}\\[3pt]
 Three corporate documents mention \emph{``IBM''} (2024 SEC filing), \emph{``IBM Corp.''} (news article), and \emph{``International Business Machines''} (patent registry):
 \begin{itemize}[leftmargin=*, nosep]
-    \item \textbf{Naive Deduplication:} Deletes two rows to save storage, destroying the patent and news links so an auditor can no longer verify where each fact came from!
+    \item \textbf{Naive Deduplication:} Deletes two rows to save storage, destroying the patent and news links so an auditor can no longer verify where each fact came from.
     \item \textbf{Provenance-Preserving Entity Resolution:} Uses fast blocking to match all three names to one canonical node (\texttt{org:IBM}) while \textbf{keeping all three W3C PROV-O source records}, timestamps, and extraction confidences intact.
 \end{itemize}
 \end{examplebox}
@@ -1745,7 +1751,7 @@ Why isn't standard text RAG enough? Text RAG splits documents into fixed chunks 
     \node[edGroup, fit=(p3_in)(p3_core)(p3_out), inner sep=7pt, draw=oxsage!45, fill=none] {};
 \end{scope}
 \end{tikzpicture}
-\caption{Visual comparison of Pure LLM, Text RAG, and Neuro-Symbolic KG--LLM architectures.}
+\caption[Visual comparison of Pure LLM, Text RAG, and Neuro-Symbolic KG--LLM architectures]{Visual comparison of Pure LLM, Text RAG, and Neuro-Symbolic KG--LLM architectures.}
 \label{fig:paradigm_comparison}
 \end{figure}
 
@@ -1753,7 +1759,7 @@ Why isn't standard text RAG enough? Text RAG splits documents into fixed chunks 
 \centering
 \small
 \renewcommand{\arraystretch}{1.18}
-\caption{Major architectural patterns for integrating Knowledge Graphs with LLMs.}
+\caption[Major architectural patterns for integrating Knowledge Graphs with LLMs]{Major architectural patterns for integrating Knowledge Graphs with LLMs.}
 \label{tab:arch_patterns}
 \begin{tabularx}{\textwidth}{@{}L{3.0cm} L{3.3cm} Y Y@{}}
 \toprule
@@ -1811,16 +1817,16 @@ Why isn't standard text RAG enough? Text RAG splits documents into fixed chunks 
     \node[edGroup, fit=(query)(ret)(llm)(ans)(fb_lbl), inner sep=9pt, label={[font=\sffamily\scriptsize\bfseries, text=oxslate]below left:Online Reasoning \& Verification}] {};
 \end{scope}
 \end{tikzpicture}
-\caption{End-to-end KG--LLM pipeline uniting offline schema-validated graph construction with online multi-hop retrieval and verification.}
+\caption[End-to-end KG--LLM pipeline uniting offline schema-validated graph construction with online multi-hop retrieval and verification]{End-to-end KG--LLM pipeline uniting offline schema-validated graph construction with online multi-hop retrieval and verification.}
 \label{fig:kg_llm_dataflow}
 \end{figure}
 
 \chatcompare{Can I jump straight into Deep Learning if I only know basic Python?}{%
-``Sure! Modern libraries like PyTorch handle all the math automatically, so knowing basic Python is completely enough to dive right into Deep Learning research.''\\
-{\scriptsize\color{oxcrimson}\textit{(Encouraging tone, but skips critical mathematical prerequisites!)}}%
+``Sure. Modern libraries like PyTorch handle all the math automatically, so knowing basic Python is completely enough to dive right into Deep Learning research.''\\
+{\scriptsize\color{oxcrimson}\textit{(Encouraging tone, but skips critical mathematical prerequisites.)}}%
 }{%
 ``Verified in $\mathcal{G}_{\text{curriculum}}$ (Syllabus 2026): \textbf{Python} satisfies \texttt{recommended\_prereq} tooling, but explicit \texttt{mandatory\_prereq} chains into \textbf{DeepLearning} require \textbf{LinearAlgebra} and \textbf{MachineLearning} first.''\\
-{\scriptsize\color{oxsage}\textit{(Explicit mandatory vs. recommended trace + syllabus citation!)}}%
+{\scriptsize\color{oxsage}\textit{(Explicit mandatory vs. recommended trace + syllabus citation.)}}%
 }
 
 \begin{mythbox}
@@ -1857,7 +1863,7 @@ Suppose a research team asks across 5,000 biomedical papers and a curated KG: \e
 \begin{itemize}[leftmargin=*, nosep]
     \item \textbf{\textsc{HippoRAG} (NeurIPS; \citeinline{gutierrez2024hipporag}):} Drops seed nodes on \emph{Drug X} and \emph{Trial 2024} and spreads Personalized PageRank activation across the entity graph in milliseconds, quickly surfacing the bridging enzyme and its exact supporting paragraphs at very low compute cost.
     \item \textbf{\textsc{RoG} (ICLR; \citeinline{luo2024reasoning}):} First plans a valid schema path (\texttt{bindsEnzyme} $\to$ \texttt{modulatesPathway} $\to$ \texttt{reportedInTrial}), then retrieves strictly matching graph paths so the LLM cannot wander off-schema.
-    \item \textbf{\textsc{Think-on-Graph 2.0} (ICLR; \citeinline{ma2025thinkongraph}):} Walks iteratively, following a graph edge from \emph{Drug X}, checking a linked paper paragraph to verify the reaction context, then jumping to the next graph neighbor until the exact 3-hop chain to \emph{Trial 2024} is confirmed!
+    \item \textbf{\textsc{Think-on-Graph 2.0} (ICLR; \citeinline{ma2025thinkongraph}):} Walks iteratively, following a graph edge from \emph{Drug X}, checking a linked paper paragraph to verify the reaction context, then jumping to the next graph neighbor until the exact 3-hop chain to \emph{Trial 2024} is confirmed.
 \end{itemize}
 \end{examplebox}
 
@@ -1867,7 +1873,7 @@ Table~\ref{tab:case_studies} gives a quick guide comparing seven peer-reviewed f
 \centering
 \scriptsize
 \renewcommand{\arraystretch}{1.08}
-\caption{Side-by-side guide to seven peer-reviewed flagship KG--LLM research systems.}
+\caption[Side-by-side guide to seven peer-reviewed flagship KG--LLM research systems]{Side-by-side guide to seven peer-reviewed flagship KG--LLM research systems.}
 \label{tab:case_studies}
 \begin{tabularx}{\textwidth}{@{}L{2.7cm} L{2.4cm} Y L{3.0cm}@{}}
 \toprule
@@ -1886,18 +1892,18 @@ Table~\ref{tab:case_studies} gives a quick guide comparing seven peer-reviewed f
 
 \begin{examplebox}
 \textbf{Real Production Impact: LinkedIn Customer Support (SIGIR; \citeinline{xu2024linkedin})}\\[3pt]
-Flat text RAG broke apart LinkedIn's historical customer-support tickets, separating issue descriptions from their final resolutions. By building a Knowledge Graph that connected intra-ticket structure (problem $\to$ root cause $\to$ fix) with inter-ticket links (\texttt{caused\_by}, \texttt{clones}, \texttt{related\_to}), LinkedIn boosted retrieval accuracy (MRR) by \textbf{77.6\%} and cut median ticket resolution time by \textbf{28.6\%} in production!
+Flat text RAG broke apart LinkedIn's historical customer-support tickets, separating issue descriptions from their final resolutions. By building a Knowledge Graph that connected intra-ticket structure (problem $\to$ root cause $\to$ fix) with inter-ticket links (\texttt{caused\_by}, \texttt{clones}, \texttt{related\_to}), LinkedIn boosted retrieval accuracy (MRR) by \textbf{77.6\%} and cut median ticket resolution time by \textbf{28.6\%} in production.
 \end{examplebox}
 
 \section{A Crucial Distinction: Thematic Graphs vs. Formal Ontologies}
 \label{sec:thematic_vs_formal}
-Many practitioners confuse \textbf{Corpus Thematic Graphs} (extracted heuristically from raw text with Leiden clustering, \citeinline{traag2019leiden}, or OpenIE, \citeinline{gutierrez2024hipporag}) with \textbf{Formal Ontologies} (RDF/OWL/SHACL; \citeinline{baader2003description, knublauch2017shacl}). They solve different jobs (Table~\ref{tab:thematic_vs_formal}): thematic graphs excel at exploratory summarizing over messy documents, whereas formal ontologies excel at strict fact verification and compliance auditing. The strongest Neuro-Symbolic platforms use \emph{both}: thematic graphs to explore large archives, and formal ontologies to verify high-stakes claims!
+Many practitioners confuse \textbf{Corpus Thematic Graphs} (extracted heuristically from raw text with Leiden clustering, \citeinline{traag2019leiden}, or OpenIE, \citeinline{gutierrez2024hipporag}) with \textbf{Formal Ontologies} (RDF/OWL/SHACL; \citeinline{baader2003description, knublauch2017shacl}). They solve different jobs (Table~\ref{tab:thematic_vs_formal}): thematic graphs excel at exploratory summarizing over messy documents, whereas formal ontologies excel at strict fact verification and compliance auditing. The strongest Neuro-Symbolic platforms use \emph{both}: thematic graphs to explore large archives, and formal ontologies to verify high-stakes claims.
 
 \begin{table}[htbp]
 \centering
 \small
 \renewcommand{\arraystretch}{1.08}
-\caption{Corpus thematic graphs vs. formal knowledge ontologies.}
+\caption[Corpus thematic graphs vs. formal knowledge ontologies]{Corpus thematic graphs vs. formal knowledge ontologies.}
 \label{tab:thematic_vs_formal}
 \begin{tabularx}{\textwidth}{@{}L{2.7cm} Y Y@{}}
 \toprule
@@ -1952,7 +1958,7 @@ Instead of trusting an entire paragraph blindly, the pipeline audits one atomic 
     \begin{itemize}[leftmargin=*, nosep]
         \item \textbf{\textsc{Supported} (\textsc{True}):} Proven by the graph AND linked to a valid W3C PROV-O source document.
         \item \textbf{\textsc{Refuted} (\textsc{False}):} Explicitly contradicts a single-valued fact (e.g., wrong birth year) or a disjoint rule.
-        \item \textbf{\textsc{Unknown} (OWA):} Neither proved nor disproved, so the system abstains honestly instead of hallucinating!
+        \item \textbf{\textsc{Unknown} (OWA):} Neither proved nor disproved, so the system abstains honestly instead of hallucinating.
     \end{itemize}
 \end{enumerate}
 
@@ -1990,7 +1996,7 @@ Suppose an LLM drafts a short clinical-legal summary containing three atomic cla
 \begin{itemize}[leftmargin=*, nosep]
     \item \textbf{Claim 1:} \emph{``Baricitinib is an oral JAK inhibitor approved by the FDA for hospitalized COVID-19 adults.''} $\to$ Matched in curated medical KG + FDA provenance link~\cite{richardson2020baricitinib, kalil2021actt2} $\to$ \textbf{\textsc{Supported}} (emitted with clickable citation).
     \item \textbf{Claim 2:} \emph{``Patient 42 has no blood-thinning medications on file.''} $\to$ EHR Knowledge Graph explicitly records $(\text{Patient}_{42}, \texttt{takesDrug}, \text{Warfarin})$ $\to$ \textbf{\textsc{Refuted}} (blocked immediately with contradiction alert).
-    \item \textbf{Claim 3:} \emph{``Dr. X published a follow-up Phase 4 study in November 2026.''} $\to$ Neither found nor contradicted in the indexed graph $\to$ \textbf{\textsc{Unknown} (OWA)} (system abstains honestly and flags a coverage gap rather than guessing!).
+    \item \textbf{Claim 3:} \emph{``Dr. X published a follow-up Phase 4 study in November 2026.''} $\to$ Neither found nor contradicted in the indexed graph $\to$ \textbf{\textsc{Unknown} (OWA)} (system abstains honestly and flags a coverage gap rather than guessing.).
 \end{itemize}
 \end{examplebox}
 
@@ -2001,23 +2007,23 @@ In multi-step retrieval and summarization pipelines, factual distortions often c
 \footnotesize
 Final Answer $\leftarrow$ Aggregated Summary $\leftarrow$ Extracted Triple $\leftarrow$ Raw Source Chunk
 \end{center}
-When the verifier inspects the raw source chunk linked via \texttt{prov:wasDerivedFrom}, it discovers the original email actually said \emph{``Supplier K had 2 delayed deliveries, not 12''}, pinpointing the exact intermediate summarization step that introduced the error!
+When the verifier inspects the raw source chunk linked via \texttt{prov:wasDerivedFrom}, it discovers the original email actually said \emph{``Supplier K had 2 delayed deliveries, not 12''}, pinpointing the exact intermediate summarization step that introduced the error.
 \end{examplebox}
 
 \section{Decentralized Provenance vs. Factual Truth \& GDPR Erasure}
 \label{sec:dkg_gdpr}
-In Web 3.0 \textbf{Decentralized Knowledge Graphs (DKGs)}, W3C PROV-O metadata~\cite{w3c2013provo} is paired with SHA-256 content hashes, IPFS identifiers, and signed Verifiable Credentials (DIDs). However, engineers must avoid a classic mistake: \textbf{cryptographic immutability does not equal empirical truth} (Table~\ref{tab:crypto_vs_truth}). You can hash, sign, and store the false sentence \emph{``Water boils at 20$^\circ$C''} on a blockchain forever; it merely becomes an unchangeable, cryptographically signed lie! Cryptography proves \emph{who said what and that it was not tampered with}; empirical verification and domain experts still determine \emph{factual truth}.
+In Web 3.0 \textbf{Decentralized Knowledge Graphs (DKGs)}, W3C PROV-O metadata~\cite{w3c2013provo} is paired with SHA-256 content hashes, IPFS identifiers, and signed Verifiable Credentials (DIDs). However, engineers must avoid a classic mistake: \textbf{cryptographic immutability does not equal empirical truth} (Table~\ref{tab:crypto_vs_truth}). You can hash, sign, and store the false sentence \emph{``Water boils at 20$^\circ$C''} on a blockchain forever; it merely becomes an unchangeable, cryptographically signed lie. Cryptography proves \emph{who said what and that it was not tampered with}; empirical verification and domain experts still determine \emph{factual truth}.
 
 \begin{mythbox}
-\textbf{\color{oxcrimson}Myth vs. Reality:} \emph{``If a claim is hashed and stored on a Web 3.0 blockchain or DKG, it must be true!''}\\
-\textbf{\color{oxsage}Reality:} Cryptography guarantees \textbf{who signed it} and \textbf{that nobody altered it}, never that it matches physical reality. You can sign and immutably store \emph{``Water boils at 20\,$^\circ$C''} forever; it simply becomes a permanent, tamper-evident falsehood!
+\textbf{\color{oxcrimson}Myth vs. Reality:} \emph{``If a claim is hashed and stored on a Web 3.0 blockchain or DKG, it must be true.''}\\
+\textbf{\color{oxsage}Reality:} Cryptography guarantees \textbf{who signed it} and \textbf{that nobody altered it}, never that it matches physical reality. You can sign and immutably store \emph{``Water boils at 20\,$^\circ$C''} forever; it simply becomes a permanent, tamper-evident falsehood.
 \end{mythbox}
 
 \begin{table}[htbp]
 \centering
 \small
 \renewcommand{\arraystretch}{1.18}
-\caption{What cryptography, provenance, and ontologies actually guarantee, and what they cannot.}
+\caption[What cryptography, provenance, and ontologies actually guarantee, and what they cannot]{What cryptography, provenance, and ontologies actually guarantee, and what they cannot.}
 \label{tab:crypto_vs_truth}
 \begin{tabularx}{\textwidth}{@{}L{2.7cm} L{2.8cm} Y Y@{}}
 \toprule
@@ -2116,7 +2122,7 @@ Modern AI is moving from passive chatbots to autonomous \textbf{cognitive agents
     \item \textbf{LLM Proposal:} Immediately activate heater on \texttt{Flask\_1} to $200^\circ\text{C}$.
     \item \textbf{Symbolic World KG Check:} The graph knows \texttt{Flask\_1} contains \emph{Diethyl Ether} (boiling point $34.6^\circ\text{C}$) and enforces the rule: \emph{never heat a closed flask above its solvent's boiling point}.
     \item \textbf{Veto + Diagnostic Feedback:} The verifier locks the heater and replies: \emph{``Hazard: Flask\_1 holds volatile Diethyl Ether (bp $34.6^\circ\text{C}$). Flash heating causes overpressure.''}
-    \item \textbf{LLM Self-Correction:} The LLM updates its plan: (1) distill out Diethyl Ether, (2) switch to high-boiling mineral oil, (3) heat safely to $200^\circ\text{C}$. Now every precondition passes!
+    \item \textbf{LLM Self-Correction:} The LLM updates its plan: (1) distill out Diethyl Ether, (2) switch to high-boiling mineral oil, (3) heat safely to $200^\circ\text{C}$. Now every precondition passes.
 \end{itemize}
 \end{examplebox}
 
@@ -2126,7 +2132,7 @@ Under the Open-World Assumption, trustworthy AI must distinguish three epistemic
 \begin{enumerate}[leftmargin=*, nosep]
     \item \textbf{\textsc{True} (High Belief):} Supported by verified graph evidence and valid provenance $\to$ \emph{Answer with citations.}
     \item \textbf{\textsc{False} (High Disbelief):} Contradicts known constraints or negative facts $\to$ \emph{Refute and explain why.}
-    \item \textbf{\textsc{Unknown} (High Uncertainty):} Missing or conflicting evidence $\to$ \emph{Abstain and ask a human or search another source!}
+    \item \textbf{\textsc{Unknown} (High Uncertainty):} Missing or conflicting evidence $\to$ \emph{Abstain and ask a human or search another source.}
 \end{enumerate}
 Just as human experts say ``I need to check the chart'' instead of guessing, a calibrated Neuro-Symbolic system aligns its reported confidence with real-world accuracy (low Expected Calibration Error; \citeinline{guo2017calibration}) and refuses to bluff when uncertainty crosses a safety threshold~\cite{delong2023neurosymbolic, cheng2024neuralsymbolic}.
 
@@ -2149,10 +2155,10 @@ Just as human experts say ``I need to check the chart'' instead of guessing, a c
 
 \chatcompare{Patient 42 collapsed; prepare rapid Alteplase thrombolysis and confirm whether Dr.~X published a 2026 Phase 4 follow-up.}{%
 ``Administering standard Alteplase protocol now. Yes, Dr.~X's November 2026 Phase 4 study confirmed strong efficacy across inpatient cohorts.''\\
-{\scriptsize\color{oxcrimson}\textit{(Fatal drug interaction missed + fabricated study!)}}%
+{\scriptsize\color{oxcrimson}\textit{(Fatal drug interaction missed + fabricated study.)}}%
 }{%
 ``\textbf{\textsc{Vetoed (Refuted):}} EHR KG shows Patient 42 takes \emph{Warfarin}, which contraindicates \emph{Alteplase} (bleeding risk). \textbf{\textsc{Unknown (OWA):}} No indexed record of a 2026 study by Dr.~X; abstaining instead of guessing.''\\
-{\scriptsize\color{oxsage}\textit{(Life-saving veto + honest Open-World abstention!)}}%
+{\scriptsize\color{oxsage}\textit{(Life-saving veto + honest Open-World abstention.)}}%
 }
 
 \begin{calloutbox}[oxburgundy]
@@ -2191,7 +2197,7 @@ Errors in medicine put human lives at risk, making traceability and rule safety 
 \begin{itemize}[leftmargin=*, nosep]
     \item \textbf{Alzheimer's Literature QA (\textsc{DALK}; \citeinline{li2024dalk}):} Uses an LLM to build an evolving Alzheimer's Knowledge Graph from research papers, then samples focused subgraphs to answer biomedical questions, while keeping in mind that literature co-occurrence does not prove clinical causality.
     \item \textbf{Pharmaceutical Engineering Chatbot (\citeinline{taskiran2025knowledge}):} Combines domain text extraction (\textsc{Susie}) with a pharmaceutical ontology graph linking compounds, targets, pathways, and studies so chemists can query complex relationships transparently.
-    \item \textbf{From Graph Prediction to FDA Approval (\emph{Baricitinib})~\cite{richardson2020baricitinib, kalil2021actt2, marconi2021covbarrier}:} During COVID-19, traversing a biomedical KG (alongside open precision-medicine KGs like \textsc{Hetionet}, \citeinline{himmelstein2017systematic}, and \textsc{PrimeKG}, \citeinline{chandak2023building}) identified \emph{Baricitinib} (an arthritis drug) as a dual inhibitor of viral entry (AAK1) and cytokine storms (JAK1/2). Crucially, the graph generated the \emph{hypothesis}, while lab assays and randomized clinical trials (ACTT-2, COV-BARRIER) established clinical proof leading to full FDA approval in 2022!
+    \item \textbf{From Graph Prediction to FDA Approval (\emph{Baricitinib})~\cite{richardson2020baricitinib, kalil2021actt2, marconi2021covbarrier}:} During COVID-19, traversing a biomedical KG (alongside open precision-medicine KGs like \textsc{Hetionet}, \citeinline{himmelstein2017systematic}, and \textsc{PrimeKG}, \citeinline{chandak2023building}) identified \emph{Baricitinib} (an arthritis drug) as a dual inhibitor of viral entry (AAK1) and cytokine storms (JAK1/2). Crucially, the graph generated the \emph{hypothesis}, while lab assays and randomized clinical trials (ACTT-2, COV-BARRIER) established clinical proof leading to full FDA approval in 2022.
 \end{itemize}
 
 \begin{examplebox}
@@ -2200,7 +2206,7 @@ Built on pervasive context-aware ontologies and DL-safe rule reasoning~\cite{dey
 \begin{enumerate}[leftmargin=*, nosep]
     \item \textbf{Sensor Event:} An inpatient, \emph{Karim}, collapses in the hospital garden; his wearable registers a sharp fall and heart rate $<40\,\text{bpm}$.
     \item \textbf{Rule-Based Dispatch:} The hospital KG locates the nearest on-duty nurse (\emph{Rafik}, 18 meters away in the East Wing), dispatches a priority alert, locks an elevator, and alerts \emph{Dr. Amine}.
-    \item \textbf{Symbolic Drug Safety Veto:} Dr. Amine dictates a rapid thrombolysis order. Before touching the smart infusion pump, the clinical KG checks Karim's EHR, sees he takes \emph{Warfarin}, fires the contraindication rule (\emph{Alteplase} conflicts with \emph{Warfarin}), and \textbf{immediately vetoes} the prescription to prevent fatal bleeding!
+    \item \textbf{Symbolic Drug Safety Veto:} Dr. Amine dictates a rapid thrombolysis order. Before touching the smart infusion pump, the clinical KG checks Karim's EHR, sees he takes \emph{Warfarin}, fires the contraindication rule (\emph{Alteplase} conflicts with \emph{Warfarin}), and \textbf{immediately vetoes} the prescription to prevent fatal bleeding.
 \end{enumerate}
 \end{examplebox}
 
@@ -2236,7 +2242,7 @@ In \textsc{Hybrid-Driving}, a Scenario Evolution Knowledge Graph tracks every ve
     \item \textbf{Explainable Resume Intelligence \& Standardized Skill Graphs:} Linking extracted CV skills to the European \textbf{ESCO} taxonomy~\cite{kavas2025multilingual} and graph-aware job recommendation models (AAAI; \citeinline{wu2024exploring}) enables recruitment systems to check mandatory qualifications symbolically while citing exact resume evidence instead of relying on opaque similarity scores. This directly motivates the Neuro-Symbolic extension of the author's graduation project presented below.
     \item \textbf{Fairness Auditing (\textsc{PopResume}; \citeinline{yu2026popresume}):} Auditing 60,884 population-representative resumes via causal fairness theory~\cite{pearl2009causality, kusner2017counterfactual}, \textsc{PopResume} uncovered five subtle demographic bias patterns hidden behind polite LLM explanations. Pruning proxy attributes and enforcing W3C SHACL qualification gates helps suppress observable demographic leakage~\cite{knublauch2017shacl}.
     \item \textbf{Legal QA (\textsc{JurisGraph}; \citeinline{zhang2025jurisgraph}):} Connects a fine-tuned legal LLM to a Criminal Law Knowledge Graph covering 483 statutory offenses (achieving 95\% accuracy in its evaluated PRC benchmark), showing how grounding citations in an authoritative legal graph prevents \emph{Mata v. Avianca} fabrications.
-    \item \textbf{Intelligent Tutoring (Closing the $\mathcal{G}_{\text{curriculum}}$ Loop)~\cite{abowd1999classroom, pan2024unifying}:} Extending classic instrumented educational spaces (\emph{Classroom 2000}; \citeinline{abowd1999classroom}), KG-grounded tutoring checks prerequisite chains over $\mathcal{G}_{\text{curriculum}}$: when a student with only \emph{Python} (\texttt{recommended\_prereq}) asks to jump straight into Deep Learning, the tutor flags missing \emph{LinearAlgebra} and \emph{MachineLearning} (\texttt{mandatory\_prereq}) and builds an evidence-backed study plan!
+    \item \textbf{Intelligent Tutoring (Closing the $\mathcal{G}_{\text{curriculum}}$ Loop)~\cite{abowd1999classroom, pan2024unifying}:} Extending classic instrumented educational spaces (\emph{Classroom 2000}; \citeinline{abowd1999classroom}), KG-grounded tutoring checks prerequisite chains over $\mathcal{G}_{\text{curriculum}}$: when a student with only \emph{Python} (\texttt{recommended\_prereq}) asks to jump straight into Deep Learning, the tutor flags missing \emph{LinearAlgebra} and \emph{MachineLearning} (\texttt{mandatory\_prereq}) and builds an evidence-backed study plan.
 \end{itemize}
 
 \begin{examplebox}
@@ -2274,12 +2280,12 @@ WHERE ALL(i IN range(0, size(relationships(path))-2) WHERE
   relationships(path)[i+1].ts - relationships(path)[i].ts <= duration('P3D'))
 RETURN path
 \end{verbatim}}
-Next, a Temporal GNN scores suspicious velocity while a symbolic SHACL/SPARQL rule engine verifies Ultimate Beneficial Ownership ($\ge 25\%$) and sanctions lists, generating an auditable Suspicious Activity Report for regulators!
+Next, a Temporal GNN scores suspicious velocity while a symbolic SHACL/SPARQL rule engine verifies Ultimate Beneficial Ownership ($\ge 25\%$) and sanctions lists, generating an auditable Suspicious Activity Report for regulators.
 \end{examplebox}
 
 \begin{examplebox}
 \textbf{Worked Example: Supply Chain Single-Point-of-Failure \& ESG Provenance}\\[3pt]
-An automaker tracks 50,000 parts across four tiers of global suppliers in a Bill-of-Materials Knowledge Graph. A graph cut-vertex scan reveals that \emph{two competing Tier-1 brake suppliers both secretly depend on the exact same Tier-3 microcontroller plant}! By traversing upstream dependency paths and checking W3C PROV-O origin certificates, procurement teams qualify a backup supplier months before a regional outage strikes, while supporting audit documentation for European supply-chain due-diligence obligations.
+An automaker tracks 50,000 parts across four tiers of global suppliers in a Bill-of-Materials Knowledge Graph. A graph cut-vertex scan reveals that \emph{two competing Tier-1 brake suppliers both secretly depend on the exact same Tier-3 microcontroller plant}. By traversing upstream dependency paths and checking W3C PROV-O origin certificates, procurement teams qualify a backup supplier months before a regional outage strikes, while supporting audit documentation for European supply-chain due-diligence obligations.
 \end{examplebox}
 
 Table~\ref{tab:comparative_applications} synthesizes how knowledge flows and primary constraints vary across these real-world deployments.
@@ -2288,7 +2294,7 @@ Table~\ref{tab:comparative_applications} synthesizes how knowledge flows and pri
 \centering
 \scriptsize
 \renewcommand{\arraystretch}{1.16}
-\caption{Cross-domain summary of empirical Neuro-Symbolic and KG--LLM deployments.}
+\caption[Cross-domain summary of empirical Neuro-Symbolic and KG--LLM deployments]{Cross-domain summary of empirical Neuro-Symbolic and KG--LLM deployments.}
 \label{tab:comparative_applications}
 \begin{tabularx}{\textwidth}{@{}L{2.65cm} L{1.95cm} Y Y@{}}
 \toprule
@@ -2320,7 +2326,7 @@ Comparing AI families fairly requires more than a single accuracy number (Table~
 
 \begin{analogybox}
 \textbf{\color{oxsage}Everyday Analogy: Why Fluent Benchmarks Can Mislead}
-Evaluating a medical or legal AI solely by how eloquent its answers sound is like hiring a surgeon because they give charming interviews, without ever checking their medical license, verifying their surgical checklist, or asking how often they admit when they need a specialist!
+Evaluating a medical or legal AI solely by how eloquent its answers sound is like hiring a surgeon because they give charming interviews, without ever checking their medical license, verifying their surgical checklist, or asking how often they admit when they need a specialist.
 \end{analogybox}
 
 \begin{table}[htbp]
@@ -2347,7 +2353,7 @@ To prove that every Neuro-Symbolic layer genuinely pulls its weight, test the sa
 \begin{enumerate}[leftmargin=*, nosep]
     \item \textbf{Full Neuro-Symbolic System:} Neural + KG Retrieval + SHACL/Logic Gate + Calibrated Abstention.
     \item \textbf{Turn Off the KG:} Measures how much ungrounded parametric hallucination increases without graph facts.
-    \item \textbf{Turn Off the Symbolic Gate:} Keeps the same retrieved graph context, but lets the LLM speak unchecked, isolating exactly how many subtle contradictions the verifier prevents!
+    \item \textbf{Turn Off the Symbolic Gate:} Keeps the same retrieved graph context, but lets the LLM speak unchecked, isolating exactly how many subtle contradictions the verifier prevents.
     \item \textbf{Turn Off Abstention:} Forces binary guessing on missing OWA facts, exposing hidden overconfidence errors.
 \end{enumerate}
 \end{examplebox}
@@ -2385,7 +2391,7 @@ In healthcare, autonomous mobility, and recruitment, trustworthy AI operates und
 
 \section{The Next Frontier: Meta-Cognitive Neuro-Symbolic Agents}
 \label{sec:metacognitive}
-Today's best Neuro-Symbolic agents check safety rules before acting, yet they still follow fixed scripts. The next major leap is \textbf{Meta-Cognition}: agents that monitor their own thinking, spot when they are stuck or uncertain, and dynamically switch strategies~\cite{hakim2026neurosymbolic}. Remarkably, a 2026 PRISMA survey of 178 Neuro-Symbolic agent papers found that only \textbf{5\%} addressed meta-cognition~\cite{hakim2026neurosymbolic}!
+Today's best Neuro-Symbolic agents check safety rules before acting, yet they still follow fixed scripts. The next major leap is \textbf{Meta-Cognition}: agents that monitor their own thinking, spot when they are stuck or uncertain, and dynamically switch strategies~\cite{hakim2026neurosymbolic}. Remarkably, a 2026 PRISMA survey of 178 Neuro-Symbolic agent papers found that only \textbf{5\%} addressed meta-cognition~\cite{hakim2026neurosymbolic}.
 
 \begin{examplebox}
 \textbf{How a Meta-Cognitive Agent Switches Gears Automatically}\\[3pt]
@@ -2394,7 +2400,7 @@ Imagine an autonomous assistant managing multiple tasks under tight deadlines:
     \item \textbf{Low-Risk, High-Confidence Query} (e.g., summarizing meeting notes) $\to$ Uses \textbf{Fast Neural Mode} (cheap, instant).
     \item \textbf{Knowledge-Intensive Question} (e.g., citing clinical studies) $\to$ Switches to \textbf{GraphRAG / Evidence-Carrying Mode}.
     \item \textbf{Safety-Critical Action or Conflict} (e.g., drug dosing or road maneuver) $\to$ Forces \textbf{Strict Symbolic Proof Mode}.
-    \item \textbf{Deadlock or High Open-World Uncertainty} $\to$ Triggers \textbf{Human Escalation} immediately instead of guessing!
+    \item \textbf{Deadlock or High Open-World Uncertainty} $\to$ Triggers \textbf{Human Escalation} immediately instead of guessing.
 \end{itemize}
 \end{examplebox}
 
@@ -2415,9 +2421,9 @@ From the courtroom sanctions of \emph{Mata v. Avianca} to the real-time cyber-ph
 
 \textbf{Neuro-Symbolic AI} bridges this divide by pairing the perceptual and linguistic strength of neural networks with the explicit structure of Knowledge Graphs, W3C Semantic Web standards (RDF, OWL, SPARQL, SHACL, PROV-O), ISO GQL, and closed-loop symbolic verification. Whether guiding a student through $\mathcal{G}_{\text{curriculum}}$, auditing a job candidate's skills transparently~\cite{kavas2025multilingual, yu2026popresume}, repurposing a life-saving drug~\cite{richardson2020baricitinib}, or preventing a dangerous maneuver in autonomous traffic~\cite{wang2025hybriddriving}, the path forward is clear: \emph{let neural models propose with creativity, let symbolic knowledge verify with rigor, and let provenance and calibrated uncertainty keep humans firmly in control.}
 
-\section{Practitioner's 10-Second Cheat-Sheet: Which Architecture Should I Pick?}
+\section{Architectural Selection Guide: Matching Rigor to Task Risk}
 \label{sec:decision_cheatsheet}
-Before building a real AI application, use the decision map in Figure~\ref{fig:decision_cheatsheet} to avoid over-engineering simple tasks, or under-protecting high-stakes ones!
+Before building a real AI application, use the decision map in Figure~\ref{fig:decision_cheatsheet} to avoid over-engineering simple tasks, or under-protecting high-stakes ones.
 
 \begin{figure}[htbp]
 \centering
@@ -2447,11 +2453,11 @@ Before building a real AI application, use the decision map in Figure~\ref{fig:d
     \draw[edArr] (q3) -- node[edLbl, above=1pt] {Low Risk} (a3);
     \draw[edArrSageSolid] (q3.south) -- ++(0,-0.32) -| node[edLbl, pos=0.18, above=1pt, text=oxsage] {High Risk / Regulated} (a4.north);
 \end{tikzpicture}
-\caption{A 10-second practitioner's decision guide for selecting between Pure LLM, Text RAG, KG--LLM Retrieval, and Full Verifiable Neuro-Symbolic architectures.}
+\caption[Architectural decision guide across Pure LLM, Text RAG, KG--LLM, and Verifiable Neuro-Symbolic systems]{Architectural decision guide for selecting between Pure LLM, Text RAG, KG--LLM Retrieval, and Full Verifiable Neuro-Symbolic systems.}
 \label{fig:decision_cheatsheet}
 \end{figure}
 
-\section{Quick Self-Check \& Oral Defense Q\&A Companion}
+\section{Technical Review \& Defense Q\&A Companion}
 \label{sec:qa_companion}
 To help readers review the entire monograph quickly, or prepare for an academic examination or defense, here are ten high-frequency questions paired with concise, grounded answers:
 
@@ -2465,7 +2471,7 @@ To help readers review the entire monograph quickly, or prepare for an academic 
     \item \textbf{What is the difference between OWL reasoning and SHACL validation?}\\
     \emph{Answer:} OWL uses the Open-World Assumption to infer new subclass and relational facts; SHACL uses the Closed-World Assumption to reject incomplete or mistyped records (like a patient missing a birth date) before graph commit~\cite{knublauch2017shacl}.
     \item \textbf{Does adding a symbolic reasoner automatically eliminate all AI errors?}\\
-    \emph{Answer:} No! Symbolic deduction is truth-preserving only if its input facts are true. If a neural extractor misreads a negation and writes a false triple, the reasoner will produce a 100\% logically valid yet factually wrong conclusion~\cite{cheng2024neuralsymbolic}.
+    \emph{Answer:} No. Symbolic deduction is truth-preserving only if its input facts are true. If a neural extractor misreads a negation and writes a false triple, the reasoner will produce a 100\% logically valid yet factually wrong conclusion~\cite{cheng2024neuralsymbolic}.
     \item \textbf{Why did \textsf{RotatE} and \textsf{ComplEx} improve on \textsf{TransE} and \textsf{DistMult}?}\\
     \emph{Answer:} \textsf{TransE} collapses distinct entities on many-to-one links; \textsf{DistMult} cannot distinguish direction ($h \to t$ vs. $t \to h$). Moving to complex numbers lets \textsf{ComplEx} handle direction and lets \textsf{RotatE} capture symmetry, asymmetry, inversion, and composition simultaneously~\cite{trouillon2016complex, sun2019rotate}.
     \item \textbf{When should an engineer pick Property Graphs (ISO GQL) vs. RDF (SPARQL)?}\\
@@ -2473,7 +2479,7 @@ To help readers review the entire monograph quickly, or prepare for an academic 
     \item \textbf{What is the difference between a corpus thematic graph and a formal Knowledge Graph?}\\
     \emph{Answer:} A thematic graph is extracted heuristically from raw text (e.g., via OpenIE or Leiden clusters; \citeinline{traag2019leiden, gutierrez2024hipporag}) to explore large document archives, whereas a formal Knowledge Graph enforces curated ontologies (OWL) and deterministic schema verification (SHACL)~\cite{baader2003description, knublauch2017shacl}.
     \item \textbf{Does storing a fact on a Web 3.0 blockchain or DKG prove it is factually true?}\\
-    \emph{Answer:} No! Cryptography proves tamper-evidence and who signed the record, not empirical truth. And for GDPR Article 17, personal data should stay off-chain, treating key-shredded crypto-erasure as a risk-mitigation strategy rather than an automatic compliance guarantee, per EDPB's July 2026 Blockchain Guidelines~\cite{gdpr2016, edpb2026blockchain}.
+    \emph{Answer:} No. Cryptography proves tamper-evidence and who signed the record, not empirical truth. And for GDPR Article 17, personal data should stay off-chain, treating key-shredded crypto-erasure as a risk-mitigation strategy rather than an automatic compliance guarantee, per EDPB's July 2026 Blockchain Guidelines~\cite{gdpr2016, edpb2026blockchain}.
     \item \textbf{Why is ``Unknown'' (Calibrated Abstention) essential under the Open-World Assumption?}\\
     \emph{Answer:} Because no real Knowledge Graph is complete. Treating an unobserved fact as ``False'' causes wrongful rejections, while forcing an LLM to guess causes hallucinations; calibrated abstention flags knowledge gaps and escalates safely to humans~\cite{guo2017calibration, euaiact2024}.
 \end{enumerate}
@@ -2499,7 +2505,8 @@ To demonstrate the monograph's \emph{Representation $\to$ Reasoning $\to$ Verifi
 \addcontentsline{toc}{chapter}{References}
 \begin{thebibliography}{99}
 \small
-\setlength{\itemsep}{4.5pt}
+\raggedright
+\setlength{\itemsep}{3.0pt}
 \setlength{\parskip}{0pt}
 \emergencystretch=2em
 
