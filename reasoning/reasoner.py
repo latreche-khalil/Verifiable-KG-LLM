@@ -1,31 +1,78 @@
 """
 reasoning/reasoner.py
-Minimal Reference Implementation of a Verifiable KG-LLM Pipeline (Python Standard Library).
+Minimal Reference Implementation of a Verifiable KG-LLM Pipeline powered by
+RDFLib and pySHACL (loading real RDF/Turtle, OWL 2, and W3C SHACL files).
 
 IMPORTANT SCOPE & LIMITATIONS NOTICE:
-  This module is an educational, zero-dependency reference prototype illustrating
-  the architectural separation between:
+  This module loads all domain facts, provenance records, temporal validity
+  windows, and explicit exclusions directly from:
+    - knowledge_graph/curriculum.ttl
+    - ontology/ontology.owl
+    - validation/shapes.ttl
+
+  It executes real W3C SHACL validation via pySHACL (with RDFS inference)
+  and illustrates the core separation between:
     Syntactic Validity != Logical Validity != Factual Truth
 
-  It implements a deliberate, explicitly bounded subset of checks over G_curriculum:
-    1. Structural gate (subset of validation/shapes.ttl: class typing, requirementLevel
-       enumeration, and mandatory PROV-O source/activity presence).
-    2. Signature integrity check (demo HMAC-SHA256 verification when a signature is provided).
-    3. Temporal freshness check (detecting stale/superseded KG provenance records).
-    4. Minimal deductive subset (transitive closure over ex:subfieldOf, functional ex:courseCode
-       conflict check, and explicit 1-2 hop mandatory vs. recommended prerequisite traversal).
-    5. Domain verification & Open-World tri-state output (SUPPORTED / REFUTED / UNKNOWN).
+  Checks executed:
+    1. Structural gate (real pySHACL validation against validation/shapes.ttl
+       and ontology/ontology.owl using RDFS inference).
+    2. Signature integrity check (demo HMAC-SHA256 verification when a
+       signature is attached).
+    3. Temporal freshness check (detecting stale/superseded KG provenance
+       records using ex:validUntil loaded from curriculum.ttl).
+    4. Bounded deductive reasoning (transitive closure over ex:subfieldOf,
+       functional ex:courseCode conflict check, and explicit 1-2 hop mandatory
+       vs. recommended prerequisite traversal over loaded RDF triples).
+    5. Domain verification & Open-World tri-state output
+       (SUPPORTED / REFUTED / UNKNOWN) using ex:ExplicitExclusion records
+       loaded from curriculum.ttl.
 
-  It is NOT a full W3C-conformant OWL 2 DL reasoner or SHACL processor. Production and
-  standards-conformance workflows should validate ontology.owl, curriculum.ttl, and shapes.ttl
-  with dedicated libraries (e.g., RDFLib, pySHACL, and an OWL 2 DL reasoner such as HermiT or Pellet).
+  Scope boundary: This lightweight prototype uses RDFS inference inside pySHACL
+  plus explicit Python graph traversal for transitive/functional checks; it is
+  NOT a full OWL 2 DL tableau reasoner (such as HermiT or Pellet).
 """
 from __future__ import annotations
 
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
 
+import pyshacl
+from rdflib import Graph, Literal, Namespace, RDF, RDFS, SH, URIRef, XSD
+
 from provenance.provenance import verify_signature
+
+EX = Namespace("https://univ-skikda.dz/curriculum#")
+PROV = Namespace("http://www.w3.org/ns/prov#")
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_KG_PATH = REPO_ROOT / "knowledge_graph" / "curriculum.ttl"
+DEFAULT_ONT_PATH = REPO_ROOT / "ontology" / "ontology.owl"
+DEFAULT_SHAPES_PATH = REPO_ROOT / "validation" / "shapes.ttl"
+
+
+def _local_name(node: object) -> str:
+    """Extract the fragment/local name from an ex: URI or literal."""
+    text = str(node)
+    if "#" in text:
+        return text.rsplit("#", 1)[1]
+    if "/" in text:
+        return text.rsplit("/", 1)[1]
+    return text
+
+
+def _resolve_ex_uri(value: str) -> URIRef:
+    """Resolve an 'ex:Foo', full URI, or bare local name into an rdflib URIRef."""
+    v = value.strip()
+    if v.startswith("http://") or v.startswith("https://"):
+        return URIRef(v)
+    if v.startswith("ex:"):
+        return EX[v[3:]]
+    if v.startswith("prov:"):
+        return PROV[v[5:]]
+    safe = v.replace(" ", "_")
+    return EX[safe]
 
 
 @dataclass(frozen=True)
@@ -53,124 +100,185 @@ class VerificationResult:
 
 
 class CurriculumReasoner:
-    """Minimal reference symbolic verifier & structural gate over G_curriculum."""
+    """RDF/OWL/SHACL-backed verifier over G_curriculum using RDFLib & pySHACL."""
 
-    def __init__(self) -> None:
-        self.courses: Set[str] = {
-            "Python",
-            "LinearAlgebra",
-            "MachineLearning",
-            "DeepLearning",
-            "Biology",
-        }
-        self.domains: Set[str] = {"ArtificialIntelligence"}
-        self.studies: Dict[str, str] = {
-            "Study1": "Empirical Evaluation of Feature Engineering in Machine Learning (2024)",
-            "Study2": "Representational Scaling Laws in Deep Neural Architectures (2025)",
-        }
-        self.course_codes: Dict[str, str] = {
-            "Python": "CS101",
-            "LinearAlgebra": "MATH102",
-            "MachineLearning": "CS301",
-            "DeepLearning": "CS401",
-            "Biology": "BIO101",
-        }
-        # OWL transitive property subset: ex:subfieldOf
-        self.subfield_of: List[Tuple[str, str]] = [
-            ("DeepLearning", "MachineLearning"),
-            ("MachineLearning", "ArtificialIntelligence"),
-        ]
-        # Explicit prerequisite relations distinguishing mandatory vs. recommended
-        self.mandatory_prereqs: List[Tuple[str, str]] = [
-            ("LinearAlgebra", "MachineLearning"),
-            ("MachineLearning", "DeepLearning"),
-            ("LinearAlgebra", "DeepLearning"),
-        ]
-        self.recommended_prereqs: List[Tuple[str, str]] = [
-            ("Python", "MachineLearning"),
-            ("Python", "DeepLearning"),
-        ]
-        # Explicit negative domain constraints (closed curriculum exclusions)
-        self.explicit_exclusions: Set[Tuple[str, str, str]] = {
-            ("Python", "mandatoryPrerequisiteFor", "Biology"),
-        }
-        self.course_studies: Dict[str, List[str]] = {
-            "MachineLearning": ["Study1"],
-            "DeepLearning": ["Study2"],
-        }
-        # Authoritative source documents with temporal validity windows (valid_until year)
-        self.source_docs: Dict[str, str] = {
-            "ex:Syllabus2026": (
-                "Official CS Curriculum Syllabus 2026 (Section 4.2, p. 11): "
-                "DeepLearning (CS401) requires LinearAlgebra (MATH102) and MachineLearning (CS301) "
-                "as mandatory prerequisites; Python (CS101) is recommended tooling."
-            ),
-            "ex:RegistrarCatalog2026": (
-                "University Course Registry 2026: CS101=Python, MATH102=LinearAlgebra, "
-                "CS301=MachineLearning, CS401=DeepLearning, BIO101=Biology (no CS mandatory prereqs)."
-            ),
-            "ex:Syllabus2019": (
-                "Archived Legacy Syllabus 2019 (Superseded): MachineLearning prerequisites prior to 2023 revision."
-            ),
-        }
-        self.source_valid_until: Dict[str, int] = {
-            "ex:Syllabus2026": 2027,
-            "ex:RegistrarCatalog2026": 2027,
-            "ex:Syllabus2019": 2022,  # Superseded legacy syllabus for staleness testing
-        }
+    def __init__(
+        self,
+        kg_path: Optional[Path] = None,
+        ontology_path: Optional[Path] = None,
+        shapes_path: Optional[Path] = None,
+    ) -> None:
+        self.kg_path = Path(kg_path) if kg_path is not None else DEFAULT_KG_PATH
+        self.ontology_path = Path(ontology_path) if ontology_path is not None else DEFAULT_ONT_PATH
+        self.shapes_path = Path(shapes_path) if shapes_path is not None else DEFAULT_SHAPES_PATH
+
+        # Load real RDF/Turtle, OWL 2, and SHACL graphs from disk
+        self.kg = Graph()
+        self.kg.parse(self.kg_path, format="turtle")
+
+        self.ont_graph = Graph()
+        self.ont_graph.parse(self.ontology_path, format="turtle")
+
+        self.shacl_graph = Graph()
+        self.shacl_graph.parse(self.shapes_path, format="turtle")
+
+        # Populate structured lookup caches EXCLUSIVELY from the loaded RDF graph
+        self.courses: Set[str] = set()
+        self.domains: Set[str] = set()
+        self.studies: Dict[str, str] = {}
+        self.course_codes: Dict[str, str] = {}
+        self.subfield_of: List[Tuple[str, str]] = []
+        self.mandatory_prereqs: List[Tuple[str, str]] = []
+        self.recommended_prereqs: List[Tuple[str, str]] = []
+        self.explicit_exclusions: Set[Tuple[str, str, str]] = set()
+        self.course_studies: Dict[str, List[str]] = {}
+        self.source_docs: Dict[str, str] = {}
+        self.source_valid_until: Dict[str, int] = {}
+        self.entity_labels: Dict[str, str] = {}
+
+        self._index_from_rdf()
+
+    def _index_from_rdf(self) -> None:
+        """Read all entities, relations, provenance, and exclusions from self.kg."""
+        for c in self.kg.subjects(RDF.type, EX.Course):
+            name = _local_name(c)
+            self.courses.add(name)
+            code = self.kg.value(c, EX.courseCode)
+            if code is not None:
+                self.course_codes[name] = str(code)
+            lbl = self.kg.value(c, RDFS.label)
+            if lbl is not None:
+                self.entity_labels[name] = str(lbl)
+
+        for d in self.kg.subjects(RDF.type, EX.Domain):
+            name = _local_name(d)
+            self.domains.add(name)
+            lbl = self.kg.value(d, RDFS.label)
+            if lbl is not None:
+                self.entity_labels[name] = str(lbl)
+
+        for st in self.kg.subjects(RDF.type, EX.Study):
+            name = _local_name(st)
+            title = self.kg.value(st, EX.title)
+            year = self.kg.value(st, EX.publicationYear)
+            if title is not None and year is not None:
+                self.studies[name] = f"{title} ({year})"
+            elif title is not None:
+                self.studies[name] = str(title)
+            else:
+                self.studies[name] = name
+
+        for sub, sup in self.kg.subject_objects(EX.subfieldOf):
+            self.subfield_of.append((_local_name(sub), _local_name(sup)))
+
+        for prereq, tgt in self.kg.subject_objects(EX.mandatoryPrerequisiteFor):
+            self.mandatory_prereqs.append((_local_name(prereq), _local_name(tgt)))
+
+        for prereq, tgt in self.kg.subject_objects(EX.recommendedPrerequisiteFor):
+            self.recommended_prereqs.append((_local_name(prereq), _local_name(tgt)))
+
+        for excl in self.kg.subjects(RDF.type, EX.ExplicitExclusion):
+            es = self.kg.value(excl, EX.excludedSubject)
+            ep = self.kg.value(excl, EX.excludedPredicate)
+            eo = self.kg.value(excl, EX.excludedObject)
+            if es is not None and ep is not None and eo is not None:
+                self.explicit_exclusions.add((_local_name(es), _local_name(ep), _local_name(eo)))
+
+        for rel in (EX.investigatedIn, EX.discussedIn):
+            for concept, st in self.kg.subject_objects(rel):
+                cname = _local_name(concept)
+                sname = _local_name(st)
+                self.course_studies.setdefault(cname, [])
+                if sname not in self.course_studies[cname]:
+                    self.course_studies[cname].append(sname)
+
+        for ent in self.kg.subjects(RDF.type, PROV.Entity):
+            key = f"ex:{_local_name(ent)}"
+            excerpt = self.kg.value(ent, EX.excerpt)
+            lbl = self.kg.value(ent, RDFS.label)
+            if excerpt is not None:
+                self.source_docs[key] = str(excerpt)
+            elif lbl is not None:
+                self.source_docs[key] = str(lbl)
+            valid_until = self.kg.value(ent, EX.validUntil)
+            if valid_until is not None:
+                self.source_valid_until[key] = int(valid_until)
 
     # ------------------------------------------------------------------
-    # Stage A: Minimal Structural Gate (subset of validation/shapes.ttl)
+    # Stage A: Real W3C SHACL Validation via pySHACL + RDFLib
     # ------------------------------------------------------------------
-    def validate_shacl(self, claim: CandidateClaim) -> Tuple[bool, List[str]]:
-        """
-        Check structural typing & provenance constraints modeled after shapes.ttl.
-        Crucially: syntactic/structural conformance != logical validity != factual truth.
-        """
-        violations: List[str] = []
-        valid_entities = self.courses | self.domains | set(self.studies.keys())
+    def validate_base_kg(self) -> Tuple[bool, List[str]]:
+        """Validate the loaded base curriculum.ttl against shapes.ttl and ontology.owl."""
+        conforms, results_graph, _ = pyshacl.validate(
+            self.kg,
+            shacl_graph=self.shacl_graph,
+            ont_graph=self.ont_graph,
+            inference="rdfs",
+            abort_on_first=False,
+        )
+        violations = [str(m) for m in results_graph.objects(None, SH.resultMessage)]
+        return bool(conforms), violations
+
+    def _build_candidate_graph(self, claim: CandidateClaim) -> Graph:
+        """Clone loaded KG and materialize the CandidateClaim as RDF triples."""
+        cand_graph = Graph()
+        for triple in self.kg:
+            cand_graph.add(triple)
+
+        claim_node = EX[f"CandidateClaim_{claim.claim_id.replace(' ', '_')}"]
 
         if claim.predicate in ("mandatoryPrerequisiteFor", "recommendedPrerequisiteFor", "prerequisiteFor"):
-            if claim.subject not in self.courses:
-                violations.append(
-                    f"Structural sh:class violation: '{claim.subject}' is not a typed ex:Course "
-                    "(possible entity extraction typo or wrong entity class)."
-                )
-            if claim.obj not in self.courses:
-                violations.append(
-                    f"Structural sh:class violation: '{claim.obj}' is not a typed ex:Course "
-                    "(possible entity extraction typo or wrong entity class)."
-                )
-            if claim.requirement_level is not None and claim.requirement_level not in ("mandatory", "recommended"):
-                violations.append(
-                    f"Structural sh:in violation: requirementLevel '{claim.requirement_level}' "
-                    "not in {mandatory, recommended}."
-                )
+            cand_graph.add((claim_node, RDF.type, EX.PrerequisiteClaim))
+            cand_graph.add((claim_node, EX.prerequisiteCourse, _resolve_ex_uri(claim.subject)))
+            cand_graph.add((claim_node, EX.targetCourse, _resolve_ex_uri(claim.obj)))
+            level = claim.requirement_level
+            if level is None and claim.predicate == "mandatoryPrerequisiteFor":
+                level = "mandatory"
+            elif level is None and claim.predicate == "recommendedPrerequisiteFor":
+                level = "recommended"
+            if level is not None:
+                cand_graph.add((claim_node, EX.requirementLevel, Literal(level)))
         elif claim.predicate == "subfieldOf":
-            if claim.subject not in (self.courses | self.domains):
-                violations.append(f"Structural sh:class violation: '{claim.subject}' is not an ex:AcademicConcept.")
-            if claim.obj not in (self.courses | self.domains):
-                violations.append(f"Structural sh:class violation: '{claim.obj}' is not an ex:AcademicConcept.")
+            cand_graph.add((claim_node, RDF.type, EX.SubfieldClaim))
+            cand_graph.add((claim_node, EX.claimSubject, _resolve_ex_uri(claim.subject)))
+            cand_graph.add((claim_node, EX.claimObject, _resolve_ex_uri(claim.obj)))
         elif claim.predicate == "courseCode":
-            if claim.subject not in self.courses:
-                violations.append(f"Structural sh:class violation: '{claim.subject}' is not a typed ex:Course.")
+            cand_graph.add((claim_node, RDF.type, EX.CourseCodeClaim))
+            cand_graph.add((claim_node, EX.claimSubject, _resolve_ex_uri(claim.subject)))
+            cand_graph.add((claim_node, EX.claimLiteralObject, Literal(claim.obj)))
         else:
-            if claim.subject not in valid_entities:
-                violations.append(f"Structural entity violation: '{claim.subject}' not found in typed vocabulary.")
+            cand_graph.add((claim_node, RDF.type, EX.GeneralClaim))
+            cand_graph.add((claim_node, EX.claimSubject, _resolve_ex_uri(claim.subject)))
+            cand_graph.add((claim_node, EX.claimPredicate, _resolve_ex_uri(claim.predicate)))
 
-        # Mandatory W3C PROV-O metadata constraints
-        if not claim.source_entity:
-            violations.append("Structural minCount violation: missing prov:wasDerivedFrom source citation.")
-        if not claim.generated_by:
-            violations.append("Structural minCount violation: missing prov:wasGeneratedBy activity record.")
+        if claim.source_entity:
+            cand_graph.add((claim_node, PROV.wasDerivedFrom, _resolve_ex_uri(claim.source_entity)))
+        if claim.generated_by:
+            cand_graph.add((claim_node, PROV.wasGeneratedBy, _resolve_ex_uri(claim.generated_by)))
 
-        return (len(violations) == 0), violations
+        return cand_graph
+
+    def validate_shacl(self, claim: CandidateClaim) -> Tuple[bool, List[str]]:
+        """
+        Execute real pySHACL validation against validation/shapes.ttl and ontology/ontology.owl.
+        Crucially: syntactic/structural conformance != logical validity != factual truth.
+        """
+        cand_graph = self._build_candidate_graph(claim)
+        conforms, results_graph, _ = pyshacl.validate(
+            cand_graph,
+            shacl_graph=self.shacl_graph,
+            ont_graph=self.ont_graph,
+            inference="rdfs",
+            abort_on_first=False,
+        )
+        violations = [str(m) for m in results_graph.objects(None, SH.resultMessage)]
+        return bool(conforms), violations
 
     # ------------------------------------------------------------------
-    # Stage B: Minimal Deductive Transitivity & 1-2 Hop Prerequisite Traversal
+    # Stage B: Bounded Deductive Transitivity & 1-2 Hop Prerequisite Traversal
     # ------------------------------------------------------------------
     def deductive_superfields(self, concept: str) -> List[Tuple[str, List[str]]]:
-        """Compute transitive closure over explicit ex:subfieldOf edges."""
+        """Compute transitive closure over explicit ex:subfieldOf edges loaded from RDF."""
         visited: Dict[str, List[str]] = {}
         queue: List[Tuple[str, List[str]]] = [(concept, [concept])]
         while queue:
@@ -226,7 +334,7 @@ class CurriculumReasoner:
     # Stage C: Integrity, Freshness, Domain Verification & Open-World Gate
     # ------------------------------------------------------------------
     def verify_claim(self, claim: CandidateClaim) -> VerificationResult:
-        # 1. Structural gate (SHACL subset)
+        # 1. Structural gate (real pySHACL against shapes.ttl + ontology.owl)
         shacl_ok, violations = self.validate_shacl(claim)
         if not shacl_ok:
             return VerificationResult(
@@ -277,7 +385,7 @@ class CurriculumReasoner:
                 ),
             )
 
-        # 4. Explicit negative domain constraints (Syntactically valid != Factually true!)
+        # 4. Explicit negative domain constraints loaded from curriculum.ttl
         if (claim.subject, claim.predicate, claim.obj) in self.explicit_exclusions:
             return VerificationResult(
                 verdict="REFUTED",
@@ -287,7 +395,7 @@ class CurriculumReasoner:
                 source_entity="ex:RegistrarCatalog2026",
                 source_excerpt=self.source_docs["ex:RegistrarCatalog2026"],
                 explanation=(
-                    "SHACL passed (both endpoints are valid Courses with provenance), "
+                    "pySHACL passed (both endpoints are valid Courses with provenance), "
                     "but Domain Verification REFUTED the claim against ex:RegistrarCatalog2026 "
                     "(Syntactic Validity != Logical Validity != Factual Truth)."
                 ),

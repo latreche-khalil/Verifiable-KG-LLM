@@ -19,6 +19,10 @@ ex:Course          a owl:Class ; rdfs:subClassOf ex:AcademicConcept .
 ex:Domain          a owl:Class ; rdfs:subClassOf ex:AcademicConcept .
 ex:Study           a owl:Class .
 ex:PrerequisiteClaim a owl:Class .
+ex:SubfieldClaim   a owl:Class .
+ex:CourseCodeClaim a owl:Class .
+ex:ExplicitExclusion a owl:Class .
+ex:GeneralClaim    a owl:Class .
 
 # Disjointness constraint: a Study cannot simultaneously be a Course
 ex:Course owl:disjointWith ex:Study .
@@ -62,6 +66,30 @@ ex:targetCourse a owl:ObjectProperty ;
     rdfs:domain ex:PrerequisiteClaim ;
     rdfs:range  ex:Course .
 
+ex:excludedSubject a owl:ObjectProperty ;
+    rdfs:domain ex:ExplicitExclusion ;
+    rdfs:range  ex:AcademicConcept .
+
+ex:excludedPredicate a owl:ObjectProperty ;
+    rdfs:domain ex:ExplicitExclusion .
+
+ex:excludedObject a owl:ObjectProperty ;
+    rdfs:domain ex:ExplicitExclusion ;
+    rdfs:range  ex:AcademicConcept .
+
+ex:claimSubject a owl:ObjectProperty ;
+    rdfs:domain ex:GeneralClaim .
+
+ex:claimPredicate a owl:ObjectProperty ;
+    rdfs:domain ex:GeneralClaim .
+
+ex:claimObject a owl:ObjectProperty ;
+    rdfs:domain ex:SubfieldClaim .
+
+# --- Class Subsumption for General Claim Types ---
+ex:SubfieldClaim rdfs:subClassOf ex:GeneralClaim .
+ex:CourseCodeClaim rdfs:subClassOf ex:GeneralClaim .
+
 # --- Datatype Properties ---
 # Functional property: each course has at most one official registrar code
 ex:courseCode a owl:DatatypeProperty, owl:FunctionalProperty ;
@@ -78,4 +106,14 @@ ex:publicationYear a owl:DatatypeProperty ;
 
 ex:requirementLevel a owl:DatatypeProperty ;
     rdfs:domain ex:PrerequisiteClaim ;
+    rdfs:range  xsd:string .
+
+ex:claimLiteralObject a owl:DatatypeProperty ;
+    rdfs:domain ex:CourseCodeClaim ;
+    rdfs:range  xsd:string .
+
+ex:validUntil a owl:DatatypeProperty ;
+    rdfs:range  xsd:integer .
+
+ex:excerpt a owl:DatatypeProperty ;
     rdfs:range  xsd:string .

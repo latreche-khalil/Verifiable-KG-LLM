@@ -10,6 +10,7 @@ Or with pytest (if installed):
 """
 from __future__ import annotations
 
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -118,6 +119,53 @@ class TestVerifiableKGLLMPipeline(unittest.TestCase):
         source_text = self.reasoner.source_docs["ex:RegistrarCatalog2026"]
         self.assertTrue(verify_signature(source_text, sig))
         self.assertFalse(verify_signature(source_text + " tampered", sig))
+
+    def test_14_kg_loaded_from_ttl_and_owl_files(self) -> None:
+        self.assertGreater(len(self.reasoner.kg), 0)
+        self.assertGreater(len(self.reasoner.ont_graph), 0)
+        self.assertGreater(len(self.reasoner.shacl_graph), 0)
+        conforms, violations = self.reasoner.validate_base_kg()
+        self.assertTrue(conforms, f"Base KG failed pySHACL validation: {violations}")
+
+    def test_15_sparql_file_executes_against_curriculum_ttl(self) -> None:
+        sparql_path = ROOT / "queries" / "queries.sparql"
+        raw_lines = sparql_path.read_text(encoding="utf-8").splitlines()
+        active_query = "\n".join(line for line in raw_lines if not line.lstrip().startswith("#"))
+        rows = list(self.reasoner.kg.query(active_query))
+        prereqs = {str(r.prereq).rsplit("#", 1)[-1] for r in rows}
+        titles = {str(r.studyTitle) for r in rows if r.studyTitle is not None}
+        self.assertIn("LinearAlgebra", prereqs)
+        self.assertIn("MachineLearning", prereqs)
+        self.assertTrue(any("Feature Engineering" in t for t in titles))
+
+    def test_16_negation_linear_algebra_not_mandatory_refuted(self) -> None:
+        out = answer_question(
+            "Is Linear Algebra NOT a mandatory prerequisite for Deep Learning?",
+            self.reasoner,
+        )
+        self.assertEqual(out["decision"], "VETO_AND_REFUTE")
+        self.assertEqual(out["verdict"], "REFUTED")
+
+    def test_17_negation_python_not_mandatory_biology_supported(self) -> None:
+        out = answer_question(
+            "Is Python NOT a mandatory prerequisite for Biology?",
+            self.reasoner,
+        )
+        self.assertEqual(out["decision"], "ANSWER_WITH_SOURCE")
+        self.assertEqual(out["verdict"], "SUPPORTED")
+
+    def test_18_negation_under_owa_unindexed_entity_abstains(self) -> None:
+        out = answer_question(
+            "Is Calculus NOT a mandatory prerequisite for Deep Learning?",
+            self.reasoner,
+        )
+        self.assertEqual(out["decision"], "ABSTAIN_WITH_EXPLANATION")
+        self.assertEqual(out["verdict"], "UNKNOWN")
+
+    def test_19_out_of_domain_capital_of_france(self) -> None:
+        out = answer_question("What is the capital of France?", self.reasoner)
+        self.assertEqual(out["decision"], "ABSTAIN_OUT_OF_DOMAIN")
+        self.assertNotIn("QuantumComputing", json.dumps(out))
 
 
 if __name__ == "__main__":

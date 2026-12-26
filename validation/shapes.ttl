@@ -58,3 +58,59 @@ ex:PrerequisiteClaimShape a sh:NodeShape ;
         sh:minCount 1 ;
         sh:message "Rejected by SHACL: missing mandatory prov:wasGeneratedBy activity." ;
     ] .
+
+ex:SubfieldClaimShape a sh:NodeShape ;
+    sh:targetClass ex:SubfieldClaim ;
+    sh:property [
+        sh:path ex:claimSubject ;
+        sh:class ex:AcademicConcept ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "SubfieldClaim subject must be a valid ex:AcademicConcept." ;
+    ] ;
+    sh:property [
+        sh:path ex:claimObject ;
+        sh:class ex:AcademicConcept ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "SubfieldClaim object must be a valid ex:AcademicConcept." ;
+    ] ;
+    sh:property [
+        sh:path prov:wasDerivedFrom ;
+        sh:minCount 1 ;
+        sh:message "Rejected by SHACL: missing mandatory prov:wasDerivedFrom source." ;
+    ] ;
+    sh:property [
+        sh:path prov:wasGeneratedBy ;
+        sh:class prov:Activity ;
+        sh:minCount 1 ;
+        sh:message "Rejected by SHACL: missing mandatory prov:wasGeneratedBy activity." ;
+    ] .
+
+ex:CourseCodeClaimShape a sh:NodeShape ;
+    sh:targetClass ex:CourseCodeClaim ;
+    sh:property [
+        sh:path ex:claimSubject ;
+        sh:class ex:Course ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "CourseCodeClaim subject must be a valid ex:Course." ;
+    ] ;
+    sh:property [
+        sh:path ex:claimLiteralObject ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "CourseCodeClaim object must be an xsd:string literal." ;
+    ] ;
+    sh:property [
+        sh:path prov:wasDerivedFrom ;
+        sh:minCount 1 ;
+        sh:message "Rejected by SHACL: missing mandatory prov:wasDerivedFrom source." ;
+    ] ;
+    sh:property [
+        sh:path prov:wasGeneratedBy ;
+        sh:class prov:Activity ;
+        sh:minCount 1 ;
+        sh:message "Rejected by SHACL: missing mandatory prov:wasGeneratedBy activity." ;
+    ] .

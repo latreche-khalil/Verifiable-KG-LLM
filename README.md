@@ -19,24 +19,26 @@
          User Question
                |
                v
-         LLM / Parser
-       (Claim Extraction)
+       Claim Extraction
+  (RuleBasedClaimExtractor by default;
+   optional --llm-endpoint for live LLM)
                |
                v
         Knowledge Graph
-       (curriculum.ttl +
-         ontology.owl)
+   (RDFLib parses curriculum.ttl
+         + ontology.owl)
                |
                v
-     Structural SHACL Gate
-      (Schema & PROV-O only)
+      Real W3C SHACL Gate
+   (pySHACL over shapes.ttl,
+        RDFS inference)
                |
                v
     Integrity & Freshness Gate
    (Signature + Temporal ValidUntil)
                |
                v
-     Minimal Symbolic Reasoning
+     Bounded Symbolic Reasoning
    (Transitive subfieldOf, Functional
      Code, Mandatory vs. Recommended)
                |
@@ -46,12 +48,13 @@
                |
                v
       Evidence Verification
+ (Negation & Out-of-Domain Handling)
                |
         +------+------+
         |             |
-      Valid      Unknown / Stale / Refuted
-        |             |
-     Answer      Abstention / Veto
+      Valid      Unknown / Out-of-Domain /
+        |          Stale / Refuted
+     Answer      Abstention or Veto
     + Source     + Explanation
 ```
 
@@ -81,8 +84,9 @@ Verifiable-KG-LLM/
 │   └── provenance.py           # W3C PROV-O JSON-LD Evidence Certificates + SHA-256 / HMAC helpers
 ├── evaluation/
 │   ├── benchmarks.py           # 12 curated unit scenarios spanning 6 failure & epistemic modes
-│   └── test_verifiable_kg_llm.py # Standard unittest / pytest test suite (13 tests)
-├── pipeline.py                 # Runnable CLI & end-to-end Q&A verification pipeline
+│   └── test_verifiable_kg_llm.py # Standard unittest / pytest test suite (19 tests)
+├── pipeline.py                 # Runnable CLI (RuleBasedClaimExtractor + optional --llm-endpoint)
+├── requirements.txt            # rdflib>=7.0.0 and pyshacl>=0.26.0
 ├── .gitignore                  # Excludes Python bytecode caches & editor artifacts
 ├── CITATION.cff                # Machine-readable software citation metadata (CFF 1.2.0)
 ├── LICENSE                     # MIT License
@@ -91,47 +95,58 @@ Verifiable-KG-LLM/
 
 ## Requirements & Quickstart (Reproducibility)
 
-- **Environment:** Python **3.8+** (tested on Python 3.12; Windows/Linux/macOS).
-- **Dependencies:** **None**: uses only the Python Standard Library (`argparse`, `dataclasses`, `hashlib`, `hmac`, `json`, `unittest`).
+- **Environment:** Python **3.10+** (tested on Python 3.12; Windows/Linux/macOS).
+- **Dependencies:** **`rdflib>=7.0.0`** and **`pyshacl>=0.26.0`** (`pip install -r requirements.txt`).
 
-### 1. Clone & Run the End-to-End 6-Question Pipeline Demo
+### 1. Install Dependencies & Run the End-to-End Pipeline Demo
 
 ```bash
 git clone https://github.com/latreche-khalil/Verifiable-KG-LLM.git
 cd Verifiable-KG-LLM
+pip install -r requirements.txt
 python pipeline.py
 ```
 
-### 2. Query a Single Question & Emit a W3C PROV-O JSON-LD Certificate
+### 2. Query a Single Question (SHACL vs. Factual Truth, Negation, Out-of-Domain, or Live LLM)
 
 ```bash
+# SHACL passes via pySHACL, Domain Verification refutes factually
 python pipeline.py "Is Python a mandatory prerequisite for Biology?" --json
+
+# Explicit negation handling
+python pipeline.py "Is Linear Algebra NOT a mandatory prerequisite for Deep Learning?" --json
+
+# Honest out-of-domain abstention (no fabricated placeholder entity)
+python pipeline.py "What is the capital of France?" --json
+
+# Optional: plug in a live local or OpenAI-compatible LLM claim extractor (e.g., Ollama)
+python pipeline.py "Is Python mandatory for Deep Learning?" --llm-endpoint http://localhost:11434/v1 --llm-model llama3.1
 ```
 
-**Sample Verified Output (SHACL passes syntactically, Domain Verification refutes factually):**
+**Sample Verified Output (pySHACL passes syntactically, Domain Verification refutes factually):**
 
 ```json
 {
   "question": "Is Python a mandatory prerequisite for Biology?",
+  "extractor": "rule-based (deterministic)",
   "decision": "VETO_AND_REFUTE",
   "verdict": "REFUTED",
-  "shacl_conforms": true,
-  "explanation": "SHACL passed (both endpoints are valid Courses with provenance), but Domain Verification REFUTED the claim against ex:RegistrarCatalog2026 (Syntactic Validity != Logical Validity != Factual Truth).",
+  "answer": "pySHACL passed (both endpoints are valid Courses with provenance), but Domain Verification REFUTED the claim against ex:RegistrarCatalog2026 (Syntactic Validity != Logical Validity != Factual Truth).",
   "certificate": {
     "@context": {
       "prov": "http://www.w3.org/ns/prov#",
       "ex": "https://univ-skikda.dz/curriculum#"
     },
-    "@id": "ex:cert/Q_PY_BIO",
+    "@id": "ex:cert/Q_Python_Biology_MANDATORY",
     "@type": ["prov:Entity", "ex:EvidenceCertificate"],
     "ex:verdict": "REFUTED",
     "ex:shaclConforms": true,
     "prov:wasDerivedFrom": {
       "@id": "ex:RegistrarCatalog2026",
-      "ex:sha256": "e5dd64348f5cce32bbd9b80a70bb90d1ad827061c57d85c5f5ce9be9d1ea8fd0",
-      "ex:hmacSignature": "37a5537b067f2ff184c5799a91f29ce0fed955421f5863ad6ef009af544fcd21"
+      "ex:sha256": "<64-hex-sha256>",
+      "ex:hmacSignature": "<64-hex-hmac>"
     },
-    "prov:wasGeneratedBy": "ex:VerifiableKGLLMPipeline_v1",
+    "prov:wasGeneratedBy": "ex:RuleBasedExtractor_v1",
     "prov:wasAttributedTo": "ex:SymbolicVerificationGate"
   }
 }
@@ -143,7 +158,7 @@ python pipeline.py "Is Python a mandatory prerequisite for Biology?" --json
 # Detailed 12-scenario evaluation report
 python evaluation/benchmarks.py
 
-# Standard Python unittest suite (13 tests: 12 scenarios + PROV-O/SHA-256 integrity)
+# Standard Python unittest suite (19 tests: 12 scenarios + RDFLib/pySHACL + SPARQL + negation + OOD + PROV-O/SHA-256)
 python -m unittest discover -s evaluation -v
 
 # Or with pytest (if installed)
@@ -154,19 +169,17 @@ pytest -v
 
 To maintain strict scientific and engineering accuracy, please note the explicit boundaries of this Version 1.0 reference prototype:
 
-1. **Minimal Reference Implementation (Not a Full Standards Engine):** `reasoning/reasoner.py` is implemented in pure Python Standard Library to stay self-contained and easy to inspect. It executes a **bounded subset** of the ontology and shape specifications:
-   - Structural typing (`ex:Course`, `ex:AcademicConcept`), `requirementLevel` enumeration, and mandatory `prov:wasDerivedFrom` / `prov:wasGeneratedBy` presence;
-   - Demo HMAC-SHA256 signature verification and temporal `validUntil` staleness checks;
-   - Transitive closure over `ex:subfieldOf`, functional `ex:courseCode` contradiction checks, explicit 1–2 hop `mandatoryPrerequisiteFor` vs. `recommendedPrerequisiteFor` traversal, explicit domain exclusions, and Open-World calibrated abstention.
-   - **It is NOT a full W3C-conformant OWL 2 DL reasoner or SHACL processor** and has not been run against official W3C conformance suites.
-2. **Evaluation Scope (`12/12` Curated Unit Scenarios):** Passing all 12 curated unit scenarios in `evaluation/benchmarks.py` (covering contradictory facts, missing provenance, invalid signatures, unknown facts, incorrect entity extraction, stale KG provenance, and the SHACL-valid-but-factually-false case `(Python, mandatoryPrerequisiteFor, Biology)`) confirms correct behavior on those modeled cases only, not universal soundness across arbitrary real-world queries.
-3. **Recommended Next Steps for Production / Research Extensions:**
-   - Parse and validate `knowledge_graph/curriculum.ttl`, `ontology/ontology.owl`, and `validation/shapes.ttl` directly with **`RDFLib`**, **`pySHACL`**, and a full **OWL 2 DL reasoner** (e.g., HermiT, Pellet, or Konclude);
+1. **Real RDFLib + pySHACL Backend (Bounded OWL Subset):** `reasoning/reasoner.py` loads all domain facts, provenance records, temporal validity windows (`ex:validUntil`), and explicit exclusions directly from `knowledge_graph/curriculum.ttl`, `ontology/ontology.owl`, and `validation/shapes.ttl` via **`RDFLib`**, and runs real W3C SHACL validation via **`pySHACL`** (`inference="rdfs"`). Transitive `ex:subfieldOf`, functional `ex:courseCode`, and 1–2 hop mandatory/recommended prerequisite checks run explicitly in Python over the loaded RDF graph.
+   - **It is NOT a full OWL 2 DL tableau reasoner** (such as HermiT, Pellet, or Konclude).
+2. **Honest Default Claim Extractor:** By default, `pipeline.py` uses a deterministic `RuleBasedClaimExtractor` (NOT an LLM) with negation detection and out-of-domain abstention so that tests run offline without API keys or GPU hardware. Pass `--llm-endpoint` to connect any OpenAI-compatible `/chat/completions` endpoint (e.g., Ollama, vLLM, or OpenAI) into the exact same `RDFLib` + `pySHACL` verification gate.
+3. **Evaluation Scope (`19/19` Automated Tests; `12/12` Curated Benchmark Scenarios):** Passing these unit tests confirms expected behavior on the modeled cases only (including `curriculum.ttl` + `ontology.owl` + `shapes.ttl` loading, live `queries/queries.sparql` execution, negation, out-of-domain abstention, and the SHACL-valid-but-factually-false case `(Python, mandatoryPrerequisiteFor, Biology)`), not universal soundness across arbitrary real-world queries.
+4. **Recommended Next Steps for Production / Research Extensions:**
+   - Couple with a full **OWL 2 DL reasoner** (e.g., HermiT, Pellet, or Konclude) for complete axiom entailment and inconsistency checking;
    - Replace the demo HMAC key with asymmetric signatures (e.g., Ed25519 / W3C Verifiable Credentials);
-   - Connect `extract_claim_from_question()` to live LLM structured outputs and run adversarial extraction & scale stress tests.
+   - Evaluate live LLM extractors on larger adversarial benchmarks.
 
 ## Licensing & How to Cite
 
-- **Code License:** [MIT License](LICENSE) (`© 2026 Khalil Latreche`). This repository uses only Python Standard Library modules.
+- **Code License:** [MIT License](LICENSE) (`© 2026 Khalil Latreche`). Requires `rdflib>=7.0.0` and `pyshacl>=0.26.0` (MIT / Apache-2.0 compatible).
 - **Companion Monograph License:** Creative Commons Attribution 4.0 International (**CC BY 4.0**).
 - **Citation:** See [`CITATION.cff`](CITATION.cff) for GitHub/Zenodo machine-readable citation metadata (Version `1.0.0`, ORCID `0009-0001-1830-9482`).

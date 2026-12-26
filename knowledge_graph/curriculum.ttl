@@ -78,13 +78,48 @@ ex:Claim_Py_DL a ex:PrerequisiteClaim ;
     prov:wasDerivedFrom   ex:Syllabus2026 ;
     prov:wasGeneratedBy   ex:RegistrarApprovalActivity .
 
+# --- Explicit Negative Domain Exclusions (Domain Verification Layer) ---
+ex:Exclusion_Py_Bio a ex:ExplicitExclusion ;
+    ex:excludedSubject   ex:Python ;
+    ex:excludedPredicate ex:mandatoryPrerequisiteFor ;
+    ex:excludedObject    ex:Biology ;
+    prov:wasDerivedFrom  ex:RegistrarCatalog2026 .
+
 # --- W3C PROV-O Provenance Entities, Activities, Agents ---
 ex:Syllabus2026 a prov:Entity ;
     rdfs:label "Official CS Curriculum Syllabus 2026 (Section 4.2, p. 11)" ;
+    ex:validUntil 2027 ;
+    ex:excerpt "Official CS Curriculum Syllabus 2026 (Section 4.2, p. 11): DeepLearning (CS401) requires LinearAlgebra (MATH102) and MachineLearning (CS301) as mandatory prerequisites; Python (CS101) is recommended tooling." ;
     prov:wasAttributedTo ex:CS_Department_Registrar ;
     prov:generatedAtTime "2026-09-01T08:00:00Z"^^xsd:dateTime .
 
+ex:RegistrarCatalog2026 a prov:Entity ;
+    rdfs:label "University Course Registry 2026" ;
+    ex:validUntil 2027 ;
+    ex:excerpt "University Course Registry 2026: CS101=Python, MATH102=LinearAlgebra, CS301=MachineLearning, CS401=DeepLearning, BIO101=Biology (no CS mandatory prereqs)." ;
+    prov:wasAttributedTo ex:CS_Department_Registrar ;
+    prov:generatedAtTime "2026-09-01T08:00:00Z"^^xsd:dateTime .
+
+ex:Syllabus2019 a prov:Entity ;
+    rdfs:label "Archived Legacy Syllabus 2019 (Superseded)" ;
+    ex:validUntil 2022 ;
+    ex:excerpt "Archived Legacy Syllabus 2019 (Superseded): MachineLearning prerequisites prior to 2023 revision." ;
+    prov:wasAttributedTo ex:CS_Department_Registrar ;
+    prov:generatedAtTime "2019-09-01T08:00:00Z"^^xsd:dateTime .
+
 ex:RegistrarApprovalActivity a prov:Activity ;
+    prov:wasAssociatedWith ex:CS_Department_Registrar .
+
+ex:Pipe a prov:Activity ;
+    rdfs:label "Verification Suite Submission Activity" ;
+    prov:wasAssociatedWith ex:CS_Department_Registrar .
+
+ex:RuleBasedExtractor_v1 a prov:Activity ;
+    rdfs:label "Deterministic Rule-Based Claim Extractor" ;
+    prov:wasAssociatedWith ex:CS_Department_Registrar .
+
+ex:LLMClaimExtractor_v1 a prov:Activity ;
+    rdfs:label "Optional LLM Claim Extractor" ;
     prov:wasAssociatedWith ex:CS_Department_Registrar .
 
 ex:CS_Department_Registrar a prov:Agent ;

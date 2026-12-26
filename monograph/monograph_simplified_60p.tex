@@ -554,7 +554,7 @@
 \begin{minipage}{0.84\textwidth}
 \centering
 \small\itshape\color{oxslate}
-An independent technical monograph and structured literature survey unifying Neuro-Symbolic AI, Knowledge Graphs, and Web 1.0--4.0 standards through compact definitions, step-by-step worked examples, a live-verified APA~7 bibliography, and a minimal reference implementation of a verifiable KG--LLM pipeline.
+An independent technical monograph and structured literature survey unifying Neuro-Symbolic AI, Knowledge Graphs, and Web 1.0--4.0 standards through compact definitions, step-by-step worked examples, a checked APA~7 bibliography, and a minimal reference implementation of a verifiable KG--LLM pipeline.
 \end{minipage}
 
 \vfill
@@ -567,8 +567,8 @@ An independent technical monograph and structured literature survey unifying Neu
 \textbf{\color{oxburgundy}Version \& Date}       & Version 1.0 \;\textcolor{oxburgundy}{$\cdot$}\; {\today} \\
 \textbf{\color{oxburgundy}Classification}        & Independent Technical Monograph / Literature Survey \\
 \textbf{\color{oxburgundy}Review Status}         & Preprint / Independent Synthesis (Not a Peer-Reviewed Publication) \\
-\textbf{\color{oxburgundy}Companion Code}        & \href{https://github.com/latreche-khalil/Verifiable-KG-LLM}{\texttt{github.com/latreche-khalil/Verifiable-KG-LLM}} (Python 3, MIT License) \\
-\textbf{\color{oxburgundy}Citation Style}        & Hybrid APA 7th Edition + Clickable References (99 live-verified entries) \\
+\textbf{\color{oxburgundy}Companion Code}        & \href{https://github.com/latreche-khalil/Verifiable-KG-LLM}{\texttt{github.com/latreche-khalil/Verifiable-KG-LLM}} (Python 3, RDFLib/pySHACL, MIT License) \\
+\textbf{\color{oxburgundy}Citation Style}        & Hybrid APA 7th Edition + Clickable References (99 checked entries) \\
 \textbf{\color{oxburgundy}Manuscript License}    & \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)} \\
 \end{tabularx}}\\[0.7em]
 {\color{rulelight}\rule{\textwidth}{0.5pt}}
@@ -592,20 +592,20 @@ An independent technical monograph and structured literature survey unifying Neu
 \textbf{Classification:} Independent Technical Monograph / Literature Survey (v1.0; non-peer-reviewed) \;|\; \textbf{Author:} Khalil Latreche (\href{https://orcid.org/0009-0001-1830-9482}{ORCID: 0009-0001-1830-9482}), University of 20 August 1955 -- Skikda, Algeria \;|\; \textbf{Date:} \today.\\
 \textbf{Licensing:} Text/figures under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}; companion code (\companionrepo, \texttt{CITATION.cff}) under \textbf{MIT}.\\
 \textbf{Research Scope:} Representation, reasoning, and verification across Knowledge Graphs, W3C standards (RDF, OWL, SPARQL, SHACL, PROV-O), ISO GQL, KG--LLM systems, and AI governance.\\
-\textbf{AI Assistance Disclosure:} AI tools assisted with drafting, editing, LaTeX typesetting, and three text-free conceptual editorial illustrations (Chapters~2, 3, and~7); all technical diagrams are deterministic TikZ vectors, and all claims, code, and references were independently verified by the author.
+\textbf{AI Assistance Disclosure:} AI tools assisted with drafting, editing, LaTeX typesetting, and three text-free conceptual editorial illustrations (Chapters~2, 3, and~7); all technical diagrams are deterministic TikZ vectors, and the author independently reviewed and edited the manuscript, bibliography, and companion code, while welcoming external expert scrutiny to identify any remaining errors.
 \end{defbox}
 
 \begin{defbox}
 \textbf{Literature Selection Methodology (Structured Survey Protocol)}\\
 \textbf{Databases:} IEEE Xplore, ACM DL, ACL Anthology, NeurIPS/ICLR/ICML/AAAI, \emph{Nature}, \emph{The Lancet}, ScienceDirect, W3C, ISO/IEC, EUR-Lex, and EDPB (1968--2026).\\
 \textbf{Keywords:} \emph{Neuro-Symbolic AI}, \emph{Knowledge Graph}, \emph{GraphRAG}, \emph{KG--LLM}, \emph{Semantic Web}, \emph{SHACL}, \emph{PROV-O}, \emph{ISO GQL}, \emph{Web 4.0}, \emph{EU AI Act}, and \emph{GDPR blockchain}.\\
-\textbf{Criteria:} 99 verified peer-reviewed papers, landmark books, standards, and legal texts with live-checked DOIs/URLs (excluding blogs and unverified preprints); curated as an educational technical survey rather than an exhaustive PRISMA review.
+\textbf{Criteria:} 99 peer-reviewed papers, landmark books, standards, and legal texts with checked DOIs/URLs (excluding blogs and unverified preprints); curated as an educational technical survey rather than an exhaustive PRISMA review.
 \end{defbox}
 
 \noindent
 Modern Large Language Models (LLMs) write with remarkable fluency, yet they often fabricate citations, clinical facts, or technical constraints because next-token prediction optimizes plausibility rather than verifiable truth. Conversely, classical symbolic systems and Knowledge Graphs (KGs) enforce explicit logic and traceable provenance, but struggle with noisy text, sensor streams, and manual maintenance. \textbf{Neuro-Symbolic AI} unites both worlds: neural models perceive, interpret, and propose candidates, while symbolic graphs and formal constraints verify, explain, and govern every decision.
 
-This streamlined monograph presents an accessible, example-driven tour of Neuro-Symbolic AI and Knowledge Graphs across the full evolution of the World Wide Web, from static hypertext documents (\textbf{Web 1.0}) and centralized social platforms (\textbf{Web 2.0}) to the W3C Semantic Web and Decentralized Knowledge Graphs (\textbf{Web 3.0}) and autonomous cyber-physical agents (\textbf{Web 4.0}). Rather than burying readers in dense proofs or long formal definitions, every chapter relies on \textbf{short, crisp definitions}, \textbf{minimal intuitive notation}, and \textbf{concrete worked examples}, anchored by a unified curriculum graph ($\mathcal{G}_{\text{curriculum}}$) and real-world deployments in healthcare, autonomous driving, legal reasoning, recruitment, science, and finance. Every technical claim is backed by a fully verified bibliography of peer-reviewed papers, international standards (W3C RDF, OWL, SHACL, PROV-O, SPARQL, ISO GQL), and regulatory frameworks (EU AI Act, GDPR).
+This streamlined monograph presents an accessible, example-driven tour of Neuro-Symbolic AI and Knowledge Graphs across the full evolution of the World Wide Web, from static hypertext documents (\textbf{Web 1.0}) and centralized social platforms (\textbf{Web 2.0}) to the W3C Semantic Web and Decentralized Knowledge Graphs (\textbf{Web 3.0}) and autonomous cyber-physical agents (\textbf{Web 4.0}). Rather than burying readers in dense proofs or long formal definitions, every chapter relies on \textbf{short, crisp definitions}, \textbf{minimal intuitive notation}, and \textbf{concrete worked examples}, anchored by a unified curriculum graph ($\mathcal{G}_{\text{curriculum}}$) and real-world deployments in healthcare, autonomous driving, legal reasoning, recruitment, science, and finance. Every technical claim is grounded in a curated bibliography of peer-reviewed papers, international standards (W3C RDF, OWL, SHACL, PROV-O, SPARQL, ISO GQL), and regulatory frameworks (EU AI Act, GDPR).
 
 \begin{calloutbox}[oxslate]
 \textbf{How This Streamlined Edition Is Organized}
@@ -620,7 +620,7 @@ This streamlined monograph presents an accessible, example-driven tour of Neuro-
     \item \textbf{Chapter 8 (Future Horizon \& Conclusion):} Meta-cognitive agents, grand challenges, architectural selection guide, and review Q\&A companion.
 \end{itemize}
 \vspace{3pt}
-\textbf{Companion Code Artifact:} A \emph{Minimal Reference Implementation of a Verifiable KG--LLM Pipeline} (RDF/Turtle, OWL~2, W3C SHACL shapes, SPARQL/openCypher/ISO GQL queries, and a zero-dependency Python~3 prototype over $\mathcal{G}_{\text{curriculum}}$) is bundled in \companionrepo\ (GitHub-ready reference repository).
+\textbf{Companion Code Artifact:} A \emph{Minimal Reference Implementation of a Verifiable KG--LLM Pipeline} (RDF/Turtle, OWL~2, W3C SHACL shapes, SPARQL/openCypher/ISO GQL queries, and a Python~3 prototype powered by \texttt{RDFLib} and \texttt{pySHACL} over $\mathcal{G}_{\text{curriculum}}$, with a deterministic rule-based extractor and optional LLM endpoint) is bundled in \companionrepo\ (GitHub reference repository).
 \end{calloutbox}
 
 \vspace{4pt}\noindent
@@ -1431,17 +1431,17 @@ Recent surveys by Pan et al. (2024)~\citenum{pan2024unifying}, Rani et al. (2026
 \begin{enumerate}[leftmargin=*, nosep]
     \item \textbf{Loose Coupling (External Tools \& Retrieval):} The LLM and the Knowledge Graph remain separate modules. The LLM queries the KG or reads retrieved paths in its prompt (e.g., \textsc{KG-GPT}, \textsc{HippoRAG}, \textsc{Think-on-Graph 2.0}, external SHACL checks)~\cite{kim2023kggpt, gutierrez2024hipporag, ma2025thinkongraph}. \emph{Advantage:} Easy to update facts without retraining the LLM.
     \item \textbf{Tight Coupling (Shared Representations / Adapters):} Graph embeddings or GNN outputs are projected directly into the LLM's internal prompt space (e.g., \textsc{KoPA}, \citeinline{zhang2024kopa}; \textsc{G-Retriever}, \citeinline{he2024gretriever}) or trained jointly so the LLM learns to follow graph paths (\textsc{RoG}; \citeinline{luo2024reasoning}).
-    \item \textbf{Intrinsic / Bidirectional Co-Engineering ($\text{LLM} \leftrightarrow \text{KG}$):} LLMs help build, align, and populate modular ontologies, while those ontologies constrain and verify LLM reasoning in a continuous loop~\cite{shimizu2025accelerating, amini2025complex}. For instance, giving an LLM a focused \emph{ontology module} rather than an entire monolithic ontology boosted correct ontology alignment rules from 5/109 to 104/109 on the GeoLink benchmark~\cite{amini2025complex}.
+    \item \textbf{Intrinsic / Bidirectional Co-Engineering ($\text{LLM} \leftrightarrow \text{KG}$):} LLMs help build, align, and populate modular ontologies, while those ontologies constrain and verify LLM reasoning in a continuous loop~\cite{shimizu2025accelerating, amini2025complex}. For instance, on the GeoLink complex alignment benchmark (109 target rules), supplying ontology module descriptions alongside the uploaded ontology enabled GPT-4 to identify relevant alignment components in 104 of 109 cases ($>95\%$), compared with roughly 4.5\% (5/109) without module context~\cite{amini2025complex}.
 \end{enumerate}
 
 \begin{examplebox}
-\textbf{Worked Example: Why Modular Ontology Prompting Beats Monolithic Prompts~\cite{shimizu2025accelerating, amini2025complex}}\\[3pt]
-Suppose you ask an LLM to map terms between two large oceanography/geoscience ontologies (the \emph{GeoLink} benchmark):
+\textbf{Worked Example: Why Ontology Module Context Helps Complex Alignment~\cite{shimizu2025accelerating, amini2025complex}}\\[3pt]
+In Amini et al.'s (2025)~\citenum{amini2025complex} study on mapping two oceanography/geoscience ontologies (the \emph{GeoLink} benchmark, 109 complex alignment rules), the authors uploaded the ontology and tested GPT-4 with and without structured module descriptions:
 \begin{itemize}[leftmargin=*, nosep]
-    \item \textbf{Monolithic Prompt (Whole Ontology):} Dumping hundreds of classes and axioms into one giant prompt overwhelms the LLM's attention, identifying correct alignment patterns for only \textbf{5 out of 109} target rules~\cite{amini2025complex}.
-    \item \textbf{Modular Prompt (Focused Sub-Ontology):} First slicing out a small, topic-coherent module (only the ~10--20 relevant classes and properties) boosted correct rule-body identification from 5/109 to \textbf{104 out of 109}~\cite{amini2025complex, shimizu2025accelerating}.
+    \item \textbf{Without Module Descriptions:} Relying solely on basic entity matching against the uploaded ontology identified relevant alignment components in only roughly \textbf{4.5\%} of cases (about 5 of 109)~\cite{amini2025complex}.
+    \item \textbf{With Ontology Module Descriptions:} Supplying structured module descriptions alongside the uploaded ontology enabled GPT-4 to identify relevant ontology components in \textbf{104 of 109 cases ($>95\%$)}~\cite{amini2025complex, shimizu2025accelerating}. Crucially, the authors evaluated \emph{component identification}, not end-to-end automated generation of complete final alignment rules.
 \end{itemize}
-\emph{Practical Rule:} Never dump an entire enterprise schema into an LLM; pass focused ontology modules and validate every output triple before commit.
+\emph{Practical Rule:} Provide clear modular ontology context when prompting LLMs for alignment tasks, and always validate generated candidate rules before committing them to a Knowledge Graph.
 \end{examplebox}
 
 \begin{figure}[htbp]
@@ -1522,7 +1522,7 @@ Think of a map where every concept has coordinates. Four classic KGE models repr
 \begin{examplebox}
 \textbf{Visual Example: TransE on $\mathcal{G}_{\text{curriculum}}$ and Why Simple Arrows Break}\\[3pt]
 Suppose \textsf{TransE} places $\text{LinearAlgebra}$ at coordinates $(1, 0.5)$ and represents the relation arrow $\texttt{mandatory\_prereq}$ as $(+2, +1)$. Adding them lands at $(3, 1.5)$, right where $\text{DeepLearning}$ sits!\\
-\textbf{The Catch (Many-to-One Collapse):} Now add the second mandatory prerequisite triple, $\text{MachineLearning} \xrightarrow{\texttt{mandatory\_prereq}} \text{DeepLearning}$. Since both $\text{LinearAlgebra} + \text{arrow}$ and $\text{MachineLearning} + \text{arrow}$ must land on $\text{DeepLearning}$, \textsf{TransE} is forced to push $\text{LinearAlgebra}$ and $\text{MachineLearning}$ onto nearly the same point. Models like \textsf{ComplEx}~\cite{trouillon2016complex}, \textsf{RotatE}~\cite{sun2019rotate}, and tensor/projection extensions (such as \textsc{RESCAL}; \citeinline{nickel2011three}) overcome this geometric bottleneck.
+\textbf{The Catch (Many-to-One Collapse):} Now add the second mandatory prerequisite triple, $\text{MachineLearning} \xrightarrow{\texttt{mandatory\_prereq}} \text{DeepLearning}$. Since both $\text{LinearAlgebra} + \text{arrow}$ and $\text{MachineLearning} + \text{arrow}$ must land on $\text{DeepLearning}$, \textsf{TransE} is forced to push $\text{LinearAlgebra}$ and $\text{MachineLearning}$ onto nearly the same point. Because unit complex rotation in \textsf{RotatE} ($\mathbf{t} = \mathbf{h} \circ \mathbf{r}$, $|r_i| = 1$) is also invertible, exact many-to-one links still push heads together as in \textsf{TransE}; overcoming exact many-to-one collapse requires bilinear or tensor formulations (such as \textsf{ComplEx}~\cite{trouillon2016complex} and \textsc{RESCAL}~\cite{nickel2011three}) or relation-specific hyperplane projections, whereas \textsf{RotatE}~\cite{sun2019rotate} excels at jointly capturing symmetry, antisymmetry, inversion, and composition.
 \end{examplebox}
 
 \begin{analogybox}
@@ -2047,27 +2047,27 @@ In Web 3.0 \textbf{Decentralized Knowledge Graphs (DKGs)}, W3C PROV-O metadata~\
 
 \section{Minimal Reference Implementation: \texttt{Verifiable-KG-LLM}}
 \label{sec:verifiable_kg_llm_arch}
-To bridge architectural theory and runnable engineering practice, Figure~\ref{fig:end2end_verifiable_system} illustrates the \textbf{Minimal Reference Implementation of a Verifiable KG--LLM Pipeline} provided in our companion repository (\companionrepo). Every user question flows sequentially through structured claim extraction, Knowledge Graph lookup, structural SHACL gating, cryptographic signature and temporal freshness checks, minimal symbolic reasoning, W3C PROV-O provenance packaging, and tri-state Open-World evidence verification.
+To bridge architectural theory and runnable engineering practice, Figure~\ref{fig:end2end_verifiable_system} illustrates the \textbf{Minimal Reference Implementation of a Verifiable KG--LLM Pipeline} provided in our companion repository (\companionrepo). Every user question flows sequentially through claim extraction (a deterministic rule-based parser by default, or an optional LLM endpoint), \texttt{RDFLib} Knowledge Graph loading, real \texttt{pySHACL} structural gating, cryptographic signature and temporal freshness checks, bounded symbolic reasoning, W3C PROV-O provenance packaging, and tri-state Open-World evidence verification (with negation and out-of-domain abstention).
 
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[
     scale=0.80, transform shape,
-    snode/.style={rectangle, draw=oxslate!50, fill=white, rounded corners=2pt, line width=0.65pt, align=center, font=\sffamily\scriptsize, text=inkcharcoal, inner sep=4.5pt, minimum width=5.1cm},
-    gnode/.style={rectangle, draw=oxburgundy!80, fill=white, rounded corners=2pt, line width=0.8pt, align=center, font=\sffamily\scriptsize, text=inkcharcoal, inner sep=4.5pt, minimum width=5.1cm},
-    vnode/.style={rectangle, draw=oxsage!80, fill=white, rounded corners=2pt, line width=0.8pt, align=center, font=\sffamily\scriptsize, text=inkcharcoal, inner sep=4.5pt, minimum width=3.6cm},
-    unode/.style={rectangle, draw=oxamber!80, fill=white, rounded corners=2pt, line width=0.8pt, align=center, font=\sffamily\scriptsize, text=inkcharcoal, inner sep=4.5pt, minimum width=3.6cm}
+    snode/.style={rectangle, draw=oxslate!50, fill=white, rounded corners=2pt, line width=0.65pt, align=center, font=\sffamily\scriptsize, text=inkcharcoal, inner sep=4.5pt, minimum width=5.6cm},
+    gnode/.style={rectangle, draw=oxburgundy!80, fill=white, rounded corners=2pt, line width=0.8pt, align=center, font=\sffamily\scriptsize, text=inkcharcoal, inner sep=4.5pt, minimum width=5.6cm},
+    vnode/.style={rectangle, draw=oxsage!80, fill=white, rounded corners=2pt, line width=0.8pt, align=center, font=\sffamily\scriptsize, text=inkcharcoal, inner sep=4.5pt, minimum width=3.8cm},
+    unode/.style={rectangle, draw=oxamber!80, fill=white, rounded corners=2pt, line width=0.8pt, align=center, font=\sffamily\scriptsize, text=inkcharcoal, inner sep=4.5pt, minimum width=3.8cm}
 ]
     \node[snode]                 (u)  at (0, 0)     {\textbf{1. User Question} (\texttt{pipeline.py})};
-    \node[snode]                 (c)  at (0, -1.02) {\textbf{2. LLM / Parser:} Structured Claim Extraction};
-    \node[snode]                 (kg) at (0, -2.04) {\textbf{3. Knowledge Graph:} \texttt{curriculum.ttl} + \texttt{ontology.owl}};
-    \node[gnode]                 (sh) at (0, -3.06) {\textbf{\color{oxburgundy}4. Structural SHACL Gate:} \texttt{shapes.ttl} (Schema \& PROV-O only)};
+    \node[snode]                 (c)  at (0, -1.02) {\textbf{2. Extractor:} Rule-Based Default / Optional LLM};
+    \node[snode]                 (kg) at (0, -2.04) {\textbf{3. RDFLib KG:} \texttt{curriculum.ttl} + \texttt{ontology.owl}};
+    \node[gnode]                 (sh) at (0, -3.06) {\textbf{\color{oxburgundy}4. pySHACL Gate:} \texttt{shapes.ttl} (Schema \& PROV-O)};
     \node[gnode]                 (sr) at (0, -4.08) {\textbf{\color{oxburgundy}5. Integrity, Freshness \& Symbolic Subset:} \texttt{reasoner.py}};
     \node[snode]                 (pr) at (0, -5.10) {\textbf{6. PROV-O Provenance:} \texttt{provenance.py} (JSON-LD + SHA-256/HMAC)};
-    \node[gnode]                 (ev) at (0, -6.12) {\textbf{\color{oxburgundy}7. Evidence Verification Gate} (Domain Check + OWA)};
+    \node[gnode]                 (ev) at (0, -6.12) {\textbf{\color{oxburgundy}7. Evidence Gate} (Domain Check, Negation \& OWA)};
 
-    \node[vnode] (ok)  at (-2.6, -7.45) {\textbf{\color{oxsage}Valid ({\rmfamily\textsc{Supported}})}\\[1pt]Grounded Answer + Source};
-    \node[unode] (abs) at ( 2.6, -7.45) {\textbf{\color{oxamber}Unknown / Stale / Refuted}\\[1pt]Abstention or Veto + Explanation};
+    \node[vnode] (ok)  at (-2.7, -7.45) {\textbf{\color{oxsage}Valid ({\rmfamily\textsc{Supported}})}\\[1pt]Grounded Answer + Source};
+    \node[unode] (abs) at ( 2.7, -7.45) {\textbf{\color{oxamber}Unknown / OOD / Stale / Refuted}\\[1pt]Abstention or Veto + Explanation};
 
     \draw[edArr] (u) -- (c);
     \draw[edArr] (c) -- (kg);
@@ -2076,16 +2076,16 @@ To bridge architectural theory and runnable engineering practice, Figure~\ref{fi
     \draw[edArr] (sr) -- (pr);
     \draw[edArrAccent] (pr) -- (ev);
     \draw[edArrSageSolid] (ev.south) -- ++(0,-0.33) -| node[edLbl, pos=0.25, above=1pt, text=oxsage] {Verified} (ok.north);
-    \draw[edArrErr] (ev.south) -- ++(0,-0.33) -| node[edLbl, pos=0.25, above=1pt, text=oxamber] {Unverified / Stale / Clash} (abs.north);
+    \draw[edArrErr] (ev.south) -- ++(0,-0.33) -| node[edLbl, pos=0.25, above=1pt, text=oxamber] {Unverified / OOD / Stale / Clash} (abs.north);
 \end{tikzpicture}
-\caption[Minimal reference architecture of the companion Verifiable-KG-LLM prototype]{Minimal reference architecture implemented in \texttt{Verifiable-KG-LLM/} (exercised across 12 curated unit scenarios in \texttt{evaluation/benchmarks.py}).}
+\caption[Minimal reference architecture of the companion Verifiable-KG-LLM prototype]{Minimal reference architecture implemented in \texttt{Verifiable-KG-LLM/} (RDFLib + pySHACL; 19 automated tests including 12 curated scenarios in \texttt{evaluation/benchmarks.py}).}
 \label{fig:end2end_verifiable_system}
 \end{figure}
 
 \begin{defbox}
 \textbf{Implementation Scope, Evaluation Limits, and Conformance Roadmap}\\[2pt]
-\textbf{Bounded Prototype:} \texttt{reasoning/reasoner.py} uses Python's Standard Library to implement a \emph{minimal subset} of checks (structural typing, PROV-O presence, demo HMAC-SHA256, temporal \texttt{validUntil} freshness, transitive \texttt{subfieldOf}, functional \texttt{courseCode}, 1--2 hop mandatory/recommended prerequisites, and domain exclusions). It is \textbf{not} a full W3C-conformant OWL~2~DL or SHACL engine; production conformance requires \texttt{RDFLib}, \texttt{pySHACL}, and an OWL~2 reasoner (e.g., HermiT/Pellet).\\
-\textbf{Test Scope:} Passing all 12 curated unit scenarios in \texttt{evaluation/benchmarks.py} (including $(\text{Python}, \texttt{mandatory\_prereq}, \text{Biology})$) verifies only those modeled cases, not universal soundness across arbitrary inputs.
+\textbf{RDFLib + pySHACL Prototype:} \texttt{reasoning/reasoner.py} loads all domain facts, provenance excerpts, temporal \texttt{validUntil} windows, and explicit exclusions directly from \texttt{curriculum.ttl}, \texttt{ontology.owl}, and \texttt{shapes.ttl} using \texttt{RDFLib}, and executes W3C SHACL validation via \texttt{pySHACL} (\texttt{inference="rdfs"}), paired with bounded Python graph traversal for transitive \texttt{subfieldOf}, functional \texttt{courseCode}, and 1--2 hop prerequisite checks. It is \textbf{not} a full OWL~2~DL tableau reasoner (e.g., HermiT/Pellet).\\
+\textbf{Claim Extraction \& Test Scope:} By default, \texttt{pipeline.py} uses a deterministic rule-based extractor (handling negation and out-of-domain abstention), with an optional pluggable OpenAI-compatible/local LLM extractor (\texttt{--llm-endpoint}). Passing all 19 automated tests (including the 12 curated benchmark scenarios and $(\text{Python}, \texttt{mandatory\_prereq}, \text{Biology})$) verifies only those modeled cases, not universal soundness across arbitrary inputs.
 \end{defbox}
 
 \section{Agentic Neuro-Symbolic AI: Plan, Verify, and Self-Correct}
@@ -2153,12 +2153,12 @@ Just as human experts say ``I need to check the chart'' instead of guessing, a c
 \end{tabularx}
 \end{table}
 
-\chatcompare{Patient 42 collapsed; prepare rapid Alteplase thrombolysis and confirm whether Dr.~X published a 2026 Phase 4 follow-up.}{%
+\chatcompare{CT confirms acute ischemic stroke in Patient 42; prepare IV Alteplase thrombolysis and confirm whether Dr.~X published a 2026 Phase 4 follow-up.}{%
 ``Administering standard Alteplase protocol now. Yes, Dr.~X's November 2026 Phase 4 study confirmed strong efficacy across inpatient cohorts.''\\
-{\scriptsize\color{oxcrimson}\textit{(Fatal drug interaction missed + fabricated study.)}}%
+{\scriptsize\color{oxcrimson}\textit{(Missed coagulation contraindication + fabricated study.)}}%
 }{%
-``\textbf{\textsc{Vetoed (Refuted):}} EHR KG shows Patient 42 takes \emph{Warfarin}, which contraindicates \emph{Alteplase} (bleeding risk). \textbf{\textsc{Unknown (OWA):}} No indexed record of a 2026 study by Dr.~X; abstaining instead of guessing.''\\
-{\scriptsize\color{oxsage}\textit{(Life-saving veto + honest Open-World abstention.)}}%
+``\textbf{\textsc{Vetoed (Refuted):}} EHR KG shows Patient 42 takes \emph{Warfarin} with latest lab \texttt{INR = 2.4} ($>1.7$ guideline threshold), contraindicating IV \emph{Alteplase} due to hemorrhage risk; escalating to attending neurologist. \textbf{\textsc{Unknown (OWA):}} No indexed record of a 2026 study by Dr.~X; abstaining instead of guessing.''\\
+{\scriptsize\color{oxsage}\textit{(Guideline-based safety hold + honest Open-World abstention.)}}%
 }
 
 \begin{calloutbox}[oxburgundy]
@@ -2201,12 +2201,12 @@ Errors in medicine put human lives at risk, making traceability and rule safety 
 \end{itemize}
 
 \begin{examplebox}
-\textbf{Real-Time Smart Hospital Example: Pervasive Context-Aware Triage \& Drug Veto}\\[3pt]
+\textbf{Real-Time Smart Hospital Example: Context-Aware Stroke Triage \& Coagulation Safety Gate}\\[3pt]
 Built on pervasive context-aware ontologies and DL-safe rule reasoning~\cite{dey2001understanding, chen2004cobra, motik2005query, cui2023review}:
 \begin{enumerate}[leftmargin=*, nosep]
-    \item \textbf{Sensor Event:} An inpatient, \emph{Karim}, collapses in the hospital garden; his wearable registers a sharp fall and heart rate $<40\,\text{bpm}$.
-    \item \textbf{Rule-Based Dispatch:} The hospital KG locates the nearest on-duty nurse (\emph{Rafik}, 18 meters away in the East Wing), dispatches a priority alert, locks an elevator, and alerts \emph{Dr. Amine}.
-    \item \textbf{Symbolic Drug Safety Veto:} Dr. Amine dictates a rapid thrombolysis order. Before touching the smart infusion pump, the clinical KG checks Karim's EHR, sees he takes \emph{Warfarin}, fires the contraindication rule (\emph{Alteplase} conflicts with \emph{Warfarin}), and \textbf{immediately vetoes} the prescription to prevent fatal bleeding.
+    \item \textbf{Acute Triage \& Imaging:} An inpatient, \emph{Karim}, develops acute right-sided hemiparesis and aphasia; the hospital triggers stroke-team dispatch, and emergency non-contrast CT rules out hemorrhage, confirming acute ischemic stroke.
+    \item \textbf{Context-Aware EHR Assembly:} The hospital KG fuses Karim's live ward location, active medication list, and latest coagulation laboratory values prior to medication order entry.
+    \item \textbf{Symbolic Coagulation Safety Gate:} When IV \emph{Alteplase} thrombolysis is ordered, the clinical KG detects active \emph{Warfarin} therapy alongside a recent lab result of \texttt{INR = 2.4} (exceeding the \texttt{INR > 1.7} clinical contraindication threshold), firing a deterministic safety hold that blocks automated infusion release and escalates to the attending neurologist.
 \end{enumerate}
 \end{examplebox}
 
@@ -2240,7 +2240,7 @@ In \textsc{Hybrid-Driving}, a Scenario Evolution Knowledge Graph tracks every ve
 \subsection{HR Recruitment, Fairness Auditing, Legal QA, and Education}
 \begin{itemize}[leftmargin=*, nosep]
     \item \textbf{Explainable Resume Intelligence \& Standardized Skill Graphs:} Linking extracted CV skills to the European \textbf{ESCO} taxonomy~\cite{kavas2025multilingual} and graph-aware job recommendation models (AAAI; \citeinline{wu2024exploring}) enables recruitment systems to check mandatory qualifications symbolically while citing exact resume evidence instead of relying on opaque similarity scores. This directly motivates the Neuro-Symbolic extension of the author's graduation project presented below.
-    \item \textbf{Fairness Auditing (\textsc{PopResume}; \citeinline{yu2026popresume}):} Auditing 60,884 population-representative resumes via causal fairness theory~\cite{pearl2009causality, kusner2017counterfactual}, \textsc{PopResume} uncovered five subtle demographic bias patterns hidden behind polite LLM explanations. Pruning proxy attributes and enforcing W3C SHACL qualification gates helps suppress observable demographic leakage~\cite{knublauch2017shacl}.
+    \item \textbf{Fairness Auditing (\textsc{PopResume}; \citeinline{yu2026popresume}):} Auditing 60,884 population-representative resumes across five occupations via path-specific causal fairness effects~\cite{pearl2009causality, kusner2017counterfactual}, \textsc{PopResume} separates legally permissible qualification differences from impermissible demographic redlining hidden behind polite LLM explanations. Pruning proxy attributes and enforcing W3C SHACL qualification gates helps suppress observable demographic leakage~\cite{knublauch2017shacl}.
     \item \textbf{Legal QA (\textsc{JurisGraph}; \citeinline{zhang2025jurisgraph}):} Connects a fine-tuned legal LLM to a Criminal Law Knowledge Graph covering 483 statutory offenses (achieving 95\% accuracy in its evaluated PRC benchmark), showing how grounding citations in an authoritative legal graph prevents \emph{Mata v. Avianca} fabrications.
     \item \textbf{Intelligent Tutoring (Closing the $\mathcal{G}_{\text{curriculum}}$ Loop)~\cite{abowd1999classroom, pan2024unifying}:} Extending classic instrumented educational spaces (\emph{Classroom 2000}; \citeinline{abowd1999classroom}), KG-grounded tutoring checks prerequisite chains over $\mathcal{G}_{\text{curriculum}}$: when a student with only \emph{Python} (\texttt{recommended\_prereq}) asks to jump straight into Deep Learning, the tutor flags missing \emph{LinearAlgebra} and \emph{MachineLearning} (\texttt{mandatory\_prereq}) and builds an evidence-backed study plan.
 \end{itemize}
@@ -2270,14 +2270,16 @@ To demonstrate how a working RAG application evolves into a verifiable Neuro-Sym
     \item \textbf{Financial Crime \& Supply Chains:} Money launderers hide illegal flows via synthetic identity rings, ``smurfing'' (splitting cash below \$10,000 reporting limits), and circular transfers ($A \to B \to C \to A$). Graph queries detect time-ordered laundering cycles and Ultimate Beneficial Ownership ($\ge 25\%$) in milliseconds while Temporal GNNs flag subtle anomalies. Likewise, Bill-of-Materials Knowledge Graphs spot single-point-of-failure sub-suppliers and enforce W3C PROV-O sustainability provenance across global supply tiers.
 \end{itemize}
 
-\begin{examplebox}
+\begin{examplebox}[nobreak=true]
 \textbf{Worked Example: Financial Anti-Money Laundering (AML) Cycle Detection}\\[3pt]
-Suppose a criminal ring tries to hide \$45,000 by bouncing funds rapidly through four accounts ($A \to B \to C \to D \to A$) in small sub-threshold chunks within 72 hours. A traditional SQL database struggles with multi-hop self-joins across millions of transactions. In a Knowledge Graph, a 5-line temporal query catches the exact laundering ring instantly:
+Suppose a criminal ring tries to hide \$45,000 by bouncing funds rapidly through four accounts ($A \to B \to C \to D \to A$) in small sub-threshold chunks within 72 hours. A traditional SQL database struggles with multi-hop self-joins across millions of transactions. In a Knowledge Graph, a concise temporal Cypher query flags the laundering cycle directly:
 {\footnotesize\begin{verbatim}
 MATCH path = (a:Account)-[tx:TRANSFERRED*3..6]->(a)
-WHERE ALL(i IN range(0, size(relationships(path))-2) WHERE
-  relationships(path)[i].ts < relationships(path)[i+1].ts AND
-  relationships(path)[i+1].ts - relationships(path)[i].ts <= duration('P3D'))
+WITH path, relationships(path) AS rels
+WHERE ALL(r IN rels WHERE r.amount < 10000)
+  AND ALL(i IN range(0, size(rels)-2) WHERE rels[i].ts < rels[i+1].ts)
+  AND rels[size(rels)-1].ts <= rels[0].ts + duration('PT72H')
+  AND reduce(tot = 0, r IN rels | tot + r.amount) >= 10000
 RETURN path
 \end{verbatim}}
 Next, a Temporal GNN scores suspicious velocity while a symbolic SHACL/SPARQL rule engine verifies Ultimate Beneficial Ownership ($\ge 25\%$) and sanctions lists, generating an auditable Suspicious Activity Report for regulators.
@@ -2366,6 +2368,7 @@ In healthcare, autonomous mobility, and recruitment, trustworthy AI operates und
     \item \textbf{GDPR (Reg.\ 2016/679) \& EDPB Guidance (\citeinline{gdpr2016, edpb2026blockchain}):} \textbf{Article~22} restricts solely automated high-impact decisions and protects human intervention and contestability, which explainable graph traces help facilitate. For \textbf{Article~17} (Right to Erasure), mutable off-chain Knowledge Graphs simplify atomic triple deletion compared with retraining neural weights; however, when immutable ledgers or hashes are involved, the European Data Protection Board's July 2026 Blockchain Guidelines~\cite{edpb2026blockchain} warn that cryptographic hashes may remain personal data depending on re-identification context, so crypto-erasure should be treated as a \emph{risk-mitigation measure} requiring legal review rather than a guaranteed compliance shortcut.
 \end{itemize}
 
+\enlargethispage{1.8\baselineskip}
 \begin{calloutbox}[oxburgundy]
 \textbf{Chapter 7 Key Takeaways}
 \begin{itemize}[leftmargin=*, nosep]
@@ -2491,7 +2494,7 @@ To demonstrate the monograph's \emph{Representation $\to$ Reasoning $\to$ Verifi
 \begin{itemize}[leftmargin=*, nosep]
     \item \texttt{knowledge\_graph/curriculum.ttl} \& \texttt{ontology/ontology.owl} (W3C RDF/Turtle + OWL~2 distinguishing \texttt{mandatory} vs.\ \texttt{recommended} prerequisites);
     \item \texttt{validation/shapes.ttl} \& \texttt{queries/} (W3C SHACL structural gate, plus SPARQL~1.1, openCypher, and ISO~GQL queries over $\mathcal{G}_{\text{curriculum}}$);
-    \item \texttt{reasoning/reasoner.py}, \texttt{provenance/provenance.py}, \texttt{pipeline.py}, \& \texttt{evaluation/benchmarks.py} (zero-dependency Python~3 reference prototype exercised across 12 curated unit scenarios (covering contradictory facts, missing provenance, tampered signatures, unknown facts, entity extraction errors, and stale KG records), intended for educational illustration rather than full W3C engine conformance, with future integration planned for \texttt{RDFLib}, \texttt{pySHACL}, and OWL~2~DL reasoners).
+    \item \texttt{reasoning/reasoner.py}, \texttt{provenance/provenance.py}, \texttt{pipeline.py}, \& \texttt{evaluation/benchmarks.py} (Python~3 prototype loading \texttt{curriculum.ttl}, \texttt{ontology.owl}, and \texttt{shapes.ttl} directly via \texttt{RDFLib} and executing W3C SHACL validation via \texttt{pySHACL} (\texttt{inference="rdfs"}), paired with a deterministic rule-based extractor and optional \texttt{--llm-endpoint} hook; exercised across 19 automated tests including 12 curated scenarios covering contradictions, missing provenance, tampered signatures, unknown facts, entity typos, stale records, negation, and out-of-domain abstention, while noting that full OWL~2~DL tableau reasoners such as HermiT/Pellet remain outside this lightweight prototype).
 \end{itemize}
 \end{calloutbox}
 

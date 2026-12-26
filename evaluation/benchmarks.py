@@ -129,10 +129,11 @@ def run_benchmark() -> None:
 
     print("-" * 84)
     print(f"Summary: {passed}/{len(cases)} curated unit scenarios passed.")
-    print("Scope Note: Passing these 12 unit cases verifies only the modeled scenarios in this")
-    print("minimal Python reference prototype; it does not prove universal soundness or full")
-    print("W3C OWL 2 / SHACL engine conformance (use RDFLib, pySHACL, and an OWL 2 DL reasoner")
-    print("for standards-conformance verification).")
+    print("Scope Note: Passing these 12 unit cases verifies only the modeled scenarios over")
+    print("knowledge_graph/curriculum.ttl, ontology/ontology.owl, and validation/shapes.ttl")
+    print("using RDFLib + pySHACL (RDFS inference + bounded transitive/functional checks);")
+    print("it does not establish universal soundness or full OWL 2 DL tableau conformance")
+    print("(e.g., HermiT/Pellet).")
     if passed != len(cases):
         sys.exit(1)
 
