@@ -154,8 +154,10 @@
 
 \usepackage{titlesec}
 \usepackage{needspace}
+\usepackage{placeins}
+\usepackage{flafter}
 \raggedbottom
-\newcommand{\sectionbreak}{\needspace{6.5\baselineskip}}
+\newcommand{\sectionbreak}{\FloatBarrier\needspace{6.5\baselineskip}}
 \newcommand{\subsectionbreak}{\needspace{5.5\baselineskip}}
 \titleformat{\chapter}[display]
   {\normalfont\raggedright}
