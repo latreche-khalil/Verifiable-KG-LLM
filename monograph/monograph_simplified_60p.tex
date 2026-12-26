@@ -410,7 +410,7 @@
 }
 \makeatother
 
-% Register all 99 verified APA 7 Author-Year labels
+% Register all 100 checked APA 7 Author-Year labels
 \defapa{mata2023avianca}{\emph{Mata v. Avianca}, 2023}
 \defapa{dahl2024large}{Dahl et al., 2024}
 \defapa{magesh2024hallucination}{Magesh et al., 2025}
@@ -479,7 +479,7 @@
 \defapa{angles2018gdm}{Angles et al., 2017}
 \defapa{iso2024gql}{ISO/IEC, 2024}
 \defapa{iso2026gqlcor1}{ISO/IEC, 2026}
-\defapa{arenas2012r2rml}{Arenas et al., 2012}
+\defapa{arenas2012r2rml}{Das et al., 2012}
 \defapa{arenas2022morphkgc}{Arenas-Guerrero et al., 2024}
 \defapa{adakgc2023}{Ye et al., 2023}
 \defapa{christophides2020entity}{Christophides et al., 2021}
@@ -510,6 +510,7 @@
 \defapa{euaiact2024}{European Parliament \& Council, 2024}
 \defapa{euaiact2026amend}{European Parliament \& Council, 2026}
 \defapa{edpb2026blockchain}{EDPB, 2026}
+\defapa{fda2022baricitinib}{U.S. FDA, 2022}
 
 \usepackage{etoolbox}
 \makeatletter
@@ -568,7 +569,7 @@ An independent technical monograph and structured literature survey unifying Neu
 \textbf{\color{oxburgundy}Classification}        & Independent Technical Monograph / Literature Survey \\
 \textbf{\color{oxburgundy}Review Status}         & Preprint / Independent Synthesis (Not a Peer-Reviewed Publication) \\
 \textbf{\color{oxburgundy}Companion Code}        & \href{https://github.com/latreche-khalil/Verifiable-KG-LLM}{\texttt{github.com/latreche-khalil/Verifiable-KG-LLM}} (Python 3, RDFLib/pySHACL, MIT License) \\
-\textbf{\color{oxburgundy}Citation Style}        & Hybrid APA 7th Edition + Clickable References (99 checked entries) \\
+\textbf{\color{oxburgundy}Citation Style}        & Hybrid APA 7th Edition + Clickable References (100 checked entries) \\
 \textbf{\color{oxburgundy}Manuscript License}    & \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)} \\
 \end{tabularx}}\\[0.7em]
 {\color{rulelight}\rule{\textwidth}{0.5pt}}
@@ -599,7 +600,7 @@ An independent technical monograph and structured literature survey unifying Neu
 \textbf{Literature Selection Methodology (Structured Survey Protocol)}\\
 \textbf{Databases:} IEEE Xplore, ACM DL, ACL Anthology, NeurIPS/ICLR/ICML/AAAI, \emph{Nature}, \emph{The Lancet}, ScienceDirect, W3C, ISO/IEC, EUR-Lex, and EDPB (1968--2026).\\
 \textbf{Keywords:} \emph{Neuro-Symbolic AI}, \emph{Knowledge Graph}, \emph{GraphRAG}, \emph{KG--LLM}, \emph{Semantic Web}, \emph{SHACL}, \emph{PROV-O}, \emph{ISO GQL}, \emph{Web 4.0}, \emph{EU AI Act}, and \emph{GDPR blockchain}.\\
-\textbf{Criteria:} 99 peer-reviewed papers, landmark books, standards, and legal texts with checked DOIs/URLs (excluding blogs and unverified preprints); curated as an educational technical survey rather than an exhaustive PRISMA review.
+\textbf{Criteria:} 100 peer-reviewed papers, landmark books, standards, and regulatory/legal texts with checked DOIs/URLs (excluding blogs and unverified preprints); curated as an educational technical survey rather than an exhaustive PRISMA review.
 \end{defbox}
 
 \noindent
@@ -690,7 +691,7 @@ The reference table below provides a compact lookup for the core acronyms used t
 \label{chap:intro}
 
 \begin{storyhook}
-\textbf{\upshape\color{oxburgundy}Opening Scene:} A federal courtroom in New York, June 2023. An attorney hands the judge a polished legal brief citing six federal precedents with docket numbers, dates, and crisp quotations. There is just one problem: none of the six cases ever happened. An AI chatbot invented every single one, and swore under questioning that they were real~\cite{mata2023avianca}.
+\textbf{\upshape\color{oxburgundy}Opening Scene:} A federal courtroom in New York, March 2023. Counsel files a polished legal brief citing six federal precedents with docket numbers, dates, and crisp quotations. There is just one problem: none of the six cases ever happened. An AI chatbot invented every single one, insisted under questioning that they were real, and led Judge P.~Kevin Castel to sanction counsel in June 2023~\cite{mata2023avianca}.
 \end{storyhook}
 
 \goldidea{Fluency is not truth. Trustworthy AI pairs the creative language skill of neural networks with the verifiable memory and logical veto gates of symbolic Knowledge Graphs.}
@@ -705,7 +706,7 @@ Empirical audits prove that this was not a freak accident. In a systematic evalu
 \textbf{Real-World Example: How a Single Knowledge Graph Lookup Catches \emph{Mata v. Avianca}}\\[3pt]
 Suppose an attorney's drafting assistant asks an AI system to cite precedents on the Montreal Convention:
 \begin{itemize}[leftmargin=*, nosep]
-    \item \textbf{Pure LLM:} Predicts statistically plausible legal text and invents \emph{Varghese v. China Southern Airlines (2022)} because the token pattern mimics real Federal Reporter citations.
+    \item \textbf{Pure LLM:} Predicts statistically plausible legal text and invents \emph{Varghese v. China Southern Airlines}, 925 F.3d 1339 (11th Cir. 2019), because the token pattern mimics real Federal Reporter citations.
     \item \textbf{Standard Text RAG:} Retrieves paragraphs mentioning ``Montreal Convention'' and ``airline injury,'' but has no structured registry to check whether docket \emph{Varghese} actually exists.
     \item \textbf{Neuro-Symbolic KG--LLM:} Extracts the candidate citation node, queries an authoritative Court Knowledge Graph, finds \textbf{no matching docket}, checks repository coverage, flags \textsc{Probable Fabrication / Unverified}, and refuses to certify the brief until a human verifies it.
 \end{itemize}
@@ -763,7 +764,7 @@ Why do pure language models fail this way? Because their training objective maxi
 \end{mythbox}
 
 \chatcompare{Cite a federal precedent interpreting the Montreal Convention on airline passenger injury.}{%
-``In \emph{Varghese v. China Southern Airlines Co.} (11th Cir. 2022), the court held that the Montreal Convention tolls the statute of limitations...''\\
+``In \emph{Varghese v. China Southern Airlines Co.}, 925 F.3d 1339 (11th Cir. 2019), the court held that the Montreal Convention tolls the statute of limitations...''\\
 {\scriptsize\color{oxcrimson}\textit{(Fabricated docket; 100\% confident tone; zero verification.)}}%
 }{%
 ``Verified query against Court KG: \emph{Varghese} returns \textbf{No Match}. Checked coverage scope $\to$ flagged \textsc{Unverified / Probable Fabrication}. Verified authentic treaty reference: Montreal Convention Art.~17.''\\
@@ -1431,7 +1432,7 @@ Recent surveys by Pan et al. (2024)~\citenum{pan2024unifying}, Rani et al. (2026
 \begin{enumerate}[leftmargin=*, nosep]
     \item \textbf{Loose Coupling (External Tools \& Retrieval):} The LLM and the Knowledge Graph remain separate modules. The LLM queries the KG or reads retrieved paths in its prompt (e.g., \textsc{KG-GPT}, \textsc{HippoRAG}, \textsc{Think-on-Graph 2.0}, external SHACL checks)~\cite{kim2023kggpt, gutierrez2024hipporag, ma2025thinkongraph}. \emph{Advantage:} Easy to update facts without retraining the LLM.
     \item \textbf{Tight Coupling (Shared Representations / Adapters):} Graph embeddings or GNN outputs are projected directly into the LLM's internal prompt space (e.g., \textsc{KoPA}, \citeinline{zhang2024kopa}; \textsc{G-Retriever}, \citeinline{he2024gretriever}) or trained jointly so the LLM learns to follow graph paths (\textsc{RoG}; \citeinline{luo2024reasoning}).
-    \item \textbf{Intrinsic / Bidirectional Co-Engineering ($\text{LLM} \leftrightarrow \text{KG}$):} LLMs help build, align, and populate modular ontologies, while those ontologies constrain and verify LLM reasoning in a continuous loop~\cite{shimizu2025accelerating, amini2025complex}. For instance, on the GeoLink complex alignment benchmark (109 target rules), supplying ontology module descriptions alongside the uploaded ontology enabled GPT-4 to identify relevant alignment components in 104 of 109 cases ($>95\%$), compared with roughly 4.5\% (5/109) without module context~\cite{amini2025complex}.
+    \item \textbf{Intrinsic / Bidirectional Co-Engineering ($\text{LLM} \leftrightarrow \text{KG}$):} LLMs help build, align, and populate modular ontologies, while those ontologies constrain and verify LLM reasoning in a continuous loop~\cite{shimizu2025accelerating, amini2025complex}. For instance, on the GeoLink complex alignment benchmark (109 target rules), supplying ontology module descriptions alongside the uploaded ontology enabled GPT-4 to identify relevant alignment components in 104 of 109 cases ($>95\%$), compared with roughly 4.5\% (5/109) without module context, with full recall ($\text{recall} = 1.0$) reached on 45\% of rules~\cite{amini2025complex}.
 \end{enumerate}
 
 \begin{examplebox}
@@ -1439,7 +1440,7 @@ Recent surveys by Pan et al. (2024)~\citenum{pan2024unifying}, Rani et al. (2026
 In Amini et al.'s (2025)~\citenum{amini2025complex} study on mapping two oceanography/geoscience ontologies (the \emph{GeoLink} benchmark, 109 complex alignment rules), the authors uploaded the ontology and tested GPT-4 with and without structured module descriptions:
 \begin{itemize}[leftmargin=*, nosep]
     \item \textbf{Without Module Descriptions:} Relying solely on basic entity matching against the uploaded ontology identified relevant alignment components in only roughly \textbf{4.5\%} of cases (about 5 of 109)~\cite{amini2025complex}.
-    \item \textbf{With Ontology Module Descriptions:} Supplying structured module descriptions alongside the uploaded ontology enabled GPT-4 to identify relevant ontology components in \textbf{104 of 109 cases ($>95\%$)}~\cite{amini2025complex, shimizu2025accelerating}. Crucially, the authors evaluated \emph{component identification}, not end-to-end automated generation of complete final alignment rules.
+    \item \textbf{With Ontology Module Descriptions:} Supplying structured module descriptions alongside the uploaded ontology enabled GPT-4 to identify relevant ontology components in \textbf{104 of 109 cases ($>95\%$)}~\cite{amini2025complex, shimizu2025accelerating}. Crucially, the authors evaluated \emph{component identification} (reaching full $\text{recall} = 1.0$ on 45\% of rules), not end-to-end automated generation of complete final alignment rules.
 \end{itemize}
 \emph{Practical Rule:} Provide clear modular ontology context when prompting LLMs for alignment tasks, and always validate generated candidate rules before committing them to a Knowledge Graph.
 \end{examplebox}
@@ -1706,7 +1707,7 @@ Three corporate documents mention \emph{``IBM''} (2024 SEC filing), \emph{``IBM 
 \label{chap:kg_llm}
 
 \begin{storyhook}
-\textbf{\upshape\color{oxburgundy}Opening Scene:} At LinkedIn, customer-support engineers faced a frustrating puzzle: standard text RAG kept slicing historical support tickets into disconnected paragraphs, separating bug reports from their actual fixes. The moment they connected tickets into a Knowledge Graph linking problem $\to$ root cause $\to$ resolution, retrieval accuracy jumped by \textbf{77.6\%} and median issue resolution time dropped by \textbf{28.6\%}~\cite{xu2024linkedin}.
+\textbf{\upshape\color{oxburgundy}Opening Scene:} At LinkedIn, customer-support engineers faced a frustrating puzzle: standard text RAG kept slicing historical support tickets into disconnected paragraphs, separating bug reports from their actual fixes. The moment they connected tickets into a Knowledge Graph linking problem $\to$ root cause $\to$ resolution, retrieval Mean Reciprocal Rank (MRR) improved by \textbf{77.6\%} over the baseline and median issue resolution time dropped by \textbf{28.6\%}~\cite{xu2024linkedin}.
 \end{storyhook}
 
 \goldidea{Documents hide relationships inside linear paragraphs; Knowledge Graphs surface multi-hop chains explicitly so LLMs reason over verified structure instead of fragmented chunks.}
@@ -1892,7 +1893,7 @@ Table~\ref{tab:case_studies} gives a quick guide comparing seven peer-reviewed f
 
 \begin{examplebox}
 \textbf{Real Production Impact: LinkedIn Customer Support (SIGIR; \citeinline{xu2024linkedin})}\\[3pt]
-Flat text RAG broke apart LinkedIn's historical customer-support tickets, separating issue descriptions from their final resolutions. By building a Knowledge Graph that connected intra-ticket structure (problem $\to$ root cause $\to$ fix) with inter-ticket links (\texttt{caused\_by}, \texttt{clones}, \texttt{related\_to}), LinkedIn boosted retrieval accuracy (MRR) by \textbf{77.6\%} and cut median ticket resolution time by \textbf{28.6\%} in production.
+Flat text RAG broke apart LinkedIn's historical customer-support tickets, separating issue descriptions from their final resolutions. By building a Knowledge Graph that connected intra-ticket structure (problem $\to$ root cause $\to$ fix) with inter-ticket links (\texttt{caused\_by}, \texttt{clones}, \texttt{related\_to}), LinkedIn improved retrieval MRR by \textbf{77.6\%} over the baseline and cut median ticket resolution time by \textbf{28.6\%} in production.
 \end{examplebox}
 
 \section{A Crucial Distinction: Thematic Graphs vs. Formal Ontologies}
@@ -1994,7 +1995,7 @@ Peer-reviewed claim verification frameworks such as \textbf{\textsc{ClaimVer}} (
 \textbf{Worked Example: Auditing Three Claims from One AI Paragraph}\\[3pt]
 Suppose an LLM drafts a short clinical-legal summary containing three atomic claims. An Evidence-Carrying Neuro-Symbolic verifier audits each one separately instead of accepting or rejecting the whole text:
 \begin{itemize}[leftmargin=*, nosep]
-    \item \textbf{Claim 1:} \emph{``Baricitinib is an oral JAK inhibitor approved by the FDA for hospitalized COVID-19 adults.''} $\to$ Matched in curated medical KG + FDA provenance link~\cite{richardson2020baricitinib, kalil2021actt2} $\to$ \textbf{\textsc{Supported}} (emitted with clickable citation).
+    \item \textbf{Claim 1:} \emph{``Baricitinib is an oral JAK inhibitor approved by the FDA for hospitalized COVID-19 adults.''} $\to$ Matched in curated medical KG + FDA provenance link~\cite{richardson2020baricitinib, kalil2021actt2, fda2022baricitinib} $\to$ \textbf{\textsc{Supported}} (emitted with clickable citation).
     \item \textbf{Claim 2:} \emph{``Patient 42 has no blood-thinning medications on file.''} $\to$ EHR Knowledge Graph explicitly records $(\text{Patient}_{42}, \texttt{takesDrug}, \text{Warfarin})$ $\to$ \textbf{\textsc{Refuted}} (blocked immediately with contradiction alert).
     \item \textbf{Claim 3:} \emph{``Dr. X published a follow-up Phase 4 study in November 2026.''} $\to$ Neither found nor contradicted in the indexed graph $\to$ \textbf{\textsc{Unknown} (OWA)} (system abstains honestly and flags a coverage gap rather than guessing.).
 \end{itemize}
@@ -2148,7 +2149,7 @@ Just as human experts say ``I need to check the chart'' instead of guessing, a c
 \midrule
 \textbf{\textsc{True}} & Verified path in KG + valid PROV-O lineage & Emit answer with source citation & Rejecting genuine verified knowledge \\
 \textbf{\textsc{False}} & Explicit contradiction or violated rule & Block claim \& trigger replanning & Accepting a dangerous falsehood \\
-\textbf{\textsc{Unknown}} & Missing or conflicting facts under OWA & Abstain honestly / ask human & Confident hallucination (\emph{Mata v. Avianca}) \\
+\textbf{\textsc{Unknown}} & Missing or conflicting facts under OWA & Abstain honestly / ask human & Confident fabrication (Section~\ref{sec:intro_dilemma}) \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -2179,7 +2180,7 @@ Just as human experts say ``I need to check the chart'' instead of guessing, a c
 \label{chap:applications_eval_gov}
 
 \begin{storyhook}
-\textbf{\upshape\color{oxburgundy}Opening Scene:} Two stories show why Neuro-Symbolic AI matters in the real world. In one lab, researchers stuck tiny black-and-white decals onto a real Stop sign and fooled a deep vision network into reading it as a 45-mph speed limit~\cite{eykholt2018robust}. In another, during the early weeks of COVID-19, traversing a biomedical Knowledge Graph spotted an arthritis pill (\emph{Baricitinib}) as a dual antiviral/anti-inflammatory candidate that went on to win full FDA approval after clinical trials~\cite{richardson2020baricitinib, kalil2021actt2}.
+\textbf{\upshape\color{oxburgundy}Opening Scene:} Two stories show why Neuro-Symbolic AI matters in the real world. In one lab, researchers stuck tiny black-and-white decals onto a real Stop sign and fooled a deep vision network into reading it as a 45-mph speed limit~\cite{eykholt2018robust}. In another, during the early weeks of COVID-19, traversing a biomedical Knowledge Graph spotted an arthritis pill (\emph{Baricitinib}) as a dual antiviral/anti-inflammatory candidate that went on to win full FDA approval after clinical trials~\cite{richardson2020baricitinib, kalil2021actt2, fda2022baricitinib}.
 \end{storyhook}
 
 \goldidea{High-stakes domains do not reward smooth talking; they demand verifiable pathways, millisecond safety budgets, fairness audits, and structured technical alignment with EU AI Act and GDPR obligations.}
@@ -2197,7 +2198,7 @@ Errors in medicine put human lives at risk, making traceability and rule safety 
 \begin{itemize}[leftmargin=*, nosep]
     \item \textbf{Alzheimer's Literature QA (\textsc{DALK}; \citeinline{li2024dalk}):} Uses an LLM to build an evolving Alzheimer's Knowledge Graph from research papers, then samples focused subgraphs to answer biomedical questions, while keeping in mind that literature co-occurrence does not prove clinical causality.
     \item \textbf{Pharmaceutical Engineering Chatbot (\citeinline{taskiran2025knowledge}):} Combines domain text extraction (\textsc{Susie}) with a pharmaceutical ontology graph linking compounds, targets, pathways, and studies so chemists can query complex relationships transparently.
-    \item \textbf{From Graph Prediction to FDA Approval (\emph{Baricitinib})~\cite{richardson2020baricitinib, kalil2021actt2, marconi2021covbarrier}:} During COVID-19, traversing a biomedical KG (alongside open precision-medicine KGs like \textsc{Hetionet}, \citeinline{himmelstein2017systematic}, and \textsc{PrimeKG}, \citeinline{chandak2023building}) identified \emph{Baricitinib} (an arthritis drug) as a dual inhibitor of viral entry (AAK1) and cytokine storms (JAK1/2). Crucially, the graph generated the \emph{hypothesis}, while lab assays and randomized clinical trials (ACTT-2, COV-BARRIER) established clinical proof leading to full FDA approval in 2022.
+    \item \textbf{From Graph Prediction to FDA Approval (\emph{Baricitinib})~\cite{richardson2020baricitinib, kalil2021actt2, marconi2021covbarrier, fda2022baricitinib}:} During COVID-19, traversing a biomedical KG (alongside open precision-medicine KGs like \textsc{Hetionet}, \citeinline{himmelstein2017systematic}, and \textsc{PrimeKG}, \citeinline{chandak2023building}) identified \emph{Baricitinib} (an arthritis drug) as a dual inhibitor of viral entry (AAK1) and cytokine storms (JAK1/2). Crucially, the graph generated the \emph{hypothesis}, while lab assays and randomized clinical trials (ACTT-2, COV-BARRIER) established clinical proof leading to full FDA approval in May 2022~\cite{fda2022baricitinib}.
 \end{itemize}
 
 \begin{examplebox}
@@ -2241,7 +2242,7 @@ In \textsc{Hybrid-Driving}, a Scenario Evolution Knowledge Graph tracks every ve
 \begin{itemize}[leftmargin=*, nosep]
     \item \textbf{Explainable Resume Intelligence \& Standardized Skill Graphs:} Linking extracted CV skills to the European \textbf{ESCO} taxonomy~\cite{kavas2025multilingual} and graph-aware job recommendation models (AAAI; \citeinline{wu2024exploring}) enables recruitment systems to check mandatory qualifications symbolically while citing exact resume evidence instead of relying on opaque similarity scores. This directly motivates the Neuro-Symbolic extension of the author's graduation project presented below.
     \item \textbf{Fairness Auditing (\textsc{PopResume}; \citeinline{yu2026popresume}):} Auditing 60,884 population-representative resumes across five occupations via path-specific causal fairness effects~\cite{pearl2009causality, kusner2017counterfactual}, \textsc{PopResume} separates legally permissible qualification differences from impermissible demographic redlining hidden behind polite LLM explanations. Pruning proxy attributes and enforcing W3C SHACL qualification gates helps suppress observable demographic leakage~\cite{knublauch2017shacl}.
-    \item \textbf{Legal QA (\textsc{JurisGraph}; \citeinline{zhang2025jurisgraph}):} Connects a fine-tuned legal LLM to a Criminal Law Knowledge Graph covering 483 statutory offenses (achieving 95\% accuracy in its evaluated PRC benchmark), showing how grounding citations in an authoritative legal graph prevents \emph{Mata v. Avianca} fabrications.
+    \item \textbf{Legal QA (\textsc{JurisGraph}; \citeinline{zhang2025jurisgraph}):} Connects a fine-tuned legal LLM to a Criminal Law Knowledge Graph covering 483 statutory offenses (achieving 95\% accuracy in its evaluated PRC benchmark), showing how grounding citations in an authoritative legal graph prevents fabricated case citations (Section~\ref{sec:intro_dilemma}).
     \item \textbf{Intelligent Tutoring (Closing the $\mathcal{G}_{\text{curriculum}}$ Loop)~\cite{abowd1999classroom, pan2024unifying}:} Extending classic instrumented educational spaces (\emph{Classroom 2000}; \citeinline{abowd1999classroom}), KG-grounded tutoring checks prerequisite chains over $\mathcal{G}_{\text{curriculum}}$: when a student with only \emph{Python} (\texttt{recommended\_prereq}) asks to jump straight into Deep Learning, the tutor flags missing \emph{LinearAlgebra} and \emph{MachineLearning} (\texttt{mandatory\_prereq}) and builds an evidence-backed study plan.
 \end{itemize}
 
@@ -2506,10 +2507,10 @@ To demonstrate the monograph's \emph{Representation $\to$ Reasoning $\to$ Verifi
 \phantomsection
 \renewcommand{\bibname}{References}
 \addcontentsline{toc}{chapter}{References}
-\begin{thebibliography}{99}
+\begin{thebibliography}{100}
 \small
 \raggedright
-\setlength{\itemsep}{3.0pt}
+\setlength{\itemsep}{1.9pt}
 \setlength{\parskip}{0pt}
 \emergencystretch=2em
 
@@ -2634,7 +2635,7 @@ Harnad, S. (1990). The symbol grounding problem. \emph{Physica D: Nonlinear Phen
 Guo, C., Pleiss, G., Sun, Y., \& Weinberger, K.~Q. (2017). On calibration of modern neural networks. In \emph{Proceedings of the 34th International Conference on Machine Learning (ICML)} (pp. 1321--1330). PMLR.
 
 \bibitem{dammu2024claimver}
-Dammu, P.~P.~S., Naidu, H., Dewan, M., Kim, Y., Roosta, T., \& Chadha, A. (2024). {ClaimVer}: Explainable claim-level verification and evidence attribution of text through knowledge graphs. In \emph{Findings of the Association for Computational Linguistics: EMNLP 2024} (pp. 13613--13627). Association for Computational Linguistics. \href{https://doi.org/10.18653/v1/2024.findings-emnlp.795}{\nolinkurl{https://doi.org/10.18653/v1/2024.findings-emnlp.795}}
+Dammu, P.~P.~S., Naidu, H., Dewan, M., Kim, Y., Roosta, T., Chadha, A., \& Shah, C. (2024). {ClaimVer}: Explainable claim-level verification and evidence attribution of text through knowledge graphs. In \emph{Findings of the Association for Computational Linguistics: EMNLP 2024} (pp. 13613--13627). Association for Computational Linguistics. \href{https://doi.org/10.18653/v1/2024.findings-emnlp.795}{\nolinkurl{https://doi.org/10.18653/v1/2024.findings-emnlp.795}}
 
 \bibitem{gangemi2002dolce}
 Gangemi, A., Guarino, N., Masolo, C., Oltramari, A., \& Schneider, L. (2002). Sweetening ontologies with {DOLCE}. In \emph{Knowledge Engineering and Knowledge Management: Ontologies and the Semantic Web (EKAW 2002)} (pp. 166--181). Springer. \href{https://doi.org/10.1007/3-540-45810-7_18}{\nolinkurl{https://doi.org/10.1007/3-540-45810-7_18}}
@@ -2649,7 +2650,7 @@ Ma, S.-J., Xu, C.-J., Jiang, X., Li, M., Qu, H., Yang, C.-H., Mao, J., \& Guo, J
 Rani, M., Mishra, B.~K., \& Thakker, D. (2026). Neurosymbolic large language models: A survey of symbolic integration, reasoning and explainability. \emph{Information Systems Frontiers}. \href{https://doi.org/10.1007/s10796-026-10794-4}{\nolinkurl{https://doi.org/10.1007/s10796-026-10794-4}}
 
 \bibitem{wang2026synergizing}
-Wang, X., Bai, H., Huang, S., Wu, G., Yang, D., Wang, S., et~al. (2026). A survey on synergizing large language models and knowledge graphs for reasoning. \emph{Engineering Applications of Artificial Intelligence}, \emph{182}, Article 116132. \href{https://doi.org/10.1016/j.engappai.2026.116132}{\nolinkurl{https://doi.org/10.1016/j.engappai.2026.116132}}
+Wang, X., Bai, H., Huang, S., Wu, G., Yang, D., Wang, S., Liao, J., Zhang, Y., Liu, M., \& Liu, L. (2026). A survey on synergizing large language models and knowledge graphs for reasoning. \emph{Engineering Applications of Artificial Intelligence}, \emph{182}, Article 116132. \href{https://doi.org/10.1016/j.engappai.2026.116132}{\nolinkurl{https://doi.org/10.1016/j.engappai.2026.116132}}
 
 \bibitem{kim2023kggpt}
 Kim, J., Kwon, Y., Jo, Y., \& Choi, E. (2023). {KG-GPT}: A general framework for reasoning on knowledge graphs using large language models. In \emph{Findings of the Association for Computational Linguistics: EMNLP 2023} (pp. 9410--9421). Association for Computational Linguistics. \href{https://doi.org/10.18653/v1/2023.findings-emnlp.631}{\nolinkurl{https://doi.org/10.18653/v1/2023.findings-emnlp.631}} (Preprint: \url{https://arxiv.org/abs/2310.11220})
@@ -2691,7 +2692,7 @@ Dettmers, T., Minervini, P., Stenetorp, P., \& Riedel, S. (2018). Convolutional 
 Safavi, T., \& Koutra, D. (2020). {CoDEx}: A comprehensive knowledge graph completion benchmark. In \emph{Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP)} (pp. 8328--8344). Association for Computational Linguistics. \href{https://doi.org/10.18653/v1/2020.emnlp-main.669}{\nolinkurl{https://doi.org/10.18653/v1/2020.emnlp-main.669}}
 
 \bibitem{ali2021pykeen}
-Ali, M., Berrendorf, M., Hoyt, C.~T., Bi{\'e}chele, L., Thost, V., Jiang, X., \& Lehmann, J. (2021). {PyKEEN} 1.0: A Python library for training and evaluating knowledge graph embeddings. \emph{Journal of Machine Learning Research}, \emph{22}(82), 1--6. \url{https://jmlr.org/papers/v22/20-825.html}
+Ali, M., Berrendorf, M., Hoyt, C.~T., Vermue, L., Sharifzadeh, S., Tresp, V., \& Lehmann, J. (2021). {PyKEEN} 1.0: A Python library for training and evaluating knowledge graph embeddings. \emph{Journal of Machine Learning Research}, \emph{22}(82), 1--6. \url{https://jmlr.org/papers/v22/20-825.html}
 
 \bibitem{lerer2019pbg}
 Lerer, A., Wu, L., Shen, J., Lacroix, T., Wehrstedt, L., Bose, A., \& Peysakhovich, A. (2019). {PyTorch-BigGraph}: A large-scale graph embedding system. In \emph{Proceedings of the 2nd SysML Conference}. \href{https://doi.org/10.48550/arXiv.1903.12287}{\nolinkurl{https://doi.org/10.48550/arXiv.1903.12287}} (Preprint: \url{https://arxiv.org/abs/1903.12287})
@@ -2700,7 +2701,7 @@ Lerer, A., Wu, L., Shen, J., Lacroix, T., Wehrstedt, L., Bose, A., \& Peysakhovi
 Galkin, M., Trivedi, P., Maheshwari, G., Usbeck, R., \& Lehmann, J. (2020). Message passing for hyper-relational knowledge graphs. In \emph{Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP)} (pp. 7346--7359). Association for Computational Linguistics. \href{https://doi.org/10.18653/v1/2020.emnlp-main.596}{\nolinkurl{https://doi.org/10.18653/v1/2020.emnlp-main.596}}
 
 \bibitem{liang2024survey}
-Liang, K., Meng, L., Liu, M., Liu, Y., Tu, W., Wang, S., Zhou, S., \& Liu, X. (2024). A survey of knowledge graph reasoning on graph types: Static, dynamic, and multi-modal. \emph{IEEE Transactions on Pattern Analysis and Machine Intelligence}, \emph{46}(12), 9456--9478. \href{https://doi.org/10.1109/TPAMI.2024.3417451}{\nolinkurl{https://doi.org/10.1109/TPAMI.2024.3417451}}
+Liang, K., Meng, L., Liu, M., Liu, Y., Tu, W., Wang, S., Zhou, S., Liu, X., Sun, F., \& He, K. (2024). A survey of knowledge graph reasoning on graph types: Static, dynamic, and multi-modal. \emph{IEEE Transactions on Pattern Analysis and Machine Intelligence}, \emph{46}(12), 9456--9478. \href{https://doi.org/10.1109/TPAMI.2024.3417451}{\nolinkurl{https://doi.org/10.1109/TPAMI.2024.3417451}}
 
 \bibitem{xhonneux2020cgnn}
 Xhonneux, L.-P.~A.~C., Qu, M., \& Tang, J. (2020). Continuous graph neural networks. In \emph{Proceedings of the 37th International Conference on Machine Learning (ICML 2020)} (PMLR, Vol.~119, pp. 10432--10441). \url{https://proceedings.mlr.press/v119/xhonneux20a.html}
@@ -2718,7 +2719,7 @@ International Organization for Standardization \& International Electrotechnical
 International Organization for Standardization \& International Electrotechnical Commission. (2026). \emph{Information technology: Database languages: {GQL} (Technical Corrigendum 1)} (ISO/IEC Standard No.~39075:2024/Cor 1:2026). \url{https://www.iso.org/standard/93701.html}
 
 \bibitem{arenas2012r2rml}
-Arenas, M., Bertails, S., Prud'hommeaux, E., \& Sequeda, J. (Eds.). (2012). \emph{A {RDB} to {RDF} Mapping Language ({R2RML})} (W3C Recommendation). World Wide Web Consortium. \url{https://www.w3.org/TR/r2rml/}
+Das, S., Sundara, S., \& Cyganiak, R. (Eds.). (2012). \emph{{R2RML}: {RDB} to {RDF} Mapping Language} (W3C Recommendation, September 27, 2012). World Wide Web Consortium. \url{https://www.w3.org/TR/r2rml/}
 
 \bibitem{arenas2022morphkgc}
 Arenas-Guerrero, J., Chaves-Fraga, D., Toledo, J., P{\'e}rez, M.~S., \& Corcho, O. (2024). {Morph-KGC}: Scalable knowledge graph materialization with mapping partitions. \emph{Semantic Web}, \emph{15}(1), 1--20. \href{https://doi.org/10.3233/SW-223135}{\nolinkurl{https://doi.org/10.3233/SW-223135}}
@@ -2809,6 +2810,9 @@ European Parliament \& Council of the European Union. (2026). Regulation ({EU}) 
 
 \bibitem{edpb2026blockchain}
 European Data Protection Board (EDPB). (2026). \emph{Guidelines 02/2025 on processing of personal data through blockchain technologies} (Version 2.0, adopted 7 July 2026). \url{https://www.edpb.europa.eu/system/files/2026-07/edpb_guidelines_202502_blockchain_v2_en.pdf}
+
+\bibitem{fda2022baricitinib}
+U.S. Food and Drug Administration (FDA). (2022). \emph{Supplemental approval letter for {Olumiant} (baricitinib) tablets for the treatment of {COVID-19} in certain hospitalized adults} ({NDA} 207924/S-006, May 10, 2022). U.S. Department of Health and Human Services. \url{https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2022/207924Orig1s006ltr.pdf}
 
 \end{thebibliography}
 
